@@ -10,6 +10,7 @@
  * Author: Code for Recovery
  * Author URI: https://github.com/code4recovery/12-step-meeting-list
  * Text Domain: 12-step-meeting-list
+ * Domain Path: /languages
  */
 
 // define constants
