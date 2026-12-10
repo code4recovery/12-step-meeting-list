@@ -8,7 +8,7 @@
 	},
 	"devDependencies": {
 		"@wordpress/babel-preset-default": "^10.2.0",
-		"@wordpress/scripts": "^37.2.0",
+		"@wordpress/scripts": "^37.3.0",
 		"bootstrap-sass": "^3.4.0",
 		"css-minimizer-webpack-plugin": "^8.0.0",
 		"leaflet": "1.9.4",
