@@ -4,7 +4,7 @@ Donate link: https://code4recovery.org/contribute
 Requires at least: 3.2
 Requires PHP: 7.2
 Tested up to: 7.2
-Stable tag: 3.19.20
+Stable tag: 3.19.21
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -288,6 +288,14 @@ Yes, you will need to know the key name of the field. Then include an array in y
 1. Edit location
 
 == Changelog ==
+
+= 3.19.21 =
+* Rebuild the meetings cache when a region is edited or deleted [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2052)
+* Sanitize meeting block CSS before rendering [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2042)
+* Stop defaulting the public entity email to the site admin's address [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2053)
+* Add Latvian translation [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2065)
+* Tested with WordPress 7.2 [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2056)
+* Upgrade dependencies
 
 = 3.19.20 =
 * Improve SEO by tweaking JSON schema [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2028)
