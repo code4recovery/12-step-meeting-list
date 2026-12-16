@@ -31,6 +31,11 @@ if (!defined('TSML_GEOCODING_URL')) {
     define('TSML_GEOCODING_URL', 'https://geo.code4recovery.org');
 }
 define('TSML_GROUP_CONTACT_COUNT', 3);
+// import & export can bulk-delete meetings, so by default it needs a capability editors have but contributors and authors don't
+// override in wp-config.php to change who can import
+if (!defined('TSML_IMPORT_PERMISSION')) {
+    define('TSML_IMPORT_PERMISSION', 'delete_others_posts');
+}
 define('TSML_MEETING_GUIDE_APP_NOTIFY', 'appsupport@aa.org');
 define('TSML_MEETINGS_PERMISSION', 'edit_posts');
 define('TSML_PATH', plugin_dir_path(__FILE__));

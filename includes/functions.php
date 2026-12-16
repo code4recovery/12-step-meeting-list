@@ -1300,6 +1300,19 @@ function tsml_require_meetings_permission()
 }
 
 /**
+ * exit if user does not have permission to import and export meetings
+ *
+ * @return void
+ */
+function tsml_require_import_permission()
+{
+    if (!current_user_can(TSML_IMPORT_PERMISSION)) {
+        // translators: %s is the permission required
+        wp_die(wp_kses(sprintf(__('You do not have sufficient permissions to access this page (<code>%s</code>).', '12-step-meeting-list'), TSML_IMPORT_PERMISSION), TSML_ALLOWED_HTML));
+    }
+}
+
+/**
  * exit if user does not have permission to edit settings
  *
  * @return void
