@@ -8,15 +8,25 @@ if (!function_exists('tsml_import_page')) {
     {
         global $tsml_programs, $tsml_program, $tsml_nonce, $tsml_sharing, $tsml_slug, $tsml_auto_import;
 
-        // todo consider whether this check is necessary, since it is run from add_submenu_page() which is already checking for the same permission
-        // potentially tsml_import_page() could be a closure within the call to add_submenu_page which would prevent it from being reused elsewhere
-        tsml_require_meetings_permission();
+        // this page can bulk-delete meetings, locations and groups, so it needs more than edit_posts (which contributors have)
+        // add_submenu_page() checks the same capability, but check again in case this is called from elsewhere
+        tsml_require_import_permission();
 
         $error = false;
         $tsml_data_sources = tsml_get_option_array('tsml_data_sources');
 
+        // deleting on import can also remove regions and districts, so it needs permission to manage terms
+        $can_delete_on_import = current_user_can('manage_categories');
+
         // is this a valid TSML post
         $valid_nonce = isset($_POST['tsml_nonce']) && wp_verify_nonce($_POST['tsml_nonce'], $tsml_nonce);
+
+        // refuse a CSV upload that asks to delete without that permission, before anything is imported
+        $delete = empty($_POST['delete']) ? 'nothing' : $_POST['delete'];
+        if (isset($_FILES['tsml_import']) && $valid_nonce && $delete !== 'nothing' && !$can_delete_on_import) {
+            // translators: %s is the permission required
+            wp_die(wp_kses(sprintf(__('You do not have sufficient permissions to delete meetings when importing (<code>%s</code>).', '12-step-meeting-list'), 'manage_categories'), TSML_ALLOWED_HTML));
+        }
 
         // if posting a CSV, check for errors and add it to the import buffer
         if (isset($_FILES['tsml_import']) && $valid_nonce) {
@@ -102,7 +112,7 @@ if (!function_exists('tsml_import_page')) {
                         tsml_import_buffer_set($meetings);
 
                         // run deletes
-                        if ($_POST['delete'] == 'regions') {
+                        if ($delete == 'regions') {
                             // get all regions present in array
                             $regions = [];
                             foreach ($meetings as $meeting) {
@@ -134,7 +144,7 @@ if (!function_exists('tsml_import_page')) {
                             tsml_delete($meeting_ids);
 
                             tsml_delete_orphans();
-                        } elseif ($_POST['delete'] == 'no_data_source') {
+                        } elseif ($delete == 'no_data_source') {
                             tsml_delete(get_posts([
                                 'post_type' => 'tsml_meeting',
                                 'numberposts' => -1,
@@ -149,7 +159,7 @@ if (!function_exists('tsml_import_page')) {
                             ]));
 
                             tsml_delete_orphans();
-                        } elseif ($_POST['delete'] == 'all') {
+                        } elseif ($delete == 'all') {
                             tsml_delete('everything');
                         }
                     }
@@ -361,10 +371,12 @@ if (!function_exists('tsml_import_page')) {
                                     <?php
                                     $delete_options = [
                                         'nothing' => __('don\'t delete anything', '12-step-meeting-list'),
-                                        'regions' => __('delete only the meetings, locations, and groups for the regions present in this CSV', '12-step-meeting-list'),
-                                        'all' => __('delete all meetings, locations, groups, districts, and regions', '12-step-meeting-list'),
                                     ];
-                                    if (!empty($tsml_data_sources)) {
+                                    if ($can_delete_on_import) {
+                                        $delete_options['regions'] = __('delete only the meetings, locations, and groups for the regions present in this CSV', '12-step-meeting-list');
+                                        $delete_options['all'] = __('delete all meetings, locations, groups, districts, and regions', '12-step-meeting-list');
+                                    }
+                                    if ($can_delete_on_import && !empty($tsml_data_sources)) {
                                         $delete_options['no_data_source'] = __('delete all meetings, locations, and groups not from a data source', '12-step-meeting-list');
                                     }
                                     $delete_selected = (empty($_POST['delete']) || !array_key_exists($_POST['delete'], $delete_options)) ? 'nothing' : $_POST['delete'];

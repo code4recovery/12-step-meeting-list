@@ -355,7 +355,7 @@ add_action('wp_ajax_tsml_geocodes', function () {
 // used by admin_import.php
 add_action('wp_ajax_tsml_import', function () {
     global $tsml_nonce;
-    tsml_require_meetings_permission();
+    tsml_require_import_permission();
     // this request writes meetings, so require a POST with a valid nonce
     if (empty($_POST['nonce']) || !wp_verify_nonce($_POST['nonce'], $tsml_nonce)) {
         tsml_ajax_unauthorized();
