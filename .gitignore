@@ -1,6 +1,7 @@
 .svn
 .sass-cache
 node_modules
+vendor
 .idea
 Dockerfile
 docker-compose.yml
@@ -8,3 +9,6 @@ docker-compose.yml
 .vscode
 .DS_Store
 *.map
+build/
+.phpunit.result.cache
+coverage/

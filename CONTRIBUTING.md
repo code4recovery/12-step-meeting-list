@@ -157,6 +157,88 @@ Once WordPress and TSML are running:
 
 ---
 
+## Testing
+
+This project uses [PHPUnit](https://phpunit.de/) with the [WordPress test suite](https://github.com/wp-phpunit/wp-phpunit) for integration testing. Tests run inside Docker containers, so you don't need PHP or MySQL installed locally.
+
+### Running tests locally
+
+```bash
+make test
+```
+
+This builds a PHP container, spins up a MariaDB container, downloads WordPress core, and runs the full suite. Containers are cleaned up automatically afterward.
+
+To remove the test containers, images, and volumes:
+
+```bash
+make test-clean
+```
+
+### Code coverage
+
+```bash
+make coverage
+```
+
+Runs the suite with the PCOV driver, prints a coverage summary, and writes a browsable HTML report to `coverage/index.html` (gitignored).
+
+### Linting
+
+PHP code style is checked with [PHP_CodeSniffer](https://github.com/PHPCSStandards/PHP_CodeSniffer) (PSR-12). Lint covers the whole plugin except compiled output in `assets/build/`; see `.phpcs.xml` for the ruleset and exclusions.
+
+```bash
+make lint   # report style violations
+make fmt    # auto-fix what can be fixed
+```
+
+### Writing tests
+
+Test files live in the `tests/` directory and are named `*Test.php`, with the class name matching the file name (e.g. `tests/FeatureTest.php` → `class FeatureTest`). Test cases extend `WP_UnitTestCase`, which provides a full WordPress environment with database access:
+
+```php
+class FeatureTest extends WP_UnitTestCase
+{
+    public function test_something()
+    {
+        $this->assertTrue(post_type_exists('tsml_meeting'));
+    }
+}
+```
+
+### CI
+
+Tests and lint run automatically on every pull request against `main` (see `.github/workflows/pull-requests.yml`). PHPUnit runs on a PHP version matrix; both jobs must pass.
+
+---
+
+## Releasing
+
+Releases are cut by pushing a version tag. The `release` GitHub Action then builds the
+plugin zip, creates a GitHub release, and deploys to WordPress.org.
+
+1. Bump the version in **three** places, which must match exactly:
+   - `TSML_VERSION` in `12-step-meeting-list.php`
+   - `Version:` header in `12-step-meeting-list.php`
+   - `Stable tag:` in `readme.txt`
+2. Add a `= x.y.z =` changelog block for the new version to `readme.txt`.
+3. Rebuild committed assets if JS/SCSS changed: `npm run build`, then commit.
+4. Merge to `main`, then tag and push:
+
+   ```bash
+   git tag v3.19.19      # tag matches the version, with a "v" prefix
+   git push origin v3.19.19
+   ```
+
+The workflow aborts if the tag, the two plugin versions, and the readme stable tag
+don't all agree. WordPress.org deploy requires the `WORDPRESS_USERNAME` and
+`WORDPRESS_PASSWORD` repo secrets; without them it skips and only the GitHub release
+is made. Tags containing `beta` publish a GitHub prerelease and skip WordPress.org.
+
+To build the zip locally without releasing: `make build` (output in `build/`).
+
+---
+
 ### 👍 Thanks for contributing!
 
 Your help keeps TSML improving for groups and meetings everywhere.

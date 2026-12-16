@@ -100,20 +100,18 @@ function tsml_import_response_error($response)
  * @param mixed $data_source_url
  * @param mixed $data_source_name
  * @param mixed $data_source_parent_region_id
- * @param mixed $data_source_change_detect
  * @return void
  */
-function tsml_import_data_source($data_source_url, $data_source_name = '', $data_source_parent_region_id = 0, $data_source_change_detect = 'disabled')
+function tsml_import_data_source($data_source_url, $data_source_name = '', $data_source_parent_region_id = 0)
 {
     global $tsml_debug;
 
     $tsml_data_sources = tsml_get_option_array('tsml_data_sources');
 
-    // sanitize URL, name, parent region id, and Change Detection values
+    // sanitize URL, name, and parent region id
     $data_source_url = $imported_data_source_url = trim(esc_url_raw($data_source_url, ['http', 'https']));
     $data_source_name = sanitize_text_field($data_source_name);
     $data_source_parent_region_id = (int) $data_source_parent_region_id;
-    $data_source_change_detect = sanitize_text_field($data_source_change_detect);
 
     // data source
     $current_data_source = array_key_exists($data_source_url, $tsml_data_sources) ? $tsml_data_sources[$data_source_url] : null;
@@ -121,7 +119,6 @@ function tsml_import_data_source($data_source_url, $data_source_name = '', $data
     if ($current_data_source) {
         $data_source_name = $current_data_source['name'];
         $data_source_parent_region_id = $current_data_source['parent_region_id'];
-        $data_source_change_detect = $current_data_source['change_detect'];
     }
 
     // use c4r sheets service for Google Sheets URLs
@@ -131,10 +128,10 @@ function tsml_import_data_source($data_source_url, $data_source_name = '', $data
         $imported_data_source_url = 'https://sheets.code4recovery.org/tsml/' . $sheet_id;
     }
 
-    // initialize variables 
+    // initialize variables
     $import_meetings = $delete_meeting_ids = [];
 
-    // try fetching	
+    // try fetching
     $response = wp_safe_remote_get($imported_data_source_url, [
         'timeout' => 30,
         'sslverify' => false,
@@ -143,7 +140,6 @@ function tsml_import_data_source($data_source_url, $data_source_name = '', $data
     $response_error = tsml_import_response_error($response);
 
     if (!$response_error && ($meetings = json_decode($response['body'], true))) {
-
         // allow reformatting as necessary
         $meetings = tsml_import_sanitize_meetings($meetings, $imported_data_source_url, $data_source_parent_region_id);
 
@@ -156,17 +152,12 @@ function tsml_import_data_source($data_source_url, $data_source_name = '', $data
             $current_data_source = [
                 'status' => 'OK',
                 'last_import' => current_time('timestamp'),
+                'last_attempt' => current_time('timestamp'),
                 'count_meetings' => 0,
                 'name' => $data_source_name,
                 'parent_region_id' => $data_source_parent_region_id,
-                'change_detect' => $data_source_change_detect,
                 'type' => 'JSON',
             ];
-
-            // create a cron job to run daily when Change Detection is enabled for the new data source
-            if ($data_source_change_detect === 'enabled') {
-                tsml_schedule_import_scan($data_source_url, $data_source_name);
-            }
 
             tsml_log(
                 'data_source',
@@ -174,9 +165,8 @@ function tsml_import_data_source($data_source_url, $data_source_name = '', $data
                 // translators: %s is the number of meetings
                 sprintf(__('%s meetings', '12-step-meeting-list'), count($import_meetings))
             );
-
         } else {
-            // get updated feed import record set 
+            // get updated feed import record set
             $change_log = tsml_import_get_changed_meetings($meetings, $data_source_url);
 
             tsml_log(
@@ -222,8 +212,11 @@ function tsml_import_data_source($data_source_url, $data_source_name = '', $data
                 tsml_alert(__('Your meeting list is already in sync with the feed.', '12-step-meeting-list'), 'success');
             }
 
-            // update data source timestamp
+            // update data source timestamp, and clear any error recorded by a previous attempt
             $current_data_source['last_import'] = current_time('timestamp');
+            $current_data_source['last_attempt'] = $current_data_source['last_import'];
+            $current_data_source['status'] = 'OK';
+            unset($current_data_source['last_error']);
         }
 
         // import feed
@@ -232,7 +225,6 @@ function tsml_import_data_source($data_source_url, $data_source_name = '', $data
         // save data source configuration
         $tsml_data_sources[$data_source_url] = $current_data_source;
         update_option('tsml_data_sources', $tsml_data_sources);
-
     } else {
         // a usable response that failed to parse is the only case left to describe
         $error_msg = $response_error;
@@ -263,8 +255,17 @@ function tsml_import_data_source($data_source_url, $data_source_name = '', $data
         }
         tsml_log('data_source_error', __('Import failed', '12-step-meeting-list') . ' - ' . $data_source_name, $error_msg);
         tsml_alert($error_msg, 'error');
-    }
 
+        // record the failed attempt, otherwise last_import stays frozen at the last success and
+        // tsml_auto_import_check() picks this same feed on every run, starving the other feeds
+        if ($current_data_source) {
+            $current_data_source['status'] = 'error';
+            $current_data_source['last_error'] = $error_msg;
+            $current_data_source['last_attempt'] = current_time('timestamp');
+            $tsml_data_sources[$data_source_url] = $current_data_source;
+            update_option('tsml_data_sources', $tsml_data_sources);
+        }
+    }
 }
 
 /**
@@ -425,8 +426,11 @@ function tsml_import_buffer_next($limit = 25)
         }
         if ($location_id) {
             update_post_meta($location_id, 'formatted_address', $geocoded['formatted_address']);
-            update_post_meta($location_id, 'latitude', $geocoded['latitude']);
-            update_post_meta($location_id, 'longitude', $geocoded['longitude']);
+            // keep a map pin that was placed manually
+            if (get_post_meta($location_id, 'use_custom_coordinates', true) !== 'yes') {
+                update_post_meta($location_id, 'latitude', $geocoded['latitude']);
+                update_post_meta($location_id, 'longitude', $geocoded['longitude']);
+            }
             update_post_meta($location_id, 'approximate', $geocoded['approximate']);
             wp_set_object_terms($location_id, $region_id, 'tsml_region');
             // timezone
@@ -590,7 +594,7 @@ function tsml_import_buffer_next($limit = 25)
 /**
  * sanitize and import an array of meetings to an 'import buffer' (an wp_option that's iterated on progressively)
  * called from admin_import.php (both CSV and JSON)
- * 
+ *
  * @param mixed $meetings
  * @param mixed $data_source_url
  * @param mixed $data_source_parent_region_id
@@ -600,10 +604,10 @@ function tsml_import_buffer_set($meetings, $data_source_url = null, $data_source
 {
     $tsml_data_sources = tsml_get_option_array('tsml_data_sources');
 
-    /* 
+    /*
      * Most of the meeting transformation code has been extracted to a function so it can be executed early before the the Data Comparison code.
      * Only those feed records deemed to be out-of-sync with those already stored locally will be passed here. Google Sheets and CSV Imports do
-     * not pass through the compare code and are passed here directly where the full meetings feed is transformed before updating. 
+     * not pass through the compare code and are passed here directly where the full meetings feed is transformed before updating.
      * */
 
     foreach ($meetings as $i => $meeting) {
@@ -621,7 +625,6 @@ function tsml_import_buffer_set($meetings, $data_source_url = null, $data_source
                     'count_meetings' => 0,
                     'name' => parse_url($meeting_data_source, PHP_URL_HOST),
                     'parent_region_id' => $data_source_parent_region_id,
-                    'change_detect' => null,
                     'type' => 'JSON',
                 ];
             }
@@ -781,7 +784,7 @@ function tsml_import_get_changed_meetings($feed_meetings, $data_source_url)
 /**
  * filter workaround for setting post_modified dates
  * used in tsml_ajax_import
- * 
+ *
  * @param mixed $data
  * @param mixed $postarr
  * @return mixed
@@ -801,7 +804,7 @@ function tsml_import_post_modified($data, $postarr)
 /**
  * function: translates a Meeting Guide format Google Sheet to proper format for import
  * used: tsml_import_buffer_set
- * 
+ *
  * @param mixed $data
  * @return array
  */
@@ -815,7 +818,6 @@ function tsml_import_reformat_googlesheet($data)
     $header_count = count($header);
 
     foreach ($data['values'] as $row) {
-
         // creates a meeting array with elements corresponding to each column header of the Google Sheet; updated for Google Sheets v4 API
         $meeting = [];
         for ($j = 0; $j < $header_count; $j++) {
@@ -833,7 +835,7 @@ function tsml_import_reformat_googlesheet($data)
 /**
  * return array of sanitized meetings
  * sanitizes imported meetings before processing
- * 
+ *
  * @param mixed $meetings
  * @param mixed $data_source_url
  * @param mixed $data_source_parent_region_id
@@ -870,13 +872,13 @@ function tsml_import_sanitize_meetings($meetings, $data_source_url = null, $data
     $meeting_slugs = array();
 
     // handle requests to Google Sheets API (obsolete - remove on or after May 2025)
-    if (strpos($data_source_url, "sheets.googleapis.com") !== false) {
+    if (strpos((string) $data_source_url, "sheets.googleapis.com") !== false) {
         tsml_alert(__('You can now add a Google Sheet directly to TSML. Please replace this feed with the Sheet URL. We will be dropping support for the Google Sheets API in a future release.', '12-step-meeting-list'), 'warning');
         $meetings = tsml_import_reformat_googlesheet($meetings);
     }
 
     // handle requests to C4R sheets service
-    if (strpos($data_source_url, "sheets.code4recovery.org/tsml") !== false) {
+    if (strpos((string) $data_source_url, "sheets.code4recovery.org/tsml") !== false) {
         if (count($meetings['warnings'])) {
             $warnings = __('The following issues were detected with this Google Sheet:', '12-step-meeting-list') . '</p><ol>' .
                 implode(array_map(function ($warning) {
@@ -955,7 +957,6 @@ function tsml_import_sanitize_meetings($meetings, $data_source_url = null, $data
     $indexes_to_remove = [];
 
     for ($i = 0; $i < count($meetings); $i++) {
-
         // figure out a singular slug from available sources, starting with 'slug' (of course)
         $meeting_slug = '';
         foreach (array('slug', 'post_name', 'ID', 'id', 'name', 'title', 'group', 'location') as $field) {
@@ -1005,7 +1006,6 @@ function tsml_import_sanitize_meetings($meetings, $data_source_url = null, $data
     // prepare array for import buffer
     $count_meetings = count($meetings);
     for ($i = 0; $i < $count_meetings; $i++) {
-
         // column aliases
         if (empty($meetings[$i]['postal_code']) && !empty($meetings[$i]['zip'])) {
             $meetings[$i]['postal_code'] = $meetings[$i]['zip'];
@@ -1263,6 +1263,30 @@ function tsml_import_sanitize_meetings($meetings, $data_source_url = null, $data
 }
 
 /**
+ * remove what's left of the retired change detection feature: daily scans and the per-feed setting
+ * used: upgrade check in admin_meeting.php
+ *
+ * @return void
+ */
+function tsml_import_remove_change_detection()
+{
+    if (function_exists('wp_unschedule_hook')) {
+        wp_unschedule_hook('tsml_scan_data_source');
+    }
+
+    $tsml_data_sources = tsml_get_option_array('tsml_data_sources');
+    if (empty($tsml_data_sources)) {
+        return;
+    }
+    foreach ($tsml_data_sources as $url => $data_source) {
+        if (is_array($data_source)) {
+            unset($tsml_data_sources[$url]['change_detect']);
+        }
+    }
+    update_option('tsml_data_sources', $tsml_data_sources);
+}
+
+/**
  * ensure cron event is scheduled when tsml_auto_import setting changes
  *
  * @param null|boolean $onoff Force schedule or unscheduling cron event (default use $tsml_auto_import setting)
@@ -1300,8 +1324,14 @@ function tsml_auto_import_check()
 
         foreach ($tsml_data_sources as $data_source_url => $data_source) {
             $last_import = intval(isset($data_source['last_import']) ? $data_source['last_import'] : 0);
-            if ($cutoff > $last_import && (!$oldest_data_source_last_import || $last_import < $oldest_data_source_last_import)) {
-                $oldest_data_source_last_import = $last_import;
+            $last_attempt = intval(isset($data_source['last_attempt']) ? $data_source['last_attempt'] : 0);
+
+            // rotate on the last attempt rather than the last success, so an unreachable feed
+            // waits its turn like every other feed instead of blocking the queue
+            $last_try = max($last_import, $last_attempt);
+
+            if ($cutoff > $last_try && (!$oldest_data_source_last_import || $last_try < $oldest_data_source_last_import)) {
+                $oldest_data_source_last_import = $last_try;
                 $oldest_data_source_url = $data_source_url;
             }
         }

@@ -20,7 +20,6 @@ if (!function_exists('tsml_import_page')) {
 
         // if posting a CSV, check for errors and add it to the import buffer
         if (isset($_FILES['tsml_import']) && $valid_nonce) {
-            ini_set('auto_detect_line_endings', 1); //to handle mac \r line endings
             $extension = explode('.', strtolower($_FILES['tsml_import']['name']));
             $extension = end($extension);
             if ($_FILES['tsml_import']['error'] > 0) {
@@ -47,9 +46,12 @@ if (!function_exists('tsml_import_page')) {
             } elseif (!in_array($extension, ['csv', 'txt'])) {
                 // translators: %s is the file extension
                 $error = sprintf(__('Please upload a csv file. Your file ended in .%s.', '12-step-meeting-list'), $extension);
-            } elseif (!$handle = fopen($_FILES['tsml_import']['tmp_name'], 'r')) {
+            } elseif (($csv = file_get_contents($_FILES['tsml_import']['tmp_name'])) === false || !$handle = fopen('php://temp', 'r+')) {
                 $error = __('Error opening CSV file', '12-step-meeting-list');
             } else {
+                // handle mac \r line endings here, since PHP 8.1 deprecated auto_detect_line_endings
+                fwrite($handle, str_replace(["\r\n", "\r"], "\n", $csv));
+                rewind($handle);
 
                 // extract meetings from CSV
                 while (($data = fgetcsv($handle, 3000, ',')) !== false) {
@@ -66,7 +68,6 @@ if (!function_exists('tsml_import_page')) {
                 if (count($meetings) < 2) {
                     $error = __('Nothing was imported because no data rows were found.', '12-step-meeting-list');
                 } else {
-
                     // allow theme-defined function to reformat CSV prior to import (New Hampshire, Ventura)
                     if (function_exists('tsml_import_reformat')) {
                         // phpcs:ignore
@@ -83,7 +84,6 @@ if (!function_exists('tsml_import_page')) {
                     if (!in_array('address', $header) && !in_array('city', $header)) {
                         $error = __('Either Address or City is required.', '12-step-meeting-list');
                     } else {
-
                         // loop through data and convert to array
                         foreach ($meetings as &$meeting) {
                             // check length
@@ -103,7 +103,6 @@ if (!function_exists('tsml_import_page')) {
 
                         // run deletes
                         if ($_POST['delete'] == 'regions') {
-
                             // get all regions present in array
                             $regions = [];
                             foreach ($meetings as $meeting) {
@@ -136,7 +135,6 @@ if (!function_exists('tsml_import_page')) {
 
                             tsml_delete_orphans();
                         } elseif ($_POST['delete'] == 'no_data_source') {
-
                             tsml_delete(get_posts([
                                 'post_type' => 'tsml_meeting',
                                 'numberposts' => -1,
@@ -164,8 +162,7 @@ if (!function_exists('tsml_import_page')) {
             tsml_import_data_source(
                 $_POST['tsml_add_data_source'],
                 $_POST['tsml_add_data_source_name'],
-                $_POST['tsml_add_data_source_parent_region_id'],
-                'disabled'
+                $_POST['tsml_add_data_source_parent_region_id']
             );
         }
 
@@ -174,12 +171,10 @@ if (!function_exists('tsml_import_page')) {
 
         // remove data source
         if (!empty($_POST['tsml_remove_data_source']) && $valid_nonce) {
-
             // sanitize URL
             $_POST['tsml_remove_data_source'] = esc_url_raw($_POST['tsml_remove_data_source'], ['http', 'https']);
 
             if (array_key_exists($_POST['tsml_remove_data_source'], $tsml_data_sources)) {
-
                 // get data source for log entry
                 $data_source = $tsml_data_sources[$_POST['tsml_remove_data_source']];
 
@@ -248,9 +243,6 @@ if (!function_exists('tsml_import_page')) {
                                     <th class="align-left">
                                         <?php esc_html_e('Parent Region', '12-step-meeting-list') ?>
                                     </th>
-                                    <th class="align-left">
-                                        <?php esc_html_e('Change Detection', '12-step-meeting-list') ?>
-                                    </th>
                                     <th class="align-center">
                                         <?php esc_html_e('Meetings', '12-step-meeting-list') ?>
                                     </th>
@@ -270,7 +262,6 @@ if (!function_exists('tsml_import_page')) {
                                                 tsml_input_hidden('tsml_add_data_source', $feed);
                                                 tsml_input_hidden('tsml_add_data_source_name', @$properties['name']);
                                                 tsml_input_hidden('tsml_add_data_source_parent_region_id', @$properties['parent_region_id']);
-                                                tsml_input_hidden('tsml_add_data_source_change_detect', @$properties['change_detect']);
                                                 tsml_input_submit(__('Refresh', '12-step-meeting-list'));
                                                 ?>
                                             </form>
@@ -298,23 +289,22 @@ if (!function_exists('tsml_import_page')) {
                                             echo esc_html($parent_region);
                                             ?>
                                         </td>
-                                        <td>
-                                            <?php
-                                            $change_detect = null;
-                                            if (empty($properties['change_detect']) || $properties['change_detect'] == -1) {
-                                                $change_detect = __('Disabled', '12-step-meeting-list');
-                                            } else {
-                                                $change_detect = ucfirst($properties['change_detect']);
-                                            }
-                                            echo esc_html($change_detect);
-                                            ?>
-                                        </td>
                                         <td class="align-center count_meetings">
                                             <?php echo number_format($properties['count_meetings']) ?>
                                         </td>
 
                                         <td class="align-right">
-                                            <?php echo esc_html(date(get_option('date_format') . ' ' . get_option('time_format'), $properties['last_import'])) ?>
+                                            <?php
+                                            echo esc_html(date(get_option('date_format') . ' ' . get_option('time_format'), $properties['last_import']));
+
+                                            // a feed can keep failing for days while the timestamp above still reads OK, so say so here
+                                            if (!empty($properties['status']) && $properties['status'] === 'error') {
+                                                $last_error = isset($properties['last_error']) ? wp_strip_all_tags($properties['last_error']) : '';
+                                                ?>
+                                                <span class="dashicons dashicons-warning" title="<?php echo esc_attr($last_error) ?>"></span>
+                                                <?php
+                                            }
+                                            ?>
                                         </td>
 
                                         <td class="small">
@@ -543,35 +533,34 @@ if (!function_exists('tsml_import_page')) {
                                 <?php
                             } ?>
 
-                            <div id="tsml_counts" <?php if (!($meetings + $locations + $groups + $regions)) { ?> class="hidden"
-                                <?php } ?>>
+                            <div id="tsml_counts"<?php echo !($meetings + $locations + $groups + $regions) ? ' class="hidden"' : '' ?>>
                                 <p>
                                     <?php esc_html_e('You have:', '12-step-meeting-list') ?>
                                 </p>
                                 <div class="table">
                                     <ul class="ul-disc">
-                                        <li class="meetings<?php if (!$meetings) { ?> hidden<?php } ?>">
+                                        <li class="meetings<?php echo !$meetings ? ' hidden' : '' ?>">
                                             <?php echo esc_html(sprintf(
                                                 // translators: %s is the number of meetings
                                                 _n('%s meeting', '%s meetings', $meetings, '12-step-meeting-list'),
                                                 number_format_i18n($meetings)
                                             )) ?>
                                         </li>
-                                        <li class="locations<?php if (!$locations) { ?> hidden<?php } ?>">
+                                        <li class="locations<?php echo !$locations ? ' hidden' : '' ?>">
                                             <?php echo esc_html(sprintf(
                                                 // translators: %s is the number of locations
                                                 _n('%s location', '%s locations', $locations, '12-step-meeting-list'),
                                                 number_format_i18n($locations)
                                             )) ?>
                                         </li>
-                                        <li class="groups<?php if (!$groups) { ?> hidden<?php } ?>">
+                                        <li class="groups<?php echo !$groups ? ' hidden' : '' ?>">
                                             <?php echo esc_html(sprintf(
                                                 // translators: %s is the number of groups
                                                 _n('%s group', '%s groups', $groups, '12-step-meeting-list'),
                                                 number_format_i18n($groups)
                                             )) ?>
                                         </li>
-                                        <li class="regions<?php if (!$regions) { ?> hidden<?php } ?>">
+                                        <li class="regions<?php echo !$regions ? ' hidden' : '' ?>">
                                             <?php echo esc_html(sprintf(
                                                 // translators: %s is the number of regions
                                                 _n('%s region', '%s regions', $regions, '12-step-meeting-list'),

@@ -3,7 +3,7 @@
 /**
  * "about this plugin" content
  * used: admin_menu.php and admin_settings.php
- * 
+ *
  * @return void
  */
 function tsml_about_message()
@@ -40,7 +40,7 @@ function tsml_about_message()
 /**
  * render a list of meetings for a location or group
  * used: admin_meeting.php
- * 
+ *
  * @param mixed $meetings
  * @param mixed $meeting_id
  * @return void
@@ -65,7 +65,7 @@ function tsml_admin_meeting_list($meetings, $meeting_id)
 /**
  * add an admin screen update message
  * used: tsml_import() and admin_types.php
- * 
+ *
  * @param mixed $message
  * @param mixed $type can be success, warning, info, or error
  * @return void
@@ -78,23 +78,25 @@ function tsml_alert($message, $type = 'success')
 /**
  * enqueue assets for public or admin page
  * used: in templates and on admin_edit.php
- * 
+ *
  * @return void
  */
 function tsml_assets()
 {
     global $tsml_map, $tsml_street_only, $tsml_programs, $tsml_strings, $tsml_program,
-    $tsml_distance_units, $tsml_defaults, $tsml_columns, $tsml_nonce, $tsml_debug;
+    $tsml_distance_units, $tsml_defaults, $tsml_columns, $tsml_nonce, $tsml_debug,
+    $tsml_custom_coordinates_max_distance_meters;
 
 
-    wp_enqueue_script('leaflet', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js', [], '1.9.4', true);
-    wp_enqueue_style('leaflet', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', [], '1.9.4');
+    wp_enqueue_script('leaflet', plugins_url('../assets/leaflet/leaflet.js', __FILE__), [], '1.9.4', true);
+    wp_enqueue_style('leaflet', plugins_url('../assets/leaflet/leaflet.css', __FILE__), [], '1.9.4');
     if (is_admin()) {
         // dashboard page assets
         wp_enqueue_style('tsml_admin', plugins_url('../assets/css/admin.min.css', __FILE__), [], TSML_VERSION);
         wp_enqueue_script('tsml_admin', plugins_url('../assets/js/admin.min.js', __FILE__), ['jquery'], TSML_VERSION, true);
         wp_localize_script('tsml_admin', 'tsml', [
             'ajaxurl' => admin_url('admin-ajax.php'),
+            'custom_coordinates_max_distance_meters' => $tsml_custom_coordinates_max_distance_meters,
             'debug' => WP_DEBUG,
             'tsml_debug' => !!$tsml_debug,
             'map' => $tsml_map,
@@ -137,7 +139,7 @@ function tsml_assets()
 
 /**
  * set geo boundaries from current data (for biased geocoding)
- * 
+ *
  * @return void
  */
 function tsml_bounds()
@@ -162,7 +164,6 @@ function tsml_bounds()
 
     // if results, get bounding box and cache it
     if ($latitudes && $longitudes) {
-
         // add 25% margin to the bounds
         $width = ($longitudes->east - $longitudes->west) / 25;
         $height = ($latitudes->north - $latitudes->south) / 25;
@@ -180,7 +181,7 @@ function tsml_bounds()
 
 /**
  * try to build a cache of meetings to help with CPU load
- * 
+ *
  * @return void
  */
 function tsml_cache_rebuild()
@@ -195,7 +196,7 @@ function tsml_cache_rebuild()
 /**
  * calculate attendance option given types and address
  * called in tsml_get_meetings()
- * 
+ *
  * @param mixed $types
  * @param mixed $approximate
  * @return string
@@ -234,12 +235,13 @@ function tsml_calculate_attendance_option($types, $approximate)
 
 /**
  * Render svg icon icon
- * 
+ *
  * @param string $icon cash|directions|email|link|phone
  * @return void
  */
 function tsml_icon($icon)
-{ ?>
+{
+    ?>
     <svg class="icon" viewBox="0 0 16 16" fill="currentColor">
         <?php if ($icon === 'cash') { ?>
             <path d="M14 3H1a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1h-1z" />
@@ -281,7 +283,7 @@ function tsml_icon($icon)
 
 /**
  * Used on frontend pages
- * 
+ *
  * @param mixed $link
  * @param mixed $text
  * @param mixed $icon cash|directions|email|link|phone
@@ -300,7 +302,7 @@ function tsml_icon_button($link, $text, $icon)
 /**
  * handle plugin activation
  * called by register_activation_hook in 12-step-meeting-list.php
- * 
+ *
  * @return void
  */
 function tsml_plugin_activation()
@@ -312,7 +314,7 @@ function tsml_plugin_activation()
 /**
  * clean up custom taxonomies / post types and flush rewrite rules
  * called by register_deactivation_hook in 12-step-meeting-list.php
- * 
+ *
  * @return void
  */
 function tsml_plugin_deactivation()
@@ -341,7 +343,7 @@ function tsml_plugin_deactivation()
 
 /**
  * validate conference provider and return name
- * 
+ *
  * @param mixed $url
  * @return mixed
  */
@@ -364,7 +366,7 @@ function tsml_conference_provider($url)
 /**
  * get an array of conference provider names
  * used: meeting edit screen
- * 
+ *
  * @return array
  */
 function tsml_conference_providers()
@@ -379,9 +381,80 @@ function tsml_conference_providers()
 }
 
 /**
+ * check that a latitude and longitude can be used as a map position
+ * used: tsml_custom_coordinates_allowed()
+ *
+ * @param mixed $latitude
+ * @param mixed $longitude
+ * @return bool
+ */
+function tsml_coordinates_valid($latitude, $longitude)
+{
+    return is_numeric($latitude) && is_numeric($longitude) && abs($latitude) <= 90 && abs($longitude) <= 180;
+}
+
+/**
+ * check that a manually placed map pin is usable and close enough to where the address puts it
+ * used: save.php
+ *
+ * @param mixed $latitude
+ * @param mixed $longitude
+ * @param array $geocoded the result of tsml_geocode() for the address
+ * @return bool
+ */
+function tsml_custom_coordinates_allowed($latitude, $longitude, $geocoded)
+{
+    global $tsml_custom_coordinates_max_distance_meters;
+    if (!tsml_coordinates_valid($latitude, $longitude) || !isset($geocoded['latitude'], $geocoded['longitude'])) {
+        return false;
+    }
+    $distance = tsml_distance($geocoded['latitude'], $geocoded['longitude'], $latitude, $longitude);
+    // a metre to spare for rounding, the same as admin.js
+    return $distance <= $tsml_custom_coordinates_max_distance_meters + 1;
+}
+
+/**
+ * how far a manually placed map pin can be from the address, in the site's distance units, eg 100 m or 330 ft
+ * used: admin_meeting.php
+ *
+ * @return string
+ */
+function tsml_custom_coordinates_max_distance_label()
+{
+    global $tsml_custom_coordinates_max_distance_meters, $tsml_distance_units;
+    $meters = $tsml_custom_coordinates_max_distance_meters;
+    if ($tsml_distance_units === 'km') {
+        // translators: %s is a distance in metres
+        return sprintf(__('%s m', '12-step-meeting-list'), number_format_i18n($meters));
+    }
+    // feet, rounded to the nearest 10
+    // translators: %s is a distance in feet
+    return sprintf(__('%s ft', '12-step-meeting-list'), number_format_i18n(round($meters * 3.28084, -1)));
+}
+
+/**
+ * distance in metres between two points, using the same formula as Leaflet's distanceTo() so it matches the map
+ * used: tsml_custom_coordinates_allowed()
+ *
+ * @param float $latitude1
+ * @param float $longitude1
+ * @param float $latitude2
+ * @param float $longitude2
+ * @return float
+ */
+function tsml_distance($latitude1, $longitude1, $latitude2, $longitude2)
+{
+    $sin_latitude = sin(deg2rad($latitude2 - $latitude1) / 2);
+    $sin_longitude = sin(deg2rad($longitude2 - $longitude1) / 2);
+    $a = $sin_latitude * $sin_latitude
+        + cos(deg2rad($latitude1)) * cos(deg2rad($latitude2)) * $sin_longitude * $sin_longitude;
+    return 6371000 * 2 * atan2(sqrt($a), sqrt(1 - $a));
+}
+
+/**
  * return integer number of live groups
  * used: shortcode, admin-import.php, tsml_ajax_import()
- * 
+ *
  * @return int
  */
 function tsml_count_groups()
@@ -392,7 +465,7 @@ function tsml_count_groups()
 /**
  * return integer number of live locations
  * used: shortcode, admin-import.php, tsml_ajax_import()
- * 
+ *
  * @return int
  */
 function tsml_count_locations()
@@ -403,7 +476,7 @@ function tsml_count_locations()
 /**
  * return integer number of live meetings
  * used: shortcode, admin-import.php, tsml_ajax_import()
- * 
+ *
  * @return int
  */
 function tsml_count_meetings()
@@ -414,7 +487,7 @@ function tsml_count_meetings()
 /**
  * return integer number of live regions
  * used: shortcode, admin-import.php, tsml_ajax_import()
- * 
+ *
  * @return int
  */
 function tsml_count_regions()
@@ -425,7 +498,7 @@ function tsml_count_regions()
 /**
  * add local overrides to google (this may someday be removed)
  * used: in user themes
- * 
+ *
  * @param mixed $custom_overrides
  * @return void
  */
@@ -438,7 +511,7 @@ function tsml_custom_addresses($custom_overrides)
 /**
  * define custom descriptions for your area
  * used: theme's functions.php
- * 
+ *
  * @param mixed $descriptions
  * @return void
  */
@@ -453,7 +526,7 @@ function tsml_custom_descriptions($descriptions)
 /**
  * define custom flags for your area
  * used: theme's functions.php
- * 
+ *
  * @param mixed $flags
  * @return void
  */
@@ -468,7 +541,7 @@ function tsml_custom_flags($flags)
 /**
  * register custom post types
  * used: init.php on every request, also in change_activation_state() for plugin activation or deactivation
- * 
+ *
  * @return void
  */
 function tsml_custom_post_types()
@@ -602,7 +675,7 @@ function tsml_custom_post_types()
 /**
  * define custom meeting types for your area
  * used: theme's functions.php
- * 
+ *
  * @param mixed $types
  * @return void
  */
@@ -624,7 +697,7 @@ function tsml_custom_types($types)
 
 /**
  * function used for debugging
- * 
+ *
  * @param mixed $obj
  * @return never
  */
@@ -639,7 +712,7 @@ function tsml_dd($obj)
 /**
  * efficiently remove an array of post_ids
  * used: tsml_delete_orphans(), admin-import.php
- * 
+ *
  * @param mixed $post_ids
  * @return void
  */
@@ -649,7 +722,6 @@ function tsml_delete($post_ids)
 
     //special case
     if ($post_ids == 'everything') {
-
         $post_ids = get_posts([
             'post_type' => ['tsml_meeting', 'tsml_location', 'tsml_group'],
             'post_status' => 'any',
@@ -685,7 +757,7 @@ function tsml_delete($post_ids)
 /**
  * efficiently deletes all orphaned locations and groups (have no meetings associated)
  * used: save_post filter
- * 
+ *
  * @return void
  */
 function tsml_delete_orphans()
@@ -708,7 +780,7 @@ function tsml_delete_orphans()
 /**
  * send a nice-looking email
  * used by tsml_ajax_feedback() and save.php (change notifications)
- * 
+ *
  * @param mixed $to
  * @param mixed $subject
  * @param mixed $message
@@ -765,7 +837,7 @@ function tsml_email($to, $subject, $message, $reply_to = false)
 /**
  * display meeting list on home page (must be set to a static page)
  * used: by themes that want it, such as https://github.com/code4recovery/one-page-meeting-list
- * 
+ *
  * @param mixed $wp_query
  * @return void
  */
@@ -787,7 +859,7 @@ function tsml_front_page($wp_query)
 /**
  * request accurate address information from google
  * used: tsml_ajax_import(), tsml_ajax_geocode()
- * 
+ *
  * @param mixed $address
  * @return mixed
  */
@@ -832,7 +904,7 @@ function tsml_geocode($address)
 
 /**
  * call Google for geocoding of the address
- * 
+ *
  * @param mixed $address
  * @return mixed
  */
@@ -968,7 +1040,7 @@ function tsml_geocode_google($address)
 /**
  * return spelled-out meeting types
  * called from save.php (updates) and archive-meetings.php (display)
- * 
+ *
  * @param mixed $types
  * @return string | void
  */
@@ -1020,6 +1092,7 @@ function tsml_languages($types = [])
         'KA' => __('Georgian', '12-step-meeting-list'),
         'KO' => __('Korean', '12-step-meeting-list'),
         'LT' => __('Lithuanian', '12-step-meeting-list'),
+        'LV' => __('Latvian', '12-step-meeting-list'),
         'ML' => __('Malayalam', '12-step-meeting-list'),
         'MT' => __('Maltese', '12-step-meeting-list'),
         'NE' => __('Nepali', '12-step-meeting-list'),
@@ -1145,7 +1218,7 @@ function tsml_link($url, $string, $exclude = '', $class = false)
 
 /**
  * return string link with current query string appended
- * 
+ *
  * @param string $url
  * @param mixed $exclude
  * @return string
@@ -1166,7 +1239,7 @@ function tsml_link_url($url, $exclude = '')
 /**
  * link to meetings page with parameters
  * used: admin_import.php, admin_settings.php, archive-meetings.php, init.php, widgets.php, tsml_geocode_google()
- * 
+ *
  * @param mixed $parameters
  * @return string
  */
@@ -1186,7 +1259,7 @@ function tsml_meetings_url($parameters = [])
 /**
  * convert line breaks in plain text to HTML paragraphs
  * used: save.php in lieu of nl2br()
- * 
+ *
  * @param mixed $string
  * @return string
  */
@@ -1204,7 +1277,7 @@ function tsml_paragraphs($string)
 /**
  * boolean whether current program has types
  * used: meeting edit screen, meeting save
- * 
+ *
  * @return bool
  */
 function tsml_program_has_types()
@@ -1215,7 +1288,7 @@ function tsml_program_has_types()
 
 /**
  * exit if user does not have permission to edit meetings
- * 
+ *
  * @return void
  */
 function tsml_require_meetings_permission()
@@ -1228,7 +1301,7 @@ function tsml_require_meetings_permission()
 
 /**
  * exit if user does not have permission to edit settings
- * 
+ *
  * @return void
  */
 function tsml_require_settings_permission()
@@ -1240,9 +1313,26 @@ function tsml_require_settings_permission()
 }
 
 /**
+ * flag whether a location's map pin was placed manually
+ * used: save.php
+ *
+ * @param int $location_id
+ * @param bool $use_custom_coordinates
+ * @return void
+ */
+function tsml_update_use_custom_coordinates($location_id, $use_custom_coordinates)
+{
+    if ($use_custom_coordinates) {
+        update_post_meta($location_id, 'use_custom_coordinates', 'yes');
+    } else {
+        delete_post_meta($location_id, 'use_custom_coordinates');
+    }
+}
+
+/**
  * set an option with the currently-used types
  * used tsml_import() and save.php
- * 
+ *
  * @return void
  */
 function tsml_update_types_in_use()
@@ -1277,7 +1367,7 @@ function tsml_update_types_in_use()
 /**
  * sanitize a value
  * used: save.php
- * 
+ *
  * @param mixed $type
  * @param mixed $value
  * @return array|string|null
@@ -1310,7 +1400,7 @@ function tsml_sanitize_text_area($value)
 /**
  * does a string end with another string
  * used: save.php
- * 
+ *
  * @param mixed $string
  * @param mixed $end
  * @return bool
@@ -1401,149 +1491,9 @@ function tsml_sanitize_data_sort($string)
 }
 
 /**
- * called by register_activation_hook in admin_import
- * @return void
- */
-function tsml_activate_data_source_scan()
-{
-    // Use wp_next_scheduled to check if the event is already scheduled
-    $timestamp = wp_next_scheduled('tsml_scan_data_source');
-
-    // If $timestamp is false schedule scan since it hasn't been done previously
-    if ($timestamp == false) {
-        // Schedule the event for right now, then to reoccur daily using the hook 'tsml_scan_data_source'
-        wp_schedule_event(time(), 'daily', 'tsml_scan_data_source');
-    }
-}
-
-// function:    scans passed data source url looking for recent updates
-// used:		fired by cron job tsml_scan_data_source
-// todo - think about what the right place for this is
-add_action('tsml_scan_data_source', function ($data_source_url) {
-
-    $data_source_name = null;
-    $data_source_parent_region_id = -1;
-    $data_source_count_meetings = 0;
-
-    $tsml_notification_addresses = tsml_get_option_array('tsml_notification_addresses');
-    $tsml_data_sources = tsml_get_option_array('tsml_data_sources');
-    $data_source_count_meetings = (int) $tsml_data_sources[$data_source_url]['count_meetings'];
-
-    if (empty($tsml_notification_addresses) || $data_source_count_meetings !== 0 || !array_key_exists($data_source_url, $tsml_data_sources)) {
-        return;
-    }
-
-    $data_source_name = $tsml_data_sources[$data_source_url]['name'];
-    $data_source_parent_region_id = $tsml_data_sources[$data_source_url]['parent_region_id'];
-
-    // try fetching
-    $response = wp_safe_remote_get($data_source_url, ['timeout' => 30, 'sslverify' => false]);
-
-    // this runs unattended, so a failure has to be logged or it goes unnoticed
-    $response_error = tsml_import_response_error($response);
-
-    if ($response_error) {
-        tsml_log('data_source_error', __('Feed scan failed', '12-step-meeting-list') . ' - ' . $data_source_name, $response_error);
-        return;
-    }
-
-    if (!($body = json_decode($response['body'], true))) {
-        tsml_log(
-            'data_source_error',
-            __('Feed scan failed', '12-step-meeting-list') . ' - ' . $data_source_name,
-            __('JSON: Syntax error, malformed JSON.', '12-step-meeting-list')
-        );
-        return;
-    }
-
-    // allow reformatting as necessary
-    $meetings = tsml_import_sanitize_meetings($body, $data_source_url, $data_source_parent_region_id);
-
-    // check import feed for changes and return array summing up changes detected
-    $change_log = tsml_import_get_changed_meetings($meetings, $data_source_url);
-
-    // send email notifying admins that this data source needs updating
-    if (is_array($change_log) && count($change_log)) {
-        // translators: %s is the name of the data source
-        $message = '<p>' . sprintf(__('Please sign in to your website and refresh the <strong>%s</strong> feed on the Import & Export page.', '12-step-meeting-list'), $data_source_name) . '</p><br>';
-        $message .= tsml_import_build_change_report($change_log);
-        $import_page_url = admin_url('/edit.php?post_type=tsml_meeting&page=import');
-        $button_text = __('Go to Import & Export page', '12-step-meeting-list');
-        $message .= '<a href="' . $import_page_url . '" style="margin: 0 auto;background-color: #4CAF50;border: none;border-radius: 3px; color: white;padding: 25px 32px;text-align: center;text-decoration: none;display: block;font-size: 18px;">' . $button_text . '</a>';
-        $subject = __('Data Source Changes Detected', '12-step-meeting-list');
-        tsml_email($tsml_notification_addresses, $subject, $message);
-    }
-}, 10, 1);
-
-/**
- * Creates and configures cron job to run a scheduled data source scan
- * 
- * @param mixed $data_source_url
- * @param mixed $data_source_name
- * @return void
- */
-function tsml_schedule_import_scan($data_source_url, $data_source_name)
-{
-
-    $timestamp = tsml_strtotime('tomorrow midnight'); // Use tsml_strtotime to incorporate local site timezone with UTC.
-
-    // Get the timestamp for the next event when found.
-    $ts = wp_next_scheduled("tsml_scan_data_source", array($data_source_url));
-    if ($ts) {
-        $mydisplaytime = tsml_date_localised(get_option('date_format') . ' ' . get_option('time_format'), $ts); // Use tsml_date_localised to convert to specified format with local site timezone included.
-        tsml_alert("The $data_source_name data source's next scheduled run is $mydisplaytime. You can adjust the recurrences and the times that the job ('<strong>tsml_scan_data_source</strong>') runs with the WP_Crontrol plugin.");
-    } else {
-        // When adding a data source we schedule its daily cron job
-        register_activation_hook(__FILE__, 'tsml_activate_data_source_scan');
-
-        // Schedule the refresh
-        if (wp_schedule_event($timestamp, "daily", "tsml_scan_data_source", array($data_source_url)) === false) {
-            tsml_alert("$data_source_name data source scan scheduling failed!");
-        } else {
-            $mydisplaytime = tsml_date_localised(get_option('date_format') . ' ' . get_option('time_format'), $timestamp); // Use tsml_date_localised to convert to specified format with local site timezone included.
-            tsml_alert("The $data_source_name data source's next scheduled run is $mydisplaytime. You can adjust the recurrences and the times that the job ('<strong>tsml_scan_data_source</strong>') runs with the WP_Crontrol plugin.");
-        }
-    }
-}
-
-/**
- * incorporates wp timezone into php's StrToTime() function
- * used: here, admin-import.php
- * 
- * @param mixed $str
- * @return string
- */
-function tsml_strtotime($str)
-{
-    // This function behaves a bit like PHP's StrToTime() function, but taking into account the Wordpress site's timezone
-    // CAUTION: It will throw an exception when it receives invalid input - please catch it accordingly
-    // From https://mediarealm.com.au/
-
-    $tz_string = get_option('timezone_string');
-    $tz_offset = get_option('gmt_offset', 0);
-
-    if (!empty($tz_string)) {
-        // If site timezone option string exists, use it
-        $timezone = $tz_string;
-    } elseif ($tz_offset == 0) {
-        // get UTC offset, if it isn’t set then return UTC
-        $timezone = 'UTC';
-    } else {
-        $timezone = $tz_offset;
-
-        if (substr($tz_offset, 0, 1) != "-" && substr($tz_offset, 0, 1) != "+" && substr($tz_offset, 0, 1) != "U") {
-            $timezone = "+" . $tz_offset;
-        }
-    }
-
-    $datetime = new DateTime($str, new DateTimeZone($timezone));
-    return $datetime->format('U');
-}
-
-/**
  * incorporates wp timezone into php's date() function
- * used: here, admin-import.php
- * 
+ * used: admin_import.php, admin_log.php
+ *
  * @param mixed $format
  * @param mixed $timestamp
  * @return string
@@ -1666,7 +1616,6 @@ function tsml_get_import_hash($meeting)
                 unset($meeting[$field]);
             }
         }
-
     }
     return md5(serialize($meeting));
 }
@@ -1741,8 +1690,9 @@ function tsml_redirect_legacy_query_params()
     if (isset($_GET['tsml-type'])) {
         $types = explode(',', $_GET['tsml-type']);
         foreach ($types as $type) {
-            if (array_key_exists($type, $tsml_programs[$tsml_program]['types']))
+            if (array_key_exists($type, $tsml_programs[$tsml_program]['types'])) {
                 $replacements['type'][] = sanitize_title($tsml_programs[$tsml_program]['types'][$type]);
+            }
         }
     }
 
