@@ -29,7 +29,7 @@ add_action('admin_menu', function () {
         'edit.php?post_type=tsml_meeting',
         __('Import & Export', '12-step-meeting-list'),
         __('Import & Export', '12-step-meeting-list'),
-        TSML_MEETINGS_PERMISSION,
+        TSML_SETTINGS_PERMISSION,
         'import',
         'tsml_import_page'
     );
