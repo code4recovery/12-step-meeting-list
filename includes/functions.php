@@ -101,6 +101,11 @@ function tsml_assets()
             'tsml_debug' => !!$tsml_debug,
             'map' => $tsml_map,
             'nonce' => wp_create_nonce($tsml_nonce),
+            'strings' => [
+                // translators: %s is the error returned by the server, such as 504 Gateway Timeout
+                'import_failed' => __('The import stopped because the server did not respond (%s). Meetings in the last batch may not have been imported.', '12-step-meeting-list'),
+                'import_resume' => __('Resume import', '12-step-meeting-list'),
+            ],
         ]);
     } else {
         // public page assets
