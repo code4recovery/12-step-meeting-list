@@ -659,7 +659,8 @@ function tsml_load_config()
 {
     global $tsml_days, $tsml_days_order, $tsml_programs, $tsml_slug, $tsml_strings, $tsml_user_interface, $tsml_types_in_use, $tsml_meeting_attendance_options, $tsml_columns;
 
-    // load internationalization
+    // load internationalization, falling back to another variant of the same language (eg es_MX to es_ES)
+    add_filter('load_textdomain_mofile', 'tsml_mofile_fallback', 10, 2);
     load_plugin_textdomain('12-step-meeting-list', false, '12-step-meeting-list/languages');
 
     // define attendance options

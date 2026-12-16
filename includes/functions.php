@@ -1190,6 +1190,42 @@ function tsml_languages($types = [])
 }
 
 /**
+ * When there's no translation for the exact locale, fall back to a bundled one in the same language,
+ * eg es_MX uses es_ES and fr_CA uses fr_FR. Used with the load_textdomain_mofile filter.
+ * @param string $mofile path WordPress is about to load
+ * @param string $domain text domain being loaded
+ * @return string path to load
+ */
+function tsml_mofile_fallback($mofile, $domain)
+{
+    if ($domain !== '12-step-meeting-list' || file_exists($mofile)) {
+        return $mofile;
+    }
+
+    if (!preg_match('/^12-step-meeting-list-(([a-z]{2,3})(_[A-Za-z0-9_]+)?)\.mo$/', basename($mofile), $matches)) {
+        return $mofile;
+    }
+    list(, $locale, $language) = $matches;
+
+    // exact locale first, then the bare language, then any regional variant of it
+    $prefix = TSML_PATH . 'languages/12-step-meeting-list-';
+    $candidates = [$prefix . $locale . '.mo', $prefix . $language . '.mo'];
+    $variants = glob($prefix . $language . '_*.mo');
+    if ($variants) {
+        sort($variants);
+        $candidates = array_merge($candidates, $variants);
+    }
+
+    foreach ($candidates as $candidate) {
+        if (file_exists($candidate)) {
+            return $candidate;
+        }
+    }
+
+    return $mofile;
+}
+
+/**
  * Render an anchor tag with a class
  * @deprecated this function is no longer used. it will be removed in the future
  * @param mixed $url
