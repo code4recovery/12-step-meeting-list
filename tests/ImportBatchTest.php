@@ -29,6 +29,7 @@ class ImportBatchTest extends WP_Ajax_UnitTestCase
     public function tear_down()
     {
         delete_option('tsml_import_buffer');
+        delete_option('tsml_import_finalize_pending');
         unset($_POST['action'], $_POST['nonce']);
         parent::tear_down();
     }
@@ -98,6 +99,41 @@ class ImportBatchTest extends WP_Ajax_UnitTestCase
         tsml_import_buffer_next(1);
 
         $this->assertCount(1, tsml_get_all_locations(['publish', 'draft']));
+    }
+
+    public function test_completed_import_leaves_no_tidy_up_pending()
+    {
+        $this->buffer_meetings(3);
+
+        tsml_import_buffer_next(2);
+        $this->assertNotFalse(get_option('tsml_import_finalize_pending'));
+
+        tsml_import_buffer_next(2);
+        $this->assertFalse(get_option('tsml_import_finalize_pending'));
+        $this->assertFalse(tsml_import_finalize_if_pending());
+    }
+
+    public function test_interrupted_last_batch_is_tidied_up_later()
+    {
+        $this->buffer_meetings(3);
+        tsml_import_buffer_next(2);
+        delete_option('tsml_types_in_use');
+
+        // the last batch takes the rest of the buffer, then the request dies before the tidy-up
+        delete_option('tsml_import_buffer');
+
+        $this->assertTrue(tsml_import_finalize_if_pending());
+        $this->assertFalse(get_option('tsml_import_finalize_pending'));
+        $this->assertContains('O', get_option('tsml_types_in_use'));
+    }
+
+    public function test_no_early_tidy_up_while_meetings_are_waiting()
+    {
+        $this->buffer_meetings(3);
+        tsml_import_buffer_next(2);
+
+        $this->assertFalse(tsml_import_finalize_if_pending());
+        $this->assertNotFalse(get_option('tsml_import_finalize_pending'));
     }
 
     public function test_ajax_import_requires_a_nonce()

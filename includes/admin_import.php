@@ -166,6 +166,9 @@ if (!function_exists('tsml_import_page')) {
             );
         }
 
+        // finish the tidy-up if an import's last batch was interrupted
+        tsml_import_finalize_if_pending();
+
         // check for existing import buffer
         $meetings = tsml_get_option_array('tsml_import_buffer');
 

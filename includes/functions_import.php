@@ -296,6 +296,11 @@ function tsml_import_buffer_next($limit = 25, $finalize_every_batch = false)
         delete_option('tsml_import_buffer');
     }
 
+    // remember that a tidy-up is owed, so it still happens if this request dies before finishing
+    if (count($meetings)) {
+        update_option('tsml_import_finalize_pending', time(), false);
+    }
+
     // get lookups, todo consider adding regions to this
     $locations = $groups = [];
 
@@ -567,6 +572,21 @@ function tsml_import_buffer_next($limit = 25, $finalize_every_batch = false)
 }
 
 /**
+ * run the tidy-up if an import's last batch was interrupted before it could
+ * used: import page and the auto import cron
+ *
+ * @return bool whether the tidy-up ran
+ */
+function tsml_import_finalize_if_pending()
+{
+    if (!get_option('tsml_import_finalize_pending') || count(tsml_get_option_array('tsml_import_buffer'))) {
+        return false;
+    }
+    tsml_import_finalize();
+    return true;
+}
+
+/**
  * tidy up after the last batch of an import: remove orphans, refresh counts and rebuild caches
  * used: tsml_import_buffer_next()
  *
@@ -598,6 +618,9 @@ function tsml_import_finalize()
 
     // update viewport biasing for geocoding
     tsml_bounds();
+
+    // the tidy-up is done
+    delete_option('tsml_import_finalize_pending');
 
     // now format the counts for JSON output
     foreach ($tsml_data_sources as $url => $props) {
@@ -1342,7 +1365,9 @@ function tsml_auto_import_check()
 
     //  1. If buffer has meetings to import, pull next 10
     $meetings = tsml_get_option_array('tsml_import_buffer');
-    if (count($meetings)) {
+    if (tsml_import_finalize_if_pending()) {
+        // an import's last batch was interrupted, and its tidy-up is now done
+    } elseif (count($meetings)) {
         // cron batches are minutes apart, so refresh the public list after each one
         tsml_import_buffer_next(10, true);
     } else {
