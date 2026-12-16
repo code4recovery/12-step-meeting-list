@@ -293,6 +293,7 @@ Yes, you will need to know the key name of the field. Then include an array in y
 * Security: limit Import & Export to editors and administrators, and require permission to manage regions to delete on import [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2073)
 * Speed up CSV imports, and show an error with a Resume button if an import stops [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2070)
 * Add French translation [more info](https://github.com/code4recovery/12-step-meeting-list/pull/1972)
+* Add German, Spanish, Japanese, Dutch, Brazilian Portuguese, Slovak, Swedish and Thai translations, and fall back to a translation in the same language for regional locales [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2071)
 
 = 3.19.21 =
 * Rebuild the meetings cache when a region is edited or deleted [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2052)
