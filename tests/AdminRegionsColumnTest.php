@@ -5,15 +5,6 @@
  */
 class AdminRegionsColumnTest extends WP_UnitTestCase
 {
-    public static function set_up_before_class()
-    {
-        parent::set_up_before_class();
-        // The admin listings only load in wp-admin, and these callbacks live there.
-        if (!has_filter('manage_edit-tsml_region_columns')) {
-            require_once dirname(__DIR__) . '/includes/admin_lists.php';
-        }
-    }
-
     private function region_with_meetings(int $count): int
     {
         $region = self::factory()->term->create([

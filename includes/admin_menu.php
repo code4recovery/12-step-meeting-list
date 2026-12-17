@@ -10,19 +10,26 @@ add_action('admin_menu', function () {
 
     $badge = $warnings ? ' <span class="update-plugins"><span class="update-count">' . $warnings . '</span></span>' : '';
 
+    // regions and districts are managed with the taxonomies' own permission (manage_categories by default),
+    // so don't show those links to users, such as Authors, who would only get an error page
+    $region_taxonomy = get_taxonomy('tsml_region');
+    $district_taxonomy = get_taxonomy('tsml_district');
+    $manage_regions = $region_taxonomy ? $region_taxonomy->cap->manage_terms : 'manage_categories';
+    $manage_districts = $district_taxonomy ? $district_taxonomy->cap->manage_terms : 'manage_categories';
+
     // add menu items
     add_submenu_page(
         'edit.php?post_type=tsml_meeting',
         __('Regions', '12-step-meeting-list'),
         __('Regions', '12-step-meeting-list'),
-        TSML_MEETINGS_PERMISSION,
+        $manage_regions,
         'edit-tags.php?taxonomy=tsml_region&post_type=tsml_location'
     );
     add_submenu_page(
         'edit.php?post_type=tsml_meeting',
         __('Districts', '12-step-meeting-list'),
         __('Districts', '12-step-meeting-list'),
-        TSML_MEETINGS_PERMISSION,
+        $manage_districts,
         'edit-tags.php?taxonomy=tsml_district&post_type=tsml_group'
     );
     add_submenu_page(
