@@ -13,13 +13,25 @@ add_filter('wp_insert_post_data', function ($post) {
             $title = empty($_POST['location']) ? __('New Meeting', '12-step-meeting-list') : $_POST['location'];
             $title .= in_array($_POST['day'], ['0', '1', '2', '3', '4', '5', '6']) ? ' ' . $tsml_days[$_POST['day']] : '';
             $title .= empty($_POST['time']) ? '' : ' ' . $_POST['time'];
-            $post['post_title'] = $title;
+            // this runs after WordPress has sanitized the post
+            $post['post_title'] = sanitize_text_field($title);
         }
     }
 
     return $post;
 }, '99', 2);
 
+
+// tell the user when changes to a shared location or group were not saved
+add_action('admin_notices', function () {
+    if (!empty($_GET['tsml_shared_unchanged'])) {
+        tsml_alert(__('This location or group is also used by meetings you can\'t edit, so its details were not changed. Please ask an editor to update them.', '12-step-meeting-list'), 'warning');
+    }
+});
+add_filter('removable_query_args', function ($args) {
+    $args[] = 'tsml_shared_unchanged';
+    return $args;
+});
 
 // handle all the metadata, location
 add_action('post_updated', function ($post_id, $post, $post_before) {
@@ -35,10 +47,14 @@ add_action('post_updated', function ($post_id, $post, $post_before) {
     if (!isset($_POST['tsml_nonce']) || !wp_verify_nonce($_POST['tsml_nonce'], $tsml_nonce)) {
         return;
     }
-    if (!isset($_POST['post_type']) || ($_POST['post_type'] != 'tsml_meeting')) {
+    if (!isset($_POST['post_type']) || ($_POST['post_type'] != 'tsml_meeting') || $post->post_type !== 'tsml_meeting') {
         return;
     }
     tsml_require_meetings_permission();
+
+    // locations and groups are shared, so check permission before changing one that already exists
+    $can_edit_location = $can_edit_group = true;
+    $shared_unchanged = false;
 
     // sanitize strings (website, website_2, paypal are not included)
     $strings = ['post_title', 'location', 'formatted_address', 'timezone', 'mailing_address', 'venmo', 'square', 'post_status', 'group', 'last_contact', 'conference_url_notes', 'conference_phone', 'conference_phone_notes'];
@@ -224,7 +240,11 @@ add_action('post_updated', function ($post_id, $post, $post_before) {
             ])
         ) {
             $location_id = $locations[0]->ID;
-            if ($locations[0]->post_title != $_POST['location'] || $locations[0]->post_content != $_POST['location_notes']) {
+            $can_edit_location = tsml_can_edit_shared($location_id, $post->ID);
+            if (!$can_edit_location) {
+                $shared_unchanged = html_entity_decode($locations[0]->post_title) != $_POST['location']
+                    || (!empty($_POST['location_notes']) && html_entity_decode($locations[0]->post_content) != $_POST['location_notes']);
+            } elseif ($locations[0]->post_title != $_POST['location'] || $locations[0]->post_content != $_POST['location_notes']) {
                 wp_update_post([
                     'ID' => $location_id,
                     'post_title' => $_POST['location'],
@@ -233,7 +253,7 @@ add_action('post_updated', function ($post_id, $post, $post_before) {
             }
 
             // If the meeting post is published, and the location isn't, then publish the location
-            if ($_POST['post_status'] == 'publish' && $locations[0]->post_status != 'publish') {
+            if ($post->post_status == 'publish' && $locations[0]->post_status != 'publish') {
                 wp_update_post(['ID' => $location_id, 'post_status' => 'publish']);
             }
 
@@ -241,7 +261,7 @@ add_action('post_updated', function ($post_id, $post, $post_before) {
             $keep_custom_coordinates = !$use_custom_coordinates && @$old_meeting->location_id != $location_id
                 && get_post_meta($location_id, 'use_custom_coordinates', true) === 'yes';
 
-            if (!$keep_custom_coordinates) {
+            if ($can_edit_location && !$keep_custom_coordinates) {
                 // latitude longitude only if updated
                 foreach (['latitude', 'longitude'] as $field) {
                     if ($old_meeting->{$field} != $_POST[$field]) {
@@ -250,10 +270,12 @@ add_action('post_updated', function ($post_id, $post, $post_before) {
                 }
                 tsml_update_use_custom_coordinates($location_id, $use_custom_coordinates);
             }
-            update_post_meta($location_id, 'approximate', $approximate ? 'yes' : 'no');
+            if ($can_edit_location) {
+                update_post_meta($location_id, 'approximate', $approximate ? 'yes' : 'no');
+            }
 
             // update region
-            if (@$old_meeting->region_id != @$_POST['region']) {
+            if ($can_edit_location && @$old_meeting->region_id != @$_POST['region']) {
                 if (!empty($_POST['region'])) {
                     wp_set_object_terms($location_id, intval($_POST['region']), 'tsml_region');
                 } else {
@@ -280,13 +302,13 @@ add_action('post_updated', function ($post_id, $post, $post_before) {
         }
 
         // update address & info on location
-        if ($location_id && (html_entity_decode($old_meeting->formatted_address) != $_POST['formatted_address'])) {
+        if ($location_id && $can_edit_location && (html_entity_decode($old_meeting->formatted_address) != $_POST['formatted_address'])) {
             update_post_meta($location_id, 'formatted_address', $_POST['formatted_address']);
         }
     }
 
     // save timezone
-    if (strcmp($old_meeting->timezone, $_POST['timezone']) !== 0) {
+    if ($can_edit_location && strcmp($old_meeting->timezone, $_POST['timezone']) !== 0) {
         if (!tsml_timezone_is_valid($_POST['timezone'])) {
             delete_post_meta($location_id, 'timezone');
         } else {
@@ -294,14 +316,20 @@ add_action('post_updated', function ($post_id, $post, $post_before) {
         }
     }
 
+    // this meeting and the others at its location, for the "apply to all meetings" options below
+    $location_meeting_ids = [$post->ID];
+    if (!empty($old_meeting->location_meetings)) {
+        foreach (wp_list_pluck($old_meeting->location_meetings, 'id') as $meeting_id) {
+            if ($meeting_id != $post->ID && current_user_can('edit_post', $meeting_id)) {
+                $location_meeting_ids[] = $meeting_id;
+            }
+        }
+    }
+
     // set parent on this post (or all meetings at location) without re-triggering the save_posts hook (update 7/25/17: removing post_status from this)
     if (($old_meeting->post_parent != $location_id)) {
-        if (empty($_POST['apply_address_to_location'])) {
-            $wpdb->query($wpdb->prepare('UPDATE ' . $wpdb->posts . ' SET post_parent = %d WHERE ID = %d', $location_id, $post->ID));
-        } else {
-            foreach ($old_meeting->location_meetings as $meeting) {
-                $wpdb->query($wpdb->prepare('UPDATE ' . $wpdb->posts . ' SET post_parent = %d WHERE ID = %d', $location_id, $meeting['id']));
-            }
+        foreach (empty($_POST['apply_address_to_location']) ? [$post->ID] : $location_meeting_ids as $meeting_id) {
+            $wpdb->query($wpdb->prepare('UPDATE ' . $wpdb->posts . ' SET post_parent = %d WHERE ID = %d', $location_id, $meeting_id));
         }
     }
 
@@ -324,7 +352,10 @@ add_action('post_updated', function ($post_id, $post, $post_before) {
         // group
         if ($groups = $wpdb->get_results($wpdb->prepare('SELECT ID, post_title, post_content FROM ' . $wpdb->posts . ' WHERE post_type = "tsml_group" AND post_title = "%s" ORDER BY id', stripslashes($_POST['group'])))) {
             $contact_entity_id = $groups[0]->ID;
-            if ($groups[0]->post_title != $_POST['group'] || $groups[0]->post_content != $_POST['group_notes']) {
+            $can_edit_group = tsml_can_edit_shared($contact_entity_id, $post->ID);
+            if (!$can_edit_group) {
+                $shared_unchanged = $shared_unchanged || (!empty($_POST['group_notes']) && html_entity_decode($groups[0]->post_content) != $_POST['group_notes']);
+            } elseif ($groups[0]->post_title != $_POST['group'] || $groups[0]->post_content != $_POST['group_notes']) {
                 wp_update_post([
                     'ID' => $contact_entity_id,
                     'post_title' => $_POST['group'],
@@ -332,7 +363,7 @@ add_action('post_updated', function ($post_id, $post, $post_before) {
                 ]);
             }
             // update region
-            if (!empty($_POST['district']) && $old_meeting->district_id != $_POST['district']) {
+            if ($can_edit_group && !empty($_POST['district']) && $old_meeting->district_id != $_POST['district']) {
                 wp_set_object_terms($contact_entity_id, intval($_POST['district']), 'tsml_district');
             }
         } else {
@@ -349,12 +380,8 @@ add_action('post_updated', function ($post_id, $post, $post_before) {
 
         // save to meetings(s)
         if ($old_meeting->group_id != $contact_entity_id) {
-            if (empty($_POST['apply_group_to_location'])) {
-                update_post_meta($post->ID, 'group_id', $contact_entity_id);
-            } else {
-                foreach ($old_meeting->location_meetings as $meeting) {
-                    update_post_meta($meeting['id'], 'group_id', $contact_entity_id);
-                }
+            foreach (empty($_POST['apply_group_to_location']) ? [$post->ID] : $location_meeting_ids as $meeting_id) {
+                update_post_meta($meeting_id, 'group_id', $contact_entity_id);
             }
         }
 
@@ -383,11 +410,19 @@ add_action('post_updated', function ($post_id, $post, $post_before) {
 
     // loop through and validate each field
     foreach ($tsml_contact_fields as $field => $type) {
-        if (empty($_POST[$field])) {
+        if (!$can_edit_group) {
+            $shared_unchanged = $shared_unchanged || (!empty($_POST[$field]) && tsml_sanitize($type, wp_unslash($_POST[$field])) != get_post_meta($contact_entity_id, $field, true));
+        } elseif (empty($_POST[$field])) {
             delete_post_meta($contact_entity_id, $field);
         } else {
             update_post_meta($contact_entity_id, $field, tsml_sanitize($type, $_POST[$field]));
         }
+    }
+
+    if ($shared_unchanged) {
+        add_filter('redirect_post_location', function ($url) {
+            return add_query_arg('tsml_shared_unchanged', 1, $url);
+        });
     }
 
     // deleted orphaned locations and groups

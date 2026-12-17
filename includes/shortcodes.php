@@ -30,7 +30,7 @@ function tsml_next_meetings($arguments)
         $meeting_types = $classes = '';
         if (!empty($meeting['types'])) {
             $classes = tsml_to_css_classes($meeting['types']);
-            $meeting_types = ' <small><span class="meeting_types">' . tsml_format_types($meeting['types']) . '</span></small>';
+            $meeting_types = ' <small><span class="meeting_types">' . esc_html(tsml_format_types($meeting['types'])) . '</span></small>';
         }
 
         if (!empty($meeting['notes'])) {
@@ -53,14 +53,14 @@ function tsml_next_meetings($arguments)
             $region = $meeting['region'];
         }
 
-        $rows .= '<tr class="meeting ' . $classes . ' attendance-' . $meeting['attendance_option'] . '">
-				<td class="time">' . tsml_format_time($meeting['time']) . '</td>
-				<td class="name"><a href="' . $meeting['url'] . '">' . @$meeting['name'] . '</a>' . $meeting_types . '</td>
+        $rows .= '<tr class="' . esc_attr('meeting ' . $classes . ' attendance-' . $meeting['attendance_option']) . '">
+				<td class="time">' . esc_html(tsml_format_time($meeting['time'])) . '</td>
+				<td class="name"><a href="' . esc_url($meeting['url']) . '">' . esc_html(@$meeting['name']) . '</a>' . $meeting_types . '</td>
 				<td class="location">
-					<div class="location-name">' . $meeting_location . '</div>
+					<div class="location-name">' . esc_html($meeting_location) . '</div>
 					<div class="attendance-option attendance-' . $meeting['attendance_option'] . '"><small>' . ($meeting['attendance_option'] != 'in_person' ? $tsml_meeting_attendance_options[$meeting['attendance_option']] : '') . '</small></div>
 				</td>
-				<td class="region">' . $region . '</td>
+				<td class="region">' . esc_html($region) . '</td>
 			</tr>';
     }
     return '
@@ -236,7 +236,7 @@ add_shortcode('tsml_regions_list', function () {
                     ['tsml-day' => 'any', 'tsml-region' => $term->slug]
                 );
             }
-            $term = '<li><a href="' . $filter_url . '">' . $term->name . '</a>' . get_regions($term->term_id) . '</li>';
+            $term = '<li><a href="' . $filter_url . '">' . esc_html($term->name) . '</a>' . get_regions($term->term_id) . '</li>';
         }
         return '<ul>' . implode($terms) . '</ul>';
     }

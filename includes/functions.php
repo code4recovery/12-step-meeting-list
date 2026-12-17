@@ -1341,6 +1341,64 @@ function tsml_require_meetings_permission()
 }
 
 /**
+ * can the current user change a location or group? these are shared between meetings and are public straight away,
+ * so users who can't edit other people's posts need to be able to edit every meeting that uses it
+ * used: save.php, admin_meeting.php, tsml_get_own_group_ids()
+ *
+ * @param int $post_id location or group
+ * @param int $saving_meeting_id meeting being saved, which WordPress has already checked
+ * @return bool
+ */
+function tsml_can_edit_shared($post_id, $saving_meeting_id = 0)
+{
+    global $wpdb;
+
+    if (current_user_can('edit_others_posts')) {
+        return true;
+    }
+
+    // query directly so that drafts and trashed meetings count too
+    if (get_post_type($post_id) === 'tsml_group') {
+        $meeting_ids = $wpdb->get_col($wpdb->prepare("SELECT p.ID FROM $wpdb->posts p JOIN $wpdb->postmeta m ON m.post_id = p.ID WHERE p.post_type = 'tsml_meeting' AND m.meta_key = 'group_id' AND m.meta_value = %s", $post_id));
+    } else {
+        $meeting_ids = $wpdb->get_col($wpdb->prepare("SELECT ID FROM $wpdb->posts WHERE post_type = 'tsml_meeting' AND post_parent = %d", $post_id));
+    }
+
+    foreach ($meeting_ids as $meeting_id) {
+        if (intval($meeting_id) !== intval($saving_meeting_id) && !current_user_can('edit_post', $meeting_id)) {
+            return false;
+        }
+    }
+
+    return count($meeting_ids) > 0;
+}
+
+/**
+ * get the groups the current user can change because they're only used by meetings the user can edit
+ * used: ajax.php
+ *
+ * @return int[]
+ */
+function tsml_get_own_group_ids()
+{
+    global $wpdb;
+    $group_ids = $wpdb->get_col($wpdb->prepare("SELECT DISTINCT m.meta_value FROM $wpdb->postmeta m JOIN $wpdb->posts p ON p.ID = m.post_id WHERE p.post_type = 'tsml_meeting' AND m.meta_key = 'group_id' AND p.post_author = %d", get_current_user_id()));
+    return array_values(array_filter(array_map('intval', $group_ids), 'tsml_can_edit_shared'));
+}
+
+/**
+ * is this contact field about a person, eg contact_1_phone, rather than the group's own public details?
+ * used: ajax.php
+ *
+ * @param string $field
+ * @return bool
+ */
+function tsml_is_private_contact_field($field)
+{
+    return (bool) preg_match('/^contact_\d+_/', $field);
+}
+
+/**
  * exit if user does not have permission to import and export meetings
  *
  * @return void

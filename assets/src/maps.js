@@ -41,10 +41,20 @@ function createMap(scrollwheel, locations, searchLocation) {
 	setMapMarkers(locations, searchLocation);
 }
 
+// make meeting data safe to insert as HTML. ampersands are left alone because the data can already
+// contain entities, eg Polish uses &oacute;, and an entity can't create a tag or end an attribute
+function tsmlEscapeHtml(str) {
+	if (str == null) return '';
+	var entities = {'<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#039;'};
+	return str.toString().replace(/[<>"']/g, function (char) {
+		return entities[char];
+	});
+}
+
 // format an address: replace commas with breaks
 function formatAddress(address, street_only) {
 	if (!address) return '';
-	address = address.split(', ');
+	address = tsmlEscapeHtml(address).split(', ');
 	if (street_only) return address[0];
 	if (address[address.length - 1] == 'USA') {
 		address.pop(); //don't show USA
@@ -56,6 +66,7 @@ function formatAddress(address, street_only) {
 
 // format a link to a meeting result page, preserving all but the excluded query string keys
 function formatLink(url, text, exclude) {
+	text = tsmlEscapeHtml(text);
 	if (!url) return text;
 	if (location.search) {
 		var query_pairs = location.search.substr(1).split('&');
@@ -68,7 +79,7 @@ function formatLink(url, text, exclude) {
 			url += (url.indexOf('?') == -1 ? '?' : '&') + new_query_pairs.join('&');
 		}
 	}
-	return '<a href="' + url + '">' + text + '</a>';
+	return '<a href="' + tsmlEscapeHtml(url) + '">' + text + '</a>';
 }
 
 // remove search marker
@@ -265,3 +276,4 @@ window.formatLink = formatLink;
 window.getMap = getMap;
 window.getMapMarkers = getMapMarkers;
 window.removeSearchMarker = removeSearchMarker;
+window.tsmlEscapeHtml = tsmlEscapeHtml;

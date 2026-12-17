@@ -212,6 +212,11 @@ add_filter('bulk_actions-edit-tsml_meeting', function ($bulk_array) {
 add_filter('handle_bulk_actions-edit-tsml_meeting', function ($redirect, $doaction, $object_ids) {
     tsml_require_meetings_permission();
 
+    // WordPress leaves it to custom bulk actions to check permission for each post
+    $object_ids = array_filter((array) $object_ids, function ($post_id) {
+        return get_post_type($post_id) === 'tsml_meeting' && current_user_can('edit_post', $post_id);
+    });
+
     // handle tsml_add_tc
     // let's remove query args first
     $redirect = remove_query_arg(['tsml_add_tc'], $redirect);

@@ -623,7 +623,7 @@ jQuery(function ($) {
 
 								case 'location':
 									row += '<td class="location" data-sort="' + sanitizeDataSort(obj.location) + '-' + sort_time + '">';
-									row += '<div class="location-name notranslate">' + obj.location + '</div>';
+									row += '<div class="location-name notranslate">' + tsmlEscapeHtml(obj.location) + '</div>';
 									row += '<div class="attendance-' + obj.attendance_option + '"><small>';
 									switch (obj.attendance_option) {
 										case 'online':
@@ -653,7 +653,7 @@ jQuery(function ($) {
 									}
 
 									row += '<td class="location" data-sort="' + sanitizeDataSort(obj.location) + '-' + sort_time + '">';
-									row += '<div class="location-name notranslate">' + meeting_location + '</div>';
+									row += '<div class="location-name notranslate">' + tsmlEscapeHtml(meeting_location) + '</div>';
 									row += '<div class="attendance-' + obj.attendance_option + '"><small>';
 									switch (obj.attendance_option) {
 										case 'online':
@@ -690,7 +690,7 @@ jQuery(function ($) {
 										'-' +
 										sort_time +
 										'">' +
-										(obj.sub_region || obj.region || '') +
+										tsmlEscapeHtml(obj.sub_region || obj.region) +
 										'</td>';
 									break;
 
@@ -701,7 +701,7 @@ jQuery(function ($) {
 										'-' +
 										sort_time +
 										'">' +
-										(obj.sub_district || obj.district || '') +
+										tsmlEscapeHtml(obj.sub_district || obj.district) +
 										'</td>';
 									break;
 
@@ -912,9 +912,13 @@ jQuery(function ($) {
 			this.widget().menu('option', 'items', '> :not(.ui-autocomplete-category)');
 		},
 		_renderItem: function (ul, item) {
-			var matcher = new RegExp($.ui.autocomplete.escapeRegex(this.term), 'ig');
-			var output = item.label.replace(matcher, '<strong>' + this.term + '</strong>');
-			return $('<li>').attr('data-value', item.value).append(output).appendTo(ul);
+			//names are plain text here, so never insert them as HTML. odd parts are the matches
+			var matcher = new RegExp('(' + $.ui.autocomplete.escapeRegex(this.term) + ')', 'i');
+			var $li = $('<li>').attr('data-value', item.value);
+			$.each(item.label.split(matcher), function (index, part) {
+				$li.append(index % 2 ? $('<strong>').text(part) : document.createTextNode(part));
+			});
+			return $li.appendTo(ul);
 		},
 		_renderMenu: function (ul, items) {
 			var that = this,

@@ -41,8 +41,6 @@ add_action('tsml_region_edit_form_fields', function ($term) {
 add_action(
     'edited_tsml_region',
     function ($region_id) {
-        tsml_require_meetings_permission();
-
         // set updated time for all meetings in this region and its sub-regions
         // (the region filter takes a slug, and an empty filter would match every meeting)
         $region = get_term($region_id, 'tsml_region');
@@ -54,7 +52,7 @@ add_action(
         }
 
         // delete this region and reassign its locations to another region
-        if (!empty($_POST['delete_and_reassign'])) {
+        if (!empty($_POST['delete_and_reassign']) && current_user_can('delete_term', $region_id)) {
             $location_ids = get_posts([
                 'post_type' => 'tsml_location',
                 'numberposts' => -1,

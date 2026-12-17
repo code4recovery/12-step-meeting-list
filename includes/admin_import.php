@@ -16,7 +16,11 @@ if (!function_exists('tsml_import_page')) {
         $tsml_data_sources = tsml_get_option_array('tsml_data_sources');
 
         // deleting on import can also remove regions and districts, so it needs permission to manage terms
-        $can_delete_on_import = current_user_can('manage_categories');
+        $manage_terms = array_unique([
+            get_taxonomy('tsml_region')->cap->manage_terms,
+            get_taxonomy('tsml_district')->cap->manage_terms,
+        ]);
+        $can_delete_on_import = count(array_filter($manage_terms, 'current_user_can')) === count($manage_terms);
 
         // is this a valid TSML post
         $valid_nonce = isset($_POST['tsml_nonce']) && wp_verify_nonce($_POST['tsml_nonce'], $tsml_nonce);
@@ -25,7 +29,7 @@ if (!function_exists('tsml_import_page')) {
         $delete = empty($_POST['delete']) ? 'nothing' : $_POST['delete'];
         if (isset($_FILES['tsml_import']) && $valid_nonce && $delete !== 'nothing' && !$can_delete_on_import) {
             // translators: %s is the permission required
-            wp_die(wp_kses(sprintf(__('You do not have sufficient permissions to delete meetings when importing (<code>%s</code>).', '12-step-meeting-list'), 'manage_categories'), TSML_ALLOWED_HTML));
+            wp_die(wp_kses(sprintf(__('You do not have sufficient permissions to delete meetings when importing (<code>%s</code>).', '12-step-meeting-list'), implode(', ', $manage_terms)), TSML_ALLOWED_HTML));
         }
 
         // if posting a CSV, check for errors and add it to the import buffer
@@ -595,7 +599,7 @@ if (!function_exists('tsml_import_page')) {
                             <?php
                             if ($meetings) { ?>
                                 <p>
-                                    <a href="<?php echo esc_attr(admin_url('admin-ajax.php') . '?action=csv') ?>" target="_blank"
+                                    <a href="<?php echo esc_attr(admin_url('admin-ajax.php') . '?action=csv&nonce=' . wp_create_nonce($tsml_nonce)) ?>" target="_blank"
                                         class="button">
                                         <?php esc_html_e('Download CSV', '12-step-meeting-list') ?>
                                     </a>

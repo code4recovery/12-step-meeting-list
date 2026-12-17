@@ -30,6 +30,7 @@ add_action('wp_ajax_tsml_groups', function () {
     tsml_require_meetings_permission();
 
     $groups = get_posts(['post_type' => 'tsml_group', 'numberposts' => -1]);
+    $editable_group_ids = current_user_can('edit_others_posts') ? wp_list_pluck($groups, 'ID') : tsml_get_own_group_ids();
     $results = [];
     foreach ($groups as $group) {
         $group_custom = get_post_meta($group->ID);
@@ -42,6 +43,10 @@ add_action('wp_ajax_tsml_groups', function () {
         ];
 
         foreach ($tsml_contact_fields as $field => $type) {
+            // people's names, emails and phone numbers are only for users who can edit the group
+            if (tsml_is_private_contact_field($field) && !in_array($group->ID, $editable_group_ids)) {
+                continue;
+            }
             $result[$field] = !empty($group_custom[$field][0]) ? $group_custom[$field][0] : null;
         }
 
@@ -142,7 +147,7 @@ add_action('wp_ajax_tsml_address', function () {
 // linked from admin_import.php
 add_action('wp_ajax_contacts', function () {
     global $wpdb, $tsml_nonce;
-    tsml_require_meetings_permission();
+    tsml_require_import_permission();
     if (!isset($_GET['nonce']) || !wp_verify_nonce($_GET['nonce'], $tsml_nonce)) {
         wp_die(__('Security check failed.', '12-step-meeting-list'), 403);
     }
@@ -162,10 +167,13 @@ add_action('wp_ajax_contacts', function () {
 add_action('wp_ajax_csv', function () {
 
     // going to need this later
-    global $tsml_days, $tsml_programs, $tsml_program, $tsml_sharing, $tsml_export_columns, $tsml_custom_meeting_fields;
+    global $tsml_days, $tsml_programs, $tsml_program, $tsml_sharing, $tsml_export_columns, $tsml_custom_meeting_fields, $tsml_nonce;
 
-    // security
-    tsml_require_meetings_permission();
+    // security: the export includes private contact information
+    tsml_require_import_permission();
+    if (!isset($_GET['nonce']) || !wp_verify_nonce($_GET['nonce'], $tsml_nonce)) {
+        wp_die(esc_html__('Security check failed.', '12-step-meeting-list'), 403);
+    }
 
     // get data source
     $meetings = tsml_get_meetings([], false, true);
@@ -317,14 +325,18 @@ function tsml_ajax_geocode()
 // function: get a list of all the geocodes in the database
 // used: for debugging
 add_action('wp_ajax_tsml_geocodes', function () {
-    global $tsml_google_overrides;
+    global $tsml_google_overrides, $tsml_nonce;
 
-    tsml_require_meetings_permission();
+    // the cache includes addresses that visitors have searched for
+    tsml_require_settings_permission();
 
     $addresses = tsml_get_option_array('tsml_addresses');
 
     // handle get request to remove an address from the cache
     if (isset($_GET['remove'])) {
+        if (!isset($_GET['nonce']) || !wp_verify_nonce($_GET['nonce'], $tsml_nonce)) {
+            tsml_ajax_unauthorized();
+        }
         $remove = stripslashes($_GET['remove']);
         if (!empty($addresses[$remove])) {
             unset($addresses[$remove]);
@@ -342,7 +354,7 @@ add_action('wp_ajax_tsml_geocodes', function () {
         $addresses[$address]['map_address'] = 'https://www.google.com/maps/search/?api=1&query=' . urlencode($geocode['formatted_address']);
         $addresses[$address]['map_coordinates'] = 'https://www.google.com/maps/search/?api=1&query=' . urlencode($geocode['latitude'] . ',' . $geocode['longitude']);
         if ($geocode['status'] === 'geocode') {
-            $addresses[$address]['remove'] = admin_url('admin-ajax.php?action=tsml_geocodes&remove=' . urlencode($address));
+            $addresses[$address]['remove'] = admin_url('admin-ajax.php?action=tsml_geocodes&nonce=' . wp_create_nonce($tsml_nonce) . '&remove=' . urlencode($address));
         }
     }
 
