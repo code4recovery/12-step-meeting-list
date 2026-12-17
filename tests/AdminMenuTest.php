@@ -8,9 +8,8 @@ class AdminMenuTest extends WP_UnitTestCase
     public static function set_up_before_class()
     {
         parent::set_up_before_class();
-        // add_submenu_page() and the plugin's menu only load in wp-admin
+        // add_submenu_page() only loads in wp-admin (the plugin's menu is loaded in bootstrap.php)
         require_once ABSPATH . 'wp-admin/includes/plugin.php';
-        require_once dirname(__DIR__) . '/includes/admin_menu.php';
     }
 
     public function tear_down()
