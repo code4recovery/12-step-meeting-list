@@ -28,6 +28,8 @@ function tsml_tests_manually_load_plugin()
 
     // admin-only files whose hooks are tested (the plugin loads them only when is_admin())
     require dirname(__DIR__) . '/includes/admin_region.php';
+    require dirname(__DIR__) . '/includes/admin_lists.php';
+    require dirname(__DIR__) . '/includes/admin_menu.php';
 }
 tests_add_filter('muplugins_loaded', 'tsml_tests_manually_load_plugin');
 
