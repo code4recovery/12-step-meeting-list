@@ -364,15 +364,26 @@ add_filter('manage_edit-tsml_region_columns', function ($columns) {
     global $wpdb, $tsml_region_counts;
 
     // get region meeting counts (regions are associated with locations, not meetings)
-    $results = $wpdb->get_results('SELECT 
-        x.term_id, 
-        (SELECT COUNT(*) FROM ' . $wpdb->posts . ' p WHERE p.post_parent IN 
-            (SELECT tr.object_id FROM ' . $wpdb->term_relationships . ' tr WHERE tr.term_taxonomy_id = x.term_taxonomy_id )
-        ) AS meetings
-        FROM wp_term_taxonomy x
-        WHERE x.taxonomy = "tsml_region"');
-    foreach ($results as $result) {
-        $tsml_region_counts[$result->term_id] = $result->meetings;
+    $tsml_region_counts = [];
+    $terms = get_terms([
+        'taxonomy' => 'tsml_region',
+        'hide_empty' => false,
+    ]);
+    foreach (is_array($terms) ? $terms : [] as $term) {
+        $tsml_region_counts[$term->term_id] = 0;
+    }
+    // The tables come from $wpdb so a site with its own prefix counts too.
+    $results = $wpdb->get_results(
+        "SELECT x.term_id, COUNT(p.ID) AS meetings
+        FROM {$wpdb->term_taxonomy} x
+        JOIN {$wpdb->term_relationships} tr ON tr.term_taxonomy_id = x.term_taxonomy_id
+        JOIN {$wpdb->posts} l ON l.ID = tr.object_id AND l.post_type = 'tsml_location'
+        JOIN {$wpdb->posts} p ON p.post_parent = l.ID AND p.post_type = 'tsml_meeting'
+        WHERE x.taxonomy = 'tsml_region'
+        GROUP BY x.term_id"
+    );
+    foreach (is_array($results) ? $results : [] as $result) {
+        $tsml_region_counts[$result->term_id] = (int) $result->meetings;
     }
 
     unset($columns['posts']);
@@ -393,7 +404,7 @@ add_action('manage_tsml_region_custom_column', function ($string, $column_name, 
             'paged' => 1,
         ]);
         return '<a href="' . admin_url("edit.php?$query") . '">' .
-            @$tsml_region_counts[$term->term_id] .
+            (isset($tsml_region_counts[$term->term_id]) ? intval($tsml_region_counts[$term->term_id]) : 0) .
             '</a>';
     }
     return $string;
