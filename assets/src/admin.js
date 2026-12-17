@@ -1,45 +1,71 @@
 jQuery(function ($) {
+	//show an import problem in the error list, with an optional button after it
+	function showImportError(message, $action) {
+		var $errors = $('#tsml_import_errors');
+		if ($errors.hasClass('hidden')) $errors.removeClass('hidden');
+		$errors.append(
+			$('<li>')
+				.text(message + ' ')
+				.append($action)
+		);
+	}
+
 	//recursively run import
 	function runImport() {
-		$.getJSON(tsml.ajaxurl + '?action=tsml_import', function (data) {
-			//update progress bar
-			var $progress = $('body.tsml_meeting_page_import div#tsml_import_progress');
-			var total = $progress.attr('data-total');
-			var percentage = Math.floor(((total - data.remaining) / total) * 95) + 5 + '%';
-			$progress.find('.progress-bar').css({width: percentage}).text(percentage);
+		$.post(tsml.ajaxurl, {action: 'tsml_import', nonce: tsml.nonce}, null, 'json')
+			.done(function (data) {
+				//update progress bar
+				var $progress = $('body.tsml_meeting_page_import div#tsml_import_progress');
+				var total = $progress.attr('data-total');
+				var percentage = Math.floor(((total - data.remaining) / total) * 95) + 5 + '%';
+				$progress.find('.progress-bar').css({width: percentage}).text(percentage);
 
-			//update the counts on the right
-			var $counts = $('#tsml_counts');
-			var types = ['meetings', 'locations', 'groups', 'regions'];
-			for (var i = 0; i < types.length; i++) {
-				var type = types[i];
-				if (data.counts[type] > 0) {
-					if ($counts.hasClass('hidden')) $counts.removeClass('hidden');
-					$li = $counts.find('li.' + type);
-					if ($li.hasClass('hidden')) $li.removeClass('hidden');
-					if ($li.text(data.descriptions[type]));
+				//update the counts on the right (sent with the last batch)
+				if (data.counts) {
+					var $counts = $('#tsml_counts');
+					var types = ['meetings', 'locations', 'groups', 'regions'];
+					for (var i = 0; i < types.length; i++) {
+						var type = types[i];
+						if (data.counts[type] > 0) {
+							if ($counts.hasClass('hidden')) $counts.removeClass('hidden');
+							var $li = $counts.find('li.' + type);
+							if ($li.hasClass('hidden')) $li.removeClass('hidden');
+							$li.text(data.descriptions[type]);
+						}
+					}
 				}
-			}
 
-			//update the counts in the data sources
-			if (data.data_sources) {
-				$.each(data.data_sources, function (url, props) {
-					$('tr[data-source="' + url + '"] td.count_meetings').text(props.count_meetings);
-				});
-			}
+				//update the counts in the data sources
+				if (data.data_sources) {
+					$.each(data.data_sources, function (url, props) {
+						$('tr[data-source="' + url + '"] td.count_meetings').text(props.count_meetings);
+					});
+				}
 
-			//if there are errors, display message and append them to it
-			if (data.errors.length) {
-				$errors = $('#tsml_import_errors');
-				if ($errors.hasClass('hidden')) $errors.removeClass('hidden');
-				for (var i = 0; i < data.errors.length; i++) $errors.append(data.errors[i]);
-			}
+				//if there are errors, display message and append them to it
+				if (data.errors && data.errors.length) {
+					var $errors = $('#tsml_import_errors');
+					if ($errors.hasClass('hidden')) $errors.removeClass('hidden');
+					for (var j = 0; j < data.errors.length; j++) $errors.append(data.errors[j]);
+				}
 
-			//if there are more to import, go again
-			if (data.remaining) runImport();
-		}).fail(function (jqxhr, textStatus, error) {
-			console.warn(textStatus, error);
-		});
+				//if there are more to import, go again
+				if (data.remaining) runImport();
+			})
+			.fail(function (jqxhr, textStatus, error) {
+				console.warn(textStatus, error);
+
+				//don't retry on our own: a proxy timeout can leave the batch still running on the server,
+				//and starting the next batch alongside it could create duplicate locations or groups
+				var detail = jqxhr.status ? jqxhr.status + ' ' + (error || textStatus) : textStatus;
+				var $resume = $('<button type="button" class="button">')
+					.text(tsml.strings.import_resume)
+					.on('click', function () {
+						$(this).closest('li').remove();
+						runImport();
+					});
+				showImportError(tsml.strings.import_failed.replace('%s', detail), $resume);
+			});
 	}
 
 	//import & settings page
