@@ -675,6 +675,41 @@ function tsml_custom_post_types()
             'capabilities' => ['create_posts' => false],
         ]
     );
+
+    tsml_register_post_meta();
+}
+
+/**
+ * register the metadata that the plugin manages, so it can only be changed by the plugin (eg the meeting edit form and
+ * imports) and not through WordPress's generic custom field inputs. fields added by a theme are not affected
+ * used: tsml_custom_post_types()
+ *
+ * @return void
+ */
+function tsml_register_post_meta()
+{
+    global $tsml_contact_fields, $tsml_source_fields_map, $tsml_import_fields, $tsml_entity_fields;
+
+    $keys = array_merge(
+        ['day', 'time', 'end_time', 'types', 'group_id', 'data_source'],
+        ['conference_url', 'conference_url_notes', 'conference_phone', 'conference_phone_notes'],
+        ['formatted_address', 'latitude', 'longitude', 'approximate', 'timezone', 'use_custom_coordinates'],
+        array_keys((array) $tsml_contact_fields),
+        array_keys((array) $tsml_source_fields_map),
+        (array) $tsml_import_fields,
+        (array) $tsml_entity_fields
+    );
+
+    // all keys on all types, because tsml_get_meeting() combines a meeting's metadata with its location's
+    foreach (['tsml_meeting', 'tsml_location', 'tsml_group'] as $post_type) {
+        foreach ($keys as $key) {
+            $args = ['auth_callback' => '__return_false'];
+            if ($key === 'group_id') {
+                $args['sanitize_callback'] = 'absint';
+            }
+            register_post_meta($post_type, $key, $args);
+        }
+    }
 }
 
 /**

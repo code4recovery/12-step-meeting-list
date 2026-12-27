@@ -4,7 +4,7 @@ Donate link: https://code4recovery.org/contribute
 Requires at least: 3.2
 Requires PHP: 7.2
 Tested up to: 7.2
-Stable tag: 3.19.23
+Stable tag: 3.19.24
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -289,9 +289,12 @@ Yes, you will need to know the key name of the field. Then include an array in y
 
 == Changelog ==
 
-= 3.19.23 =
+= 3.19.24 =
 * Add an optional Group ID to groups, expected to be the Fellowship Connection number for A.A., and include `program` and `group_id` in the meetings feed. The feed's `group_id` used to be an internal WordPress ID [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2081)
 * For custom templates: to get a group's meetings, use `tsml_get_group_meetings($meeting->group_id)` instead of `tsml_get_meetings(['group_id' => $meeting->group_id])`, which now expects the new Group ID [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2081)
+
+= 3.19.23 =
+* Security: improve validation of meeting and group data [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2082)
 
 = 3.19.22 =
 * Security: limit Import & Export to editors and administrators, and require permission to manage regions to delete on import [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2073)
