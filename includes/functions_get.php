@@ -158,7 +158,6 @@ function tsml_get_groups()
         }
 
         $groups[$post->ID] = [
-            'group_post_id' => $post->ID, // so as not to conflict with another id when combined
             'group_id' => empty($group_meta[$post->ID]['external_group_id']) ? null : $group_meta[$post->ID]['external_group_id'],
             'group' => $post->post_title,
             'district' => $district,
@@ -606,7 +605,7 @@ function tsml_get_meetings($arguments = [], $from_cache = true, $full_export = f
             foreach ($meeting as $key => $value) {
                 if (empty($meeting[$key]) && $meeting[$key] !== '0') {
                     unset($meeting[$key]);
-                } elseif (in_array($key, ['id', 'day', 'latitude', 'longitude', 'location_id', 'group_post_id', 'region_id', 'district_id'])) {
+                } elseif (in_array($key, ['id', 'day', 'latitude', 'longitude', 'location_id', 'region_id', 'district_id'])) {
                     $meeting[$key] -= 0;
                 }
             }
@@ -637,7 +636,6 @@ function tsml_get_meetings($arguments = [], $from_cache = true, $full_export = f
         'type',
         'query',
         'group_id',
-        'group_post_id',
         'location_id',
         'latitude',
         'longitude',
@@ -701,6 +699,27 @@ function tsml_get_meetings($arguments = [], $from_cache = true, $full_export = f
     });
 
     return $meetings;
+}
+
+/**
+ * get published meetings belonging to a group
+ * used: admin_meeting.php
+ *
+ * @param int $group_post_id the group's post id, not the group_id in the feed
+ * @return array
+ */
+function tsml_get_group_meetings($group_post_id)
+{
+    $meeting_ids = get_posts([
+        'post_type' => 'tsml_meeting',
+        'numberposts' => -1,
+        'fields' => 'ids',
+        'meta_key' => 'group_id',
+        'meta_value' => $group_post_id,
+    ]);
+    return array_values(array_filter(tsml_get_meetings(), function ($meeting) use ($meeting_ids) {
+        return in_array($meeting['id'], $meeting_ids);
+    }));
 }
 
 /**

@@ -417,7 +417,7 @@ add_action('admin_init', function () {
         $meetings = [];
         $district = 0;
         if (!empty($meeting->group_id)) {
-            $meetings = tsml_get_meetings(['group_post_id' => $meeting->group_id]);
+            $meetings = tsml_get_group_meetings($meeting->group_id);
             $district = wp_get_post_terms($meeting->group_id, 'tsml_district', ['fields' => 'ids']);
             if (is_array($district)) {
                 $district = empty($district) ? 0 : $district[0];

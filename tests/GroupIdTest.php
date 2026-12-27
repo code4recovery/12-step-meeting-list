@@ -2,7 +2,7 @@
 
 /**
  * Tests for the group's external id and the program in the meetings feed.
- * In the feed group_id is the external id, and group_post_id is the WordPress post id.
+ * In the feed group_id is the external id, not the group's WordPress post id.
  */
 class GroupIdTest extends WP_UnitTestCase
 {
@@ -100,24 +100,39 @@ class GroupIdTest extends WP_UnitTestCase
         $meeting = $this->import('000123456');
         $this->assertSame('aa', $meeting['program']);
         $this->assertSame('000123456', $meeting['group_id']);
-        $this->assertSame('tsml_group', get_post_type($meeting['group_post_id']));
 
         // the link between the meeting and group is unaffected
-        $this->assertEquals($meeting['group_post_id'], get_post_meta($meeting['id'], 'group_id', true));
-        $this->assertEquals($meeting['group_post_id'], tsml_get_meeting($meeting['id'])->group_id);
+        $group_post_id = get_post_meta($meeting['id'], 'group_id', true);
+        $this->assertSame('tsml_group', get_post_type($group_post_id));
+        $this->assertEquals($group_post_id, tsml_get_meeting($meeting['id'])->group_id);
         $this->assertSame('000123456', tsml_get_meeting($meeting['id'])->external_group_id);
 
-        // both can be filtered on
+        // can be filtered on
         $this->assertCount(1, tsml_get_meetings(['group_id' => '000123456'], false));
         $this->assertCount(0, tsml_get_meetings(['group_id' => '000123457'], false));
-        $this->assertCount(1, tsml_get_meetings(['group_post_id' => $meeting['group_post_id']], false));
+    }
+
+    public function test_get_group_meetings()
+    {
+        $row = ['day' => 'Monday', 'time' => '7:00 PM', 'location' => 'Community Hall', 'address' => self::ADDRESS];
+        tsml_import_buffer_set(tsml_import_sanitize_meetings([
+            $row + ['name' => 'One', 'group' => 'Monday Group'],
+            $row + ['name' => 'Two', 'group' => 'Monday Group'],
+            $row + ['name' => 'Three', 'group' => 'Other Group'],
+            $row + ['name' => 'Four'],
+        ]));
+        tsml_import_buffer_next(25);
+        $meetings = array_column(tsml_get_meetings([], false), 'id', 'name');
+
+        $group_meetings = tsml_get_group_meetings(tsml_get_meeting($meetings['One'])->group_id);
+        $this->assertEqualsCanonicalizing(['One', 'Two'], array_column($group_meetings, 'name'));
     }
 
     public function test_group_id_left_out_when_not_set()
     {
         $meeting = $this->import('');
         $this->assertArrayNotHasKey('group_id', $meeting);
-        $this->assertArrayHasKey('group_post_id', $meeting);
+        $this->assertSame('Monday Group', $meeting['group']);
     }
 
     public function test_import_ignores_integer_group_id_from_older_feeds()
