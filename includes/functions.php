@@ -691,7 +691,7 @@ function tsml_register_post_meta()
     global $tsml_contact_fields, $tsml_source_fields_map, $tsml_import_fields, $tsml_entity_fields;
 
     $keys = array_merge(
-        ['day', 'time', 'end_time', 'types', 'group_id', 'data_source'],
+        ['day', 'time', 'end_time', 'types', 'group_id', 'external_group_id', 'data_source'],
         ['conference_url', 'conference_url_notes', 'conference_phone', 'conference_phone_notes'],
         ['formatted_address', 'latitude', 'longitude', 'approximate', 'timezone', 'use_custom_coordinates'],
         array_keys((array) $tsml_contact_fields),

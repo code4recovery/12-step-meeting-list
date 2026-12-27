@@ -175,7 +175,7 @@ class MeetingMetaTest extends WP_Ajax_UnitTestCase
             $meeting_id = $this->create_meeting('draft', get_current_user_id());
 
             // the inputs WordPress reads when any post is saved
-            foreach (['group_id', 'feedback_emails', 'email'] as $key) {
+            foreach (['group_id', 'external_group_id', 'feedback_emails', 'email'] as $key) {
                 $_POST = ['metakeyinput' => $key, 'metavalue' => '123'];
                 $this->assertFalse(add_meta($meeting_id), "$role $key");
                 $this->assertSame('', get_post_meta($meeting_id, $key, true), "$role $key");
