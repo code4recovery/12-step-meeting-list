@@ -290,7 +290,7 @@ Yes, you will need to know the key name of the field. Then include an array in y
 == Changelog ==
 
 = 3.19.23 =
-* Security: tighten permission checks for contributors and authors, and improve output escaping [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2075)
+* Security: tighten permission checks for contributors and authors, and improve output escaping [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2083)
 
 = 3.19.22 =
 * Security: limit Import & Export to editors and administrators, and require permission to manage regions to delete on import [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2073)
