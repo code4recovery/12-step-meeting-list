@@ -289,6 +289,9 @@ Yes, you will need to know the key name of the field. Then include an array in y
 
 == Changelog ==
 
+= 3.19.23 =
+* Security: improve validation of meeting and group data [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2082)
+
 = 3.19.22 =
 * Security: limit Import & Export to editors and administrators, and require permission to manage regions to delete on import [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2073)
 * Speed up CSV imports, and show an error with a Resume button if an import stops [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2070)
