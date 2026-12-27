@@ -548,6 +548,11 @@ add_action('admin_init', function () {
                 </label>
                 <div class="container">
                     <?php
+                    // a group's contacts are only for users who can edit the group
+                    $show_contacts = empty($meeting->group_id) || tsml_can_edit_shared($meeting->group_id);
+                    if (!$show_contacts) { ?>
+                        <p><?php esc_html_e('Only an editor can see or change the contacts for this group.', '12-step-meeting-list') ?></p>
+                    <?php }
                     for ($i = 1; $i <= TSML_GROUP_CONTACT_COUNT; $i++) { ?>
                         <div class="row">
                             <?php
@@ -555,7 +560,7 @@ add_action('admin_init', function () {
                                 $field = implode('_', ['contact', $i, $key]);
                                 ?>
                                 <div>
-                                    <?php tsml_input_text($field, @$meeting->{$field}, ['placeholder' => $label]) ?>
+                                    <?php tsml_input_text($field, $show_contacts ? @$meeting->{$field} : '', ['placeholder' => $label]) ?>
                                 </div>
                             <?php } ?>
                         </div>
