@@ -291,6 +291,7 @@ Yes, you will need to know the key name of the field. Then include an array in y
 
 = 3.19.23 =
 * Add an optional Group ID to groups, expected to be the Fellowship Connection number for A.A., and include `program` and `group_id` in the meetings feed. The feed's `group_id` used to be an internal WordPress ID [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2081)
+* For custom templates: to get a group's meetings, use `tsml_get_group_meetings($meeting->group_id)` instead of `tsml_get_meetings(['group_id' => $meeting->group_id])`, which now expects the new Group ID [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2081)
 
 = 3.19.22 =
 * Security: limit Import & Export to editors and administrators, and require permission to manage regions to delete on import [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2073)
