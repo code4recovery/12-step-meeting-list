@@ -9,6 +9,7 @@ class tsml_filter_meetings
     public $distance_units;
     public $district_id;
     public $group_id;
+    public $group_post_id;
     public $latitude;
     public $location_id;
     public $longitude;
@@ -45,7 +46,11 @@ class tsml_filter_meetings
         }
 
         if (!empty($arguments['group_id'])) {
-            $this->group_id = is_array($arguments['group_id']) ? array_map('intval', $arguments['group_id']) : [intval($arguments['group_id'])];
+            $this->group_id = is_array($arguments['group_id']) ? array_map('sanitize_text_field', $arguments['group_id']) : [sanitize_text_field($arguments['group_id'])];
+        }
+
+        if (!empty($arguments['group_post_id'])) {
+            $this->group_post_id = is_array($arguments['group_post_id']) ? array_map('intval', $arguments['group_post_id']) : [intval($arguments['group_post_id'])];
         }
 
         if (!empty($arguments['latitude']) && !empty($arguments['longitude'])) {
@@ -122,6 +127,10 @@ class tsml_filter_meetings
 
         if ($this->group_id) {
             $meetings = array_filter($meetings, [$this, 'filter_group']);
+        }
+
+        if ($this->group_post_id) {
+            $meetings = array_filter($meetings, [$this, 'filter_group_post']);
         }
 
         if ($this->location_id) {
@@ -219,7 +228,17 @@ class tsml_filter_meetings
             return false;
         }
 
-        return in_array($meeting['group_id'], $this->group_id);
+        return in_array($meeting['group_id'], $this->group_id, true);
+    }
+
+    // callback function to pass to array_filter
+    public function filter_group_post($meeting)
+    {
+        if (!isset($meeting['group_post_id'])) {
+            return false;
+        }
+
+        return in_array($meeting['group_post_id'], $this->group_post_id);
     }
 
     // callback function to pass to array_filter

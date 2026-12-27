@@ -38,6 +38,7 @@ add_action('wp_ajax_tsml_groups', function () {
         $result = [
             'value' => $group->post_title,
             'notes' => $group->post_content,
+            'external_group_id' => !empty($group_custom['external_group_id'][0]) ? $group_custom['external_group_id'][0] : null,
             'tokens' => tsml_string_tokens($group->post_title),
         ];
 

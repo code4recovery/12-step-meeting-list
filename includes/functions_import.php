@@ -521,6 +521,11 @@ function tsml_import_buffer_next($limit = 25, $finalize_every_batch = false)
         $contact_entity_id = empty($group_id) ? $meeting_id : $group_id;
         $contact_meta = array();
 
+        // the group's external id is only for groups
+        if (!empty($group_id)) {
+            $contact_meta['external_group_id'] = isset($meeting['group_id']) ? $meeting['group_id'] : '';
+        }
+
         for ($i = 1; $i <= TSML_GROUP_CONTACT_COUNT; $i++) {
             foreach (['name', 'phone', 'email'] as $field) {
                 $key = 'contact_' . $i . '_' . $field;
@@ -906,6 +911,7 @@ function tsml_import_sanitize_meetings($meetings, $data_source_url = null, $data
         }
     }
     $group_fields[] = 'group_notes';
+    $group_fields[] = 'group_id';
     $groups = [];
 
     // track locations to normalize
@@ -981,6 +987,13 @@ function tsml_import_sanitize_meetings($meetings, $data_source_url = null, $data
             }
             return $value;
         });
+    }
+
+    // feeds from older versions of this plugin have the group's post id here, as an integer. group ids are strings
+    foreach ($meetings as $i => $meeting) {
+        if (is_array($meeting) && isset($meeting['group_id']) && !is_string($meeting['group_id'])) {
+            unset($meetings[$i]['group_id']);
+        }
     }
 
     // trim and sanitize everything
@@ -1147,6 +1160,11 @@ function tsml_import_sanitize_meetings($meetings, $data_source_url = null, $data
         }
         if (empty($meetings[$i]['group_notes'])) {
             $meetings[$i]['group_notes'] = '';
+        }
+
+        // group id
+        if (isset($meetings[$i]['group_id'])) {
+            $meetings[$i]['group_id'] = tsml_sanitize_group_id($meetings[$i]['group_id']);
         }
 
         // updated

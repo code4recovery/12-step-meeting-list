@@ -19,6 +19,7 @@ if (!function_exists('tsml_settings_page')) {
         if (!empty($_POST['tsml_program']) && $valid_nonce) {
             $tsml_program = sanitize_text_field($_POST['tsml_program']);
             update_option('tsml_program', $tsml_program);
+            tsml_cache_rebuild(); // this value affects what's in the cache
             tsml_alert(__('Program setting updated.', '12-step-meeting-list'));
         }
 
