@@ -350,8 +350,9 @@ function tsml_get_meeting($meeting_id = false)
     }
 
     // if meeting is part of a group, include group info
-    if ($meeting->group_id) {
-        $group = get_post($meeting->group_id);
+    $group = empty($meeting->group_id) ? null : get_post(absint($meeting->group_id));
+    if ($group && $group->post_type === 'tsml_group') {
+        $meeting->group_id = $group->ID;
         $meeting->group = htmlentities($group->post_title, ENT_QUOTES);
         $meeting->group_notes = esc_html($group->post_content);
         $group_custom = tsml_get_meta('tsml_group', $meeting->group_id);
@@ -736,13 +737,19 @@ function tsml_get_meta($type, $id = null)
         return trigger_error('tsml_get_meta for unexpected type ' . esc_html($type));
     }
     $meta = [];
-    $field_names_for_sql = implode(', ', array_map(function ($field) {
-        return '"' . $field . '"';
-    }, $keys[$type]));
+
+    // an id that isn't a number matches nothing, rather than returning metadata for every post
+    if ($id) {
+        $id = absint($id);
+        if (!$id) {
+            return [];
+        }
+    }
+
     $query = 'SELECT post_id, meta_key, meta_value FROM ' . $wpdb->postmeta . ' WHERE
-		meta_key IN (' . $field_names_for_sql . ') AND
-		post_id ' . ($id ? '= ' . $id : 'IN (SELECT id FROM ' . $wpdb->posts . ' WHERE post_type = "' . $type . '")');
-    $values = $wpdb->get_results($query);
+		meta_key IN (' . implode(', ', array_fill(0, count($keys[$type]), '%s')) . ') AND
+		post_id ' . ($id ? '= %d' : 'IN (SELECT id FROM ' . $wpdb->posts . ' WHERE post_type = %s)');
+    $values = $wpdb->get_results($wpdb->prepare($query, array_merge($keys[$type], [$id ? $id : $type])));
     foreach ($values as $value) {
         if (in_array($value->meta_key, $tsml_array_fields, true)) {
             $value->meta_value = array_values((array) maybe_unserialize($value->meta_value));
