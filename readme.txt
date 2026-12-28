@@ -1,7 +1,7 @@
 === 12 Step Meeting List ===
 Contributors: code4recovery
 Donate link: https://code4recovery.org/contribute
-Requires at least: 3.2
+Requires at least: 6.3
 Requires PHP: 7.2
 Tested up to: 7.2
 Stable tag: 3.19.24
@@ -293,6 +293,7 @@ Yes, you will need to know the key name of the field. Then include an array in y
 * Add an optional Group ID to groups, expected to be the Fellowship Connection number for A.A., and include `program` and `group_id` in the meetings feed. The feed's `group_id` used to be an internal WordPress ID [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2081)
 * For custom templates: to get a group's meetings, use `tsml_get_group_meetings($meeting->group_id)` instead of `tsml_get_meetings(['group_id' => $meeting->group_id])`, which now expects the new Group ID [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2081)
 * Hide regions and districts from the legacy meeting list when their last meeting is deleted, and regions when it's trashed or unpublished [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2085)
+* Require WordPress 6.3 or later [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2085)
 
 = 3.19.23 =
 * Security: improve validation of meeting and group data [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2082)
