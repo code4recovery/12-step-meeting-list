@@ -13,6 +13,12 @@ function tsml_email_meeting_change($email_to, $meeting, $old_meeting)
 
     global $tsml_export_columns, $tsml_array_fields, $tsml_days;
 
+    // on these meetings group_id is the group's post id, show the external one instead
+    $meeting = clone $meeting;
+    $meeting->group_id = $meeting->external_group_id;
+    $old_meeting = clone $old_meeting;
+    $old_meeting->group_id = $old_meeting->external_group_id;
+
     $user = wp_get_current_user();
 
     $update_type = 'update';

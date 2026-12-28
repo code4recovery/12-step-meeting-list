@@ -691,7 +691,7 @@ function tsml_register_post_meta()
     global $tsml_contact_fields, $tsml_source_fields_map, $tsml_import_fields, $tsml_entity_fields;
 
     $keys = array_merge(
-        ['day', 'time', 'end_time', 'types', 'group_id', 'data_source'],
+        ['day', 'time', 'end_time', 'types', 'group_id', 'external_group_id', 'data_source'],
         ['conference_url', 'conference_url_notes', 'conference_phone', 'conference_phone_notes'],
         ['formatted_address', 'latitude', 'longitude', 'approximate', 'timezone', 'use_custom_coordinates'],
         array_keys((array) $tsml_contact_fields),
@@ -1476,6 +1476,24 @@ function tsml_sanitize($type, $value)
 }
 
 /**
+ * sanitize a group's external id, ie the one assigned by the fellowship (not the group's post id)
+ * for AA it's a Fellowship Connection number: nine digits, restoring any leading zeros lost in a spreadsheet
+ * used: save.php, tsml_import_sanitize_meetings()
+ *
+ * @param mixed $value
+ * @return string empty if not valid
+ */
+function tsml_sanitize_group_id($value)
+{
+    global $tsml_program;
+    $value = sanitize_text_field((string) $value);
+    if ($tsml_program !== 'aa' || $value === '') {
+        return $value;
+    }
+    return preg_match('/^[0-9]{1,9}$/', $value) ? str_pad($value, 9, '0', STR_PAD_LEFT) : '';
+}
+
+/**
  * sanitize multi-line text
  * used tsml_import() and save.php
  * @param string $value
@@ -1676,9 +1694,9 @@ function tsml_compare_meetings($meeting_old, $meeting_new, $compare_import = fal
         }
     }
 
-    // if 'group' is blank on both, we don't compare group_notes or district
+    // if 'group' is blank on both, we don't compare group_id, group_notes or district
     if (!$normalized_meetings[0]['group'] && !$normalized_meetings[1]['group']) {
-        $compare_fields = array_diff($compare_fields, ['district', 'group_notes']);
+        $compare_fields = array_diff($compare_fields, ['district', 'group_id', 'group_notes']);
     }
 
     $diff_fields = array();
