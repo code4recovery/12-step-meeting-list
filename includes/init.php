@@ -118,15 +118,6 @@ if (is_admin()) {
             }
         }
     }, 10, 3);
-    // rebuild cache when trashing or untrashing posts
-    add_action('trashed_post', 'tsml_trash_change');
-    add_action('untrashed_post', 'tsml_trash_change');
-    function tsml_trash_change($post_id)
-    {
-        if (get_post_type($post_id) === 'tsml_meeting') {
-            tsml_cache_rebuild();
-        }
-    }
 } else {
     // add plugin version number to header on public site
     add_action('wp_head', function () {

@@ -38,6 +38,9 @@ add_action('admin_init', function () {
         // change detection was retired, so clear the daily scans and setting older feeds still have
         tsml_import_remove_change_detection();
 
+        // earlier versions could leave behind empty locations and wrong region counts
+        tsml_delete_orphans();
+
         // the cached feed might be missing fields added in this version
         tsml_cache_rebuild();
     };
