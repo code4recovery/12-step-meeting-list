@@ -46,6 +46,22 @@ class StaleRegionsTest extends WP_UnitTestCase
         $this->assertSame($status, get_post_status($meeting_id));
     }
 
+    // the tests load admin_lists.php, but the plugin only does in the admin
+    private function remove_admin_hooks($hooks)
+    {
+        global $wp_filter;
+        foreach ($hooks as $hook) {
+            foreach ($wp_filter[$hook]->callbacks as $priority => $callbacks) {
+                foreach ($callbacks as $callback) {
+                    $function = $callback['function'];
+                    if ($function instanceof Closure && basename((new ReflectionFunction($function))->getFileName()) === 'admin_lists.php') {
+                        remove_action($hook, $function, $priority);
+                    }
+                }
+            }
+        }
+    }
+
     private function region_is_listed()
     {
         return in_array($this->region_id, get_terms(['taxonomy' => 'tsml_region', 'fields' => 'ids']));
@@ -82,6 +98,21 @@ class StaleRegionsTest extends WP_UnitTestCase
         $this->bulk_edit_status($meeting, 'publish');
         $this->assertSame('publish', get_post_status($this->location_id));
         $this->assertTrue($this->region_is_listed());
+    }
+
+    public function test_emptying_old_trash_removes_the_location()
+    {
+        $meeting = $this->create_meeting();
+        wp_trash_post($meeting);
+        update_post_meta($meeting, '_wp_trash_meta_time', time() - DAY_IN_SECONDS * (EMPTY_TRASH_DAYS + 1));
+
+        // WordPress does this in a scheduled task, with no user, and without the plugin's admin files
+        wp_set_current_user(0);
+        $this->remove_admin_hooks(['delete_post', 'deleted_post']);
+        wp_scheduled_delete();
+
+        $this->assertNull(get_post($meeting));
+        $this->assertNull(get_post($this->location_id), 'An empty location should be deleted');
     }
 
     public function test_unpublishing_the_last_meeting_hides_the_region()
