@@ -23,6 +23,12 @@ class StaleRegionsTest extends WP_UnitTestCase
         wp_set_object_terms($this->location_id, $this->region_id, 'tsml_region');
     }
 
+    public function tear_down()
+    {
+        $_POST = [];
+        parent::tear_down();
+    }
+
     private function create_meeting($status = 'publish')
     {
         return self::factory()->post->create([
@@ -133,5 +139,51 @@ class StaleRegionsTest extends WP_UnitTestCase
         $this->bulk_edit_status($meeting, 'draft');
 
         $this->assertSame('Castro', tsml_get_locations()[$this->location_id]['region']);
+    }
+
+    /**
+     * @dataProvider no_region_values
+     */
+    public function test_clearing_a_meetings_region_hides_the_region($value)
+    {
+        global $tsml_nonce;
+        $address = '573 Castro St, San Francisco, CA 94114, USA';
+        update_post_meta($this->location_id, 'formatted_address', $address);
+        $meeting = $this->create_meeting();
+
+        $_POST = [
+            'tsml_nonce' => wp_create_nonce($tsml_nonce),
+            'post_type' => 'tsml_meeting',
+            'post_status' => 'publish',
+            'day' => '1',
+            'time' => '19:00',
+            'end_time' => '',
+            'in_person' => 'yes',
+            'location' => 'Community Center',
+            'location_notes' => '',
+            'formatted_address' => $address,
+            'latitude' => '37.7609',
+            'longitude' => '-122.4350',
+            'timezone' => '',
+            'conference_url_notes' => '',
+            'conference_phone' => '',
+            'conference_phone_notes' => '',
+            'region' => $value,
+            'group_status' => 'meeting',
+        ];
+        // the save handler compares against values a new meeting doesn't have yet
+        @wp_update_post(['ID' => $meeting, 'post_title' => 'Monday Meeting']);
+
+        $this->assertSame($this->location_id, get_post($meeting)->post_parent);
+        $this->assertFalse(get_the_terms($this->location_id, 'tsml_region'));
+        $this->assertFalse($this->region_is_listed());
+    }
+
+    public function no_region_values()
+    {
+        return [
+            'the edit screen\'s "Region" option' => ['-1'],
+            'an empty value' => [''],
+        ];
     }
 }
