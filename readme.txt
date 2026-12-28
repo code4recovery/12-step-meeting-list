@@ -56,9 +56,9 @@ It depends on your Permalinks setup. The easiest way to find the link is to go t
 = I need to correct a meeting address or change a pin's location =
 We get our geocoding positions from Google. Google is correct an amazing amount of the time, but not always.
 
-To move a pin, edit any meeting at that address and tick **Adjust the map pin manually** under the map. You can then drag the pin, or paste coordinates (latitude, longitude) into the **Coordinates** field. The pin applies to all meetings at that address, and is kept when the address is geocoded again.
+To move a pin, edit any meeting at that address and tick **Adjust the map pin manually** under the map. You can then drag the pin, or paste coordinates (latitude, longitude) into the **Coordinates** field. The pin applies to all meetings at that address, and is kept when the address is geocoded again. Other sites running 12 Step Meeting List that import your meeting feed will use your pin too.
 
-The pin can be moved up to 100 m (330 ft) from where the address puts it. To change this limit, add this to your theme's functions.php, with the distance in metres.
+The pin can be moved up to 100 m (330 ft) from where the address puts it. A site importing your feed checks your pin against its own limit, and uses the geocoded position if your pin is further away. To change the limit on your site, add this to your theme's functions.php, with the distance in metres.
 
 	$tsml_custom_coordinates_max_distance_meters = 200;
 
@@ -294,6 +294,7 @@ Yes, you will need to know the key name of the field. Then include an array in y
 * For custom templates: to get a group's meetings, use `tsml_get_group_meetings($meeting->group_id)` instead of `tsml_get_meetings(['group_id' => $meeting->group_id])`, which now expects the new Group ID [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2081)
 * Hide regions and districts from the legacy meeting list when their last meeting is deleted, and regions when it's trashed or unpublished [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2085)
 * Require WordPress 6.3 or later [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2085)
+* Keep manually placed map pins when importing another site's feed, if they're within the importing site's distance limit [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2031)
 
 = 3.19.23 =
 * Security: improve validation of meeting and group data [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2082)
