@@ -295,6 +295,7 @@ Yes, you will need to know the key name of the field. Then include an array in y
 * Hide regions and districts from the legacy meeting list when their last meeting is deleted, and regions when it's trashed or unpublished [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2085)
 * Require WordPress 6.3 or later [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2085)
 * Keep manually placed map pins when importing another site's feed, if they're within the importing site's distance limit [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2031)
+* Stop sending the `[tsml_ui]` shortcode's `language` to TSML UI as a default filter; it still sets the interface language [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2087)
 
 = 3.19.23 =
 * Security: improve validation of meeting and group data [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2082)
