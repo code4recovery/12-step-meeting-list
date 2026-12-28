@@ -1,0 +1,3830 @@
+# Translation of Plugins - 12 Step Meeting List - Stable (latest release) in Slovak
+# This file is distributed under the same license as the Plugins - 12 Step Meeting List - Stable (latest release) package.
+msgid ""
+msgstr ""
+"Project-Id-Version: 12 Step Meeting List 3.19.21\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/trunk\n"
+"POT-Creation-Date: 2026-12-08T03:33:37+00:00\n"
+"PO-Revision-Date: 2026-12-15 00:00+0000\n"
+"Language: sk_SK\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n == 1) ? 0 : ((n >= 2 && n <= 4) ? 1 : "
+"2);\n"
+"X-Generator: GlotPress/4.1.0\n"
+
+#. Plugin Name of the plugin
+#: 12-step-meeting-list.php
+msgid "12 Step Meeting List"
+msgstr "Zoznam Stretnutí 12 Krokov"
+
+#. Description of the plugin
+#: 12-step-meeting-list.php
+msgid "Manage a list of recovery meetings"
+msgstr "Spravovať zoznam stretnutí na zotavenie"
+
+#. Author of the plugin
+#: 12-step-meeting-list.php
+msgid "Code for Recovery"
+msgstr "Zásady na Zotavenie"
+
+#. Author URI of the plugin
+#: 12-step-meeting-list.php
+msgid "https://github.com/code4recovery/12-step-meeting-list"
+msgstr "https://github.com/code4recovery/12-step-meeting-list"
+
+#: includes/admin_import.php:27
+msgid ""
+"The uploaded file exceeds the <code>upload_max_filesize</code> directive in "
+"php.ini."
+msgstr ""
+"Nahratý súbor prekračuje smernicu <code>upload_max_filesize</code> v php.ini."
+
+#: includes/admin_import.php:29
+msgid ""
+"The uploaded file exceeds the <code>MAX_FILE_SIZE</code> directive that was "
+"specified in the HTML form."
+msgstr ""
+"Nahratý súbor prekračuje smernicu <code>MAX_FILE_SIZE</code>, ktorá bola "
+"zadaná vo formulári HTML."
+
+#: includes/admin_import.php:31
+msgid "The uploaded file was only partially uploaded."
+msgstr "Nahratý súbor bol zapísaný iba čiastočne."
+
+#: includes/admin_import.php:33
+msgid "No file was uploaded."
+msgstr "Nebol nahratý žiadny súbor."
+
+#: includes/admin_import.php:35
+msgid "Missing a temporary folder."
+msgstr "Chýba dočasný priečinok."
+
+#: includes/admin_import.php:37
+msgid "Failed to write file to disk."
+msgstr "Nepodarilo sa zapísať súbor na disk."
+
+#: includes/admin_import.php:39
+msgid "A PHP extension stopped the file upload."
+msgstr "Rozšírenie PHP zastavilo nahrávanie súboru."
+
+#. translators: %d is the error
+#: includes/admin_import.php:42
+#, php-format
+msgid "File upload error #%d"
+msgstr "Chyba pri nahrávaní súboru #%d"
+
+#: includes/admin_import.php:45
+msgid ""
+"Uploaded file did not have a file extension. Please add .csv to the end of "
+"the file name."
+msgstr ""
+"Nahraný súbor nemal koncovku súboru. Na koniec názvu súboru pridajte .csv."
+
+#. translators: %s is the file extension
+#: includes/admin_import.php:48
+#, php-format
+msgid "Please upload a csv file. Your file ended in .%s."
+msgstr "Prosím nahrajte csv súbor. Váš súbor končí .%s."
+
+#: includes/admin_import.php:50
+msgid "Error opening CSV file"
+msgstr "Chyba pri otváraní súboru CSV"
+
+#: includes/admin_import.php:69
+msgid "Nothing was imported because no data rows were found."
+msgstr "Nič sa neimportovalo, pretože sa nenašli žiadne riadky s údajmi."
+
+#: includes/admin_import.php:85
+msgid "Either Address or City is required."
+msgstr "Adresa alebo Mesto je povinné."
+
+#: includes/admin_import.php:191
+msgid "Removed"
+msgstr "Odstránené"
+
+#: includes/admin_import.php:193
+msgid "Data source removed."
+msgstr "Data zdroj odstránený."
+
+#: includes/admin_import.php:201
+msgid "Automatic imports setting updated."
+msgstr "Nastavenie automatického importu bolo aktualizované."
+
+#: includes/admin_import.php:230
+msgid "Import Data Sources"
+msgstr "Importovať Data Zdroje"
+
+#: includes/admin_import.php:233
+msgid ""
+"Data sources are JSON feeds or Google Sheets that contain public meeting "
+"data. They can be used to aggregate meetings from different sites into a "
+"single list on this site."
+msgstr ""
+"Zdroje údajov sú JSON kanály alebo tabuľky Google Sheets s verejnými údajmi "
+"o stretnutiach. Dajú sa použiť na zlúčenie stretnutí z rôznych webov do "
+"jedného zoznamu na tomto webe."
+
+#: includes/admin_import.php:241
+msgid "Source"
+msgstr "Zdroj"
+
+#: includes/admin_import.php:244 includes/functions.php:564
+msgid "Parent Region"
+msgstr "Hlavný Kraj"
+
+#: includes/admin_import.php:247 includes/admin_lists.php:379
+#: includes/admin_meeting.php:392 includes/admin_meeting.php:449
+#: includes/functions.php:601 includes/variables.php:1507
+#: templates/archive-meetings.php:194 templates/archive-meetings.php:210
+msgid "Meetings"
+msgstr "Stretnutia"
+
+#: includes/admin_import.php:250
+msgid "Last Refresh"
+msgstr "Posledná Aktualizácia"
+
+#: includes/admin_import.php:265
+msgid "Refresh"
+msgstr "Obnoviť"
+
+#: includes/admin_import.php:271
+msgid "Unnamed Feed"
+msgstr "Nepomenovaný Feed"
+
+#: includes/admin_import.php:278 includes/admin_import.php:283
+msgid "Top-level region"
+msgstr "Hlavný kraj"
+
+#: includes/admin_import.php:327
+msgid "District or Intergroup Name"
+msgstr "Názov okresu alebo intergroup"
+
+#: includes/admin_import.php:337
+msgid ""
+"Append regions created by this data source to… (top-level, if none selected)"
+msgstr ""
+"Pripojiť kraj vytvorený týmto data zdrojom k… (hlavná úroveň, ak nie je "
+"vybratá žiadna)"
+
+#: includes/admin_import.php:338
+msgid "Parent Region…"
+msgstr "Hlavný Kraj..."
+
+#: includes/admin_import.php:343
+msgid "Add Data Source"
+msgstr "Pridať Data Zdroj"
+
+#: includes/admin_import.php:351
+msgid "Import CSV"
+msgstr "Importovať CSV"
+
+#: includes/admin_import.php:357
+msgid "When importing..."
+msgstr "Pri importovaní..."
+
+#: includes/admin_import.php:360
+msgid "don't delete anything"
+msgstr "nevymazať nič"
+
+#: includes/admin_import.php:361
+msgid ""
+"delete only the meetings, locations, and groups for the regions present in "
+"this CSV"
+msgstr ""
+"zmazať iba stretnutia, lokality a skupiny pre kraje prítomné v tomto CSV"
+
+#: includes/admin_import.php:362
+msgid "delete all meetings, locations, groups, districts, and regions"
+msgstr "zmazať všetky stretnutia, lokality, skupiny, okresy a kraje"
+
+#: includes/admin_import.php:365
+msgid "delete all meetings, locations, and groups not from a data source"
+msgstr ""
+"zmazať všetky stretnutia, lokality a skupiny ktoré nepochádzajú z dátového "
+"zdroja."
+
+#: includes/admin_import.php:375
+msgid "Begin"
+msgstr "Začať"
+
+#: includes/admin_import.php:381
+msgid "Example CSV"
+msgstr "Príkladové CSV"
+
+#: includes/admin_import.php:386
+msgid "Example spreadsheet"
+msgstr "Príkladová tabuľka"
+
+#: includes/admin_import.php:391
+msgid "Field definitions"
+msgstr "Definície polí"
+
+#: includes/admin_import.php:394
+msgid ""
+"<strong>Time</strong>, if present, should be in a standard date format such "
+"as 6:00 AM or 06:00. Non-standard or empty dates will be imported as \"by "
+"appointment.\""
+msgstr ""
+"<strong>Čas</strong>, ak je vyplnený, by mal byť v štandardnom formáte "
+"dátumu, napríklad 6:00 AM alebo 06:00. Neštandardné alebo prázdne dátumy "
+"budú importované ako „podľa dohody“."
+
+#: includes/admin_import.php:397
+msgid ""
+"<strong>End Time</strong>, if present, should be in a standard date format "
+"such as <code>6:00 AM</code> or <code>06:00</code>."
+msgstr ""
+"<strong>Čas ukončenia</strong>, ak je nastavený, by mal byť v štandardnom "
+"formáte dátumu, ako je <code>6:00 AM</code> alebo <code>06:00</code>."
+
+#: includes/admin_import.php:400
+msgid ""
+"<strong>Day</strong> if present, should either <code>Sunday</code>, "
+"<code>Monday</code>, <code>Tuesday</code>, <code>Wednesday</code>, "
+"<code>Thursday</code>, <code>Friday</code>, or <code>Saturday</code>. "
+"Meetings that occur on multiple days should be listed separately. 'Daily' or "
+"'Mondays' will not work. Non-standard days will be imported as \"by "
+"appointment.\""
+msgstr ""
+"<strong>Deň</strong>, ak je nastavený, by mal byť <code>Pondelok</code>, "
+"<code>Utorok</code>, <code>Streda</code>, <code>Štvrtok</code>, "
+"<code>Piatok</code>, <code>Sobota</code> alebo <code>Nedeľa</code>. "
+"Stretnutia, ktoré sa konajú vo viacerých dňoch, by mali byť uvedené "
+"samostatne. „Denne\" alebo „Pondelky\" nebudú fungovať. Neštandardné dni "
+"budú importované ako „podľa dohody\"."
+
+#: includes/admin_import.php:403
+msgid ""
+"<strong>Name</strong> is the name of the meeting, and is optional, although "
+"it's valuable information for the user. If it's missing, a name will be "
+"created by combining the location, day, and time."
+msgstr ""
+"<strong>Názov</strong> je názov stretnutia a je voliteľný, aj keď je to pre "
+"používateľa cenná informácia. Ak chýba, názov sa vytvorí spojením miesta, "
+"dňa a času."
+
+#: includes/admin_import.php:406
+msgid ""
+"<strong>Slug</strong> optional, and sets the meeting post's \"slug\" or "
+"unique string, which is used in the URL. This should be unique to the "
+"meeting. Setting this helps preserve user bookmarks."
+msgstr ""
+"<strong>Slug</strong> je voliteľný, nastaví stretnutiu \"slug\" alebo "
+"unikátny text, ktorý bude použitý v URL. Toto by malo byť unikátne pre každé "
+"stretnutie. Nastavenie tohto pomôže užívateľom s pridávaním do záložiek v "
+"prehliadači."
+
+#: includes/admin_import.php:409
+msgid ""
+"<strong>Location</strong> is the name of the location, and is optional. "
+"Generally it's the group or building name. If it's missing, the address will "
+"be used. In the event that there are multiple location names for the same "
+"address, the first location name will be used."
+msgstr ""
+"<strong>Lokalita</strong> je názov miesta a je voliteľná. Vo všeobecnosti je "
+"to názov skupiny alebo budovy. Ak chýba, použije sa adresa. V prípade, že "
+"pre rovnakú adresu existuje viacero názvov lokalít, použije sa prvý názov "
+"lokality."
+
+#: includes/admin_import.php:412
+msgid ""
+"<strong>Address</strong> is strongly encouraged and will be corrected by "
+"Google, so it may look different afterward. Ideally, every address for the "
+"same location should be exactly identical, and not contain extra information "
+"about the address, such as the building name or descriptors like \"around "
+"back.\""
+msgstr ""
+"<strong>Adresa</strong> je dôrazne odporúčaná a spoločnosť Google ju opraví, "
+"takže potom môže vyzerať inak. V ideálnom prípade by každá adresa pre to "
+"isté miesto mala byť presne identická a nemala by obsahovať ďalšie "
+"informácie o adrese, ako je názov budovy alebo popisy ako „vzadu“."
+
+#: includes/admin_import.php:415
+msgid ""
+"If <strong>Address</strong> is specified, then <strong>City</strong>, "
+"<strong>State</strong>, and <strong>Country</strong> are optional, but they "
+"might be useful if your addresses sound ambiguous to Google. If address is "
+"not specified, then these fields are required."
+msgstr ""
+"Ak je <strong>Adresa</strong> definová, tak potom <strong>Mesto</strong>, "
+"<strong>Štát</strong> a <strong>Krajina</strong> sú voliteľné, ale môžu byť "
+"užitočné, ak vaše adresy znejú pre Google nejednoznačne. Ak adresa nie je "
+"zadaná, potom sú tieto polia povinné."
+
+#: includes/admin_import.php:418
+msgid ""
+"<strong>Notes</strong> are freeform notes that are specific to the meeting. "
+"For example, <code>last Saturday is birthday night</code>."
+msgstr ""
+"<strong>Poznámky</strong> sú poznámky voľného tvaru, ktoré sú špecifické pre "
+"stretnutie. Napríklad <code>posledná Sobota je narodeninová noc</code>."
+
+#: includes/admin_import.php:421
+msgid ""
+"<strong>Conference URL</strong> is an optional URL to a specific public "
+"videoconference meeting. This should be a common videoconferencing service "
+"such as Zoom or Google Hangouts. It should launch directly into the meeting "
+"and not link to an intermediary page."
+msgstr ""
+"<strong>Konferenčná URL</strong> je voliteľná adresa URL konkrétneho "
+"verejného videokonferenčného stretnutia. Malo by ísť o bežnú "
+"videokonferenčnú službu ako Zoom alebo Google Hangouts. Mal by sa spustiť "
+"priamo do stretnutia a nemal by odkazovať na sprostredkovateľskú stránku."
+
+#: includes/admin_import.php:424
+msgid ""
+"<strong>Conference URL Notes</strong> is an optional string which contains "
+"metadata about the Conference URL (e.g. meeting password in plain text for "
+"those groups unwilling to publish a one-tap URL)."
+msgstr ""
+"<strong>Poznámky k URL Konferencii</strong> je voliteľný text, ktorý "
+"obsahuje údaje o adrese URL konferencie (napr. heslo na schôdzu vo forme "
+"obyčajného textu pre skupiny, ktoré nechcú zverejniť adresu URL na jeden "
+"klik)."
+
+#: includes/admin_import.php:427
+msgid ""
+"<strong>Conference Phone</strong> is the telephone number to dial into a "
+"specific meeting. Should be numeric, except a plus('+') symbol may be used "
+"for international dialers, and the comma(','), asterisk('*'), and pound('#') "
+"symbols can be used to form one-tap phone links."
+msgstr ""
+"<strong>Konferenčný telefón</strong> je telefónne číslo, na ktoré sa dá "
+"vytočiť konkrétna schôdza. Mal by byť číselný, okrem toho, že pre "
+"medzinárodné čísla možno použiť symbol plus('+'), čiarka(','), "
+"hviezdička('*') a mriežka('#'), taktiež by mal byť komplétny aby sa naň dalo "
+"kliknúť a rovno vytočiť číslo."
+
+#: includes/admin_import.php:430
+msgid ""
+"<strong>Conference Phone Notes</strong> is an optional string with metadata "
+"about the 'Conference Phone' (e.g. a numeric meeting password or other user "
+"instructions)."
+msgstr ""
+"<strong>Poznámky k telefónu na konferenciu</strong> je voliteľný text s "
+"údajmi o „telefóne na konferenciu“ (napr. číselné heslo na stretnutie alebo "
+"iné pokyny pre používateľa)."
+
+#: includes/admin_import.php:433
+msgid ""
+"<strong>Region</strong> is user-defined and can be anything. Often this is a "
+"small municipality or neighborhood. Since these go in a dropdown, ideally "
+"you would have 10 to 20 regions, although it's ok to be over or under."
+msgstr ""
+"<strong>Kraj</strong> je definovaný používateľom a môže to byť čokoľvek. "
+"Často je to malá obec alebo štvrť. Keďže sa tieto oblasti zobrazujú v "
+"rozbaľovacej ponuke, v ideálnom prípade by ste mali mať 10 až 20 oblastí, aj "
+"keď je v poriadku byť nad alebo pod."
+
+#: includes/admin_import.php:436
+msgid ""
+"<strong>Sub Region</strong> makes the Region hierarchical; in San Jose we "
+"have sub regions for East San Jose, West San Jose, etc. New York City might "
+"have Manhattan be a Region, and Greenwich Village be a Sub Region."
+msgstr ""
+"<strong>Nižsí Okres</strong> robí kraj hierarchickým; v San Jose máme "
+"podoblasti pre East San Jose, West San Jose atď. New York City môže mať "
+"Manhattan ako kraj a Greenwich Village ako nižší okres."
+
+#: includes/admin_import.php:439
+msgid ""
+"<strong>Location Notes</strong> are freeform notes that will show up on "
+"every meeting that this location. For example, \"Enter from the side.\""
+msgstr ""
+"<strong>Poznámky o Lokalite</strong> sú poznámky voľného tvaru, ktoré sa "
+"zobrazia na každom stretnutí, ktoré sa nachádza na tomto mieste. Napríklad "
+"„Vstúpte zo strany“."
+
+#: includes/admin_import.php:442
+msgid ""
+"<strong>Group</strong> is a way of grouping contacts. Meetings with the same "
+"group name will be linked and share contact information."
+msgstr ""
+"<strong>Skupina</strong> je spôsob zoskupovania kontaktov. Stretnutia s "
+"rovnakým názvom skupiny budú prepojené a budú zdieľať kontaktné informácie."
+
+#: includes/admin_import.php:445
+msgid ""
+"<strong>District</strong> is user-defined and can be anything, but should be "
+"a string rather than an integer (e.g. <b>District 01</b> rather than <b>1</"
+"b>). A group name must also be specified."
+msgstr ""
+"<strong>Okres</strong> je definovaný používateľom a môže to byť hocičo, no "
+"mal by to byť radšej text než číslo (napr. <b>Okres 01</b> radšej než <b>1</"
+"b>). Názov skupiny je potrebný taktiež."
+
+#: includes/admin_import.php:448
+msgid "<strong>Sub District</strong> makes the District hierachical."
+msgstr "<strong>Nižší Okres</strong> robí okres hierarchický."
+
+#: includes/admin_import.php:451
+msgid ""
+"<strong>Group Notes</strong> is for stuff like a short group history, or "
+"when the business meeting meets."
+msgstr ""
+"<strong>Skupinové poznámky</strong> sú pre také veci, ako je krátka história "
+"skupiny alebo keď sa stretnete na pracovnom stretnutí."
+
+#: includes/admin_import.php:454
+msgid "<strong>Website</strong> and <strong>Website 2</strong> are optional."
+msgstr ""
+"<strong>Web stránka</strong> a <strong>Web stránka 2</strong> sú voliteľné."
+
+#: includes/admin_import.php:457
+msgid "<strong>Email</strong> is optional. This is a public email address."
+msgstr "<strong>Email</strong> je voliteľný. Toto je verejná emailová adresa."
+
+#: includes/admin_import.php:460
+msgid "<strong>Phone</strong> is optional. This is a public phone number."
+msgstr ""
+"<strong>Telefón</strong> je voliteľný. Toto je verejné telefónne číslo."
+
+#: includes/admin_import.php:463
+msgid ""
+"<strong>Venmo</strong> is an optional string and should be a valid Venmo "
+"handle, (e.g. <code>@AAGroupName</code>). This is understood to be the "
+"address for 7th Tradition contributions to the meeting, and not any other "
+"entity."
+msgstr ""
+"<strong>Venmo</strong> je voliteľný text a mal by to byť platný popisovač "
+"Venmo, (napr. <code>@AAGroupName</code>). Rozumie sa tým adresa pre "
+"príspevky 7. Tradície na zhromaždení a nie akýkoľvek iný subjekt."
+
+#: includes/admin_import.php:466
+msgid ""
+"<strong>Square</strong> is an optional string and should be a valid Square "
+"Cash App cashtag, (e.g. <code>$AAGroupName</code>). This is understood to be "
+"the address for 7th Tradition contributions to the meeting, and not any "
+"other entity."
+msgstr ""
+"<strong>Square</strong> je voliteľný text a mal by to byť platný cashtag "
+"aplikácie Square Cash (napr. <code>$AAGroupName</code>). Rozumie sa tým "
+"adresa pre príspevky 7. Tradície na zhromaždení a nie akýkoľvek iný subjekt."
+
+#: includes/admin_import.php:469
+msgid ""
+"<strong>PayPal</strong> is an optional string and should be a valid PayPal "
+"username, (e.g. <code>AAGroupName</code>). This is understood to be the "
+"address for 7th Tradition contributions to the meeting, and not any other "
+"entity."
+msgstr ""
+"<strong>PayPal</strong> je voliteľný text a malo by to byť platné "
+"používateľské meno PayPal (napr. <code>AAGroupName</code>). Rozumie sa tým "
+"adresa pre príspevky 7. Tradície na zhromaždení a nie akýkoľvek iný subjekt."
+
+#: includes/admin_import.php:472
+msgid ""
+"<strong>Homegroup Online</strong> is an optional string and should be a "
+"Homegroup Online group code, (e.g. <code>tbc</code>). This is understood to "
+"be the address for 7th Tradition contributions to the meeting, and not any "
+"other entity."
+msgstr ""
+"<strong>Homegroup Online</strong> je voliteľný reťazec a mal by obsahovať "
+"kód skupiny Homegroup Online (napr. <code>tbc</code>). Rozumie sa ním adresa "
+"pre príspevky v zmysle 7. Tradície pre toto stretnutie, nie pre inú entitu."
+
+#: includes/admin_import.php:475
+msgid ""
+"<strong>URL</strong> is optional and should point to the meeting's listing "
+"on the area website."
+msgstr ""
+"<strong>Adresa URL</strong> je voliteľná a mala by odkazovať na zoznam "
+"stretnutia na webovej lokalite."
+
+#: includes/admin_import.php:478
+msgid ""
+"<strong>Feedback URL</strong> is an optional string URL that can be used to "
+"provide feedback about the meeting. These could be local links (e.g. "
+"<code>https://mywebsite.org/feedback?meeting=meeting-slug-1</code>), remote "
+"links (e.g. <code>https://typeform.com/to/23904203?meeting=meeting-slug-1</"
+"code>), or email links (e.g. <code>mailto:webservant@domain.org?"
+"subject=meeting-slug-1</code>)."
+msgstr ""
+"<strong>Adresa URL spätnej väzby</strong> je voliteľná adresa URL, ktorú "
+"možno použiť na poskytnutie spätnej väzby o stretnutí. Môžu to byť miestne "
+"odkazy (napr. <code>https://mywebsite.org/feedback?meeting=meeting-slug-1</"
+"code>), vzdialené odkazy (napr. <code>https://typeform.com/to/23904203?"
+"meeting=meeting-slug-1</code> alebo emailové odkazy (napr. "
+"<code>mailto:webservant@domain.org?subject=meeting-slug-1</code>)."
+
+#: includes/admin_import.php:481
+msgid ""
+"<strong>Edit URL</strong> is an optional string URL that trusted servants "
+"can use to edit the specific meeting's listing."
+msgstr ""
+"<strong>Upraviť adresu URL</strong> je voliteľný text adresy URL, ktorý môžu "
+"dôveryhodní administrátori použiť na úpravu záznamu konkrétneho stretnutia."
+
+#: includes/admin_import.php:484
+msgid ""
+"<strong>Contact 1/2/3 Name/Email/Phone</strong> (nine fields in total) are "
+"all optional. By default, contact information is only visible inside the "
+"WordPress dashboard."
+msgstr ""
+"<strong>Kontakt 1/2/3 Meno/Email/Telefón</strong> (celkom deväť položiek) sú "
+"všetky voliteľné. Predvolene sú všetky kontaktné informácie viditeľné na "
+"WordPress nástenke."
+
+#: includes/admin_import.php:487
+msgid "<strong>Last Contact</strong> is an optional date."
+msgstr "<strong>Posledný kontakt</strong> je voliteľný dátum."
+
+#: includes/admin_import.php:491
+msgid ""
+"<strong>Types</strong> should be a comma-separated list of the following "
+"options. This list is determined by which program is selected on the "
+"Settings tab."
+msgstr ""
+"<strong>Typy</strong> by mali predstavovať zoznam nasledujúcich možností "
+"oddelený čiarkami. Tento zoznam je určený tým, ktorý program je vybratý na "
+"karte Nastavenia."
+
+#: includes/admin_import.php:523
+msgid "Where's My Info?"
+msgstr "Kde je Moje Info?"
+
+#. translators: %s is the link to the public meetings page
+#: includes/admin_import.php:529
+#, php-format
+msgid ""
+"Your public meetings page is <a href=\"%s\">right here</a>. Link that page "
+"from your site's nav menu to make it visible to the public."
+msgstr ""
+"Vaša stránka verejných stretnutí je <a href=\"%s\">tu</a>. Prepojte túto "
+"stránku z navigačnej ponuky vašej webovej stránky, aby bola viditeľná pre "
+"verejnosť."
+
+#: includes/admin_import.php:538
+msgid "You have:"
+msgstr "Máte:"
+
+#. translators: %s is the number of meetings
+#: includes/admin_import.php:545 includes/functions_import.php:583
+#, php-format
+msgid "%s meeting"
+msgid_plural "%s meetings"
+msgstr[0] "%s stretnutie"
+msgstr[1] "%s stretnutia"
+msgstr[2] "%s stretnutí"
+
+#. translators: %s is the number of locations
+#: includes/admin_import.php:552 includes/functions_import.php:585
+#, php-format
+msgid "%s location"
+msgid_plural "%s locations"
+msgstr[0] "%s lokalita"
+msgstr[1] "%s lokality"
+msgstr[2] "%s lokalít"
+
+#. translators: %s is the number of groups
+#: includes/admin_import.php:559 includes/functions_import.php:587
+#, php-format
+msgid "%s group"
+msgid_plural "%s groups"
+msgstr[0] "%s skupina"
+msgstr[1] "%s skupiny"
+msgstr[2] "%s skupín"
+
+#. translators: %s is the number of regions
+#: includes/admin_import.php:566 includes/functions_import.php:589
+#, php-format
+msgid "%s region"
+msgid_plural "%s regions"
+msgstr[0] "%s región"
+msgstr[1] "%s regióny"
+msgstr[2] "%s regiónov"
+
+#: includes/admin_import.php:578
+msgid "Export Meeting List"
+msgstr "Exportovať zoznam stretnutí"
+
+#: includes/admin_import.php:585
+msgid "Download CSV"
+msgstr "Stiahnúť CSV"
+
+#: includes/admin_import.php:589
+msgid "Generate PDF"
+msgstr "Vytvoriť PDF"
+
+#. translators: %s is the link to the contacts page
+#: includes/admin_import.php:597
+#, php-format
+msgid ""
+"Want to send a mass email to your contacts? <a href=\"%s\" "
+"target=\"_blank\">Click here</a> to see their email addresses."
+msgstr ""
+"Chcete poslať hromadný e-mail svojim kontaktom? <a href=\"%s\" "
+"target=\"_blank\">Kliknutím sem</a> zobrazíte ich e-mailové adresy."
+
+#: includes/admin_import.php:609
+msgid "Automatic Imports"
+msgstr "Automatické importy"
+
+#: includes/admin_import.php:612
+msgid ""
+"When enabled, meetings will be imported from your data sources automatically."
+msgstr ""
+"Ak je táto možnosť zapnutá, stretnutia sa budú automaticky importovať z "
+"vašich zdrojov údajov."
+
+#: includes/admin_import.php:620
+msgid "On"
+msgstr "Zapnuté"
+
+#: includes/admin_import.php:623
+msgid "Off"
+msgstr "Vypnuté"
+
+#: includes/admin_import.php:636
+msgid "Import Log"
+msgstr "Záznam importu"
+
+#: includes/admin_import.php:641 includes/admin_lists.php:123
+#: includes/admin_log.php:90
+msgid "Date"
+msgstr "Dátum"
+
+#: includes/admin_import.php:642 includes/admin_log.php:92
+msgid "Info"
+msgstr "Informácie"
+
+#: includes/admin_import.php:665
+msgid "View full event log"
+msgstr "Zobraziť celý záznam udalostí"
+
+#: includes/admin_lists.php:33 includes/admin_log.php:91
+msgid "Type"
+msgstr "Typ"
+
+#: includes/admin_lists.php:40 includes/admin_meeting.php:466
+msgid "None"
+msgstr "Žiadny"
+
+#: includes/admin_lists.php:47 includes/admin_lists.php:122
+msgid "Data Source"
+msgstr "Zdroj údajov"
+
+#: includes/admin_lists.php:118 includes/ajax.php:241
+#: includes/functions.php:602 includes/shortcodes.php:81
+#: includes/variables.php:678 templates/archive-locations.php:132
+msgid "Meeting"
+msgstr "Stretnutia"
+
+#: includes/admin_lists.php:119 includes/admin_meeting.php:77
+#: templates/archive-locations.php:130
+msgid "Day"
+msgstr "Deň"
+
+#: includes/admin_lists.php:120 includes/admin_meeting.php:93
+#: includes/shortcodes.php:80 includes/variables.php:676
+#: includes/variables.php:1008 templates/archive-locations.php:131
+msgid "Time"
+msgstr "Čas"
+
+#: includes/admin_lists.php:121 includes/admin_meeting.php:311
+#: includes/admin_meeting.php:320 includes/ajax.php:262
+#: includes/functions.php:556 includes/shortcodes.php:83
+#: includes/variables.php:681 templates/archive-locations.php:135
+msgid "Region"
+msgstr "Kraj"
+
+#: includes/admin_lists.php:145 includes/admin_meeting.php:87
+#: includes/functions_email.php:85 includes/functions_email.php:86
+#: includes/functions_format.php:43 includes/functions_format.php:128
+#: includes/variables.php:1496 templates/archive-meetings.php:644
+msgid "Appointment"
+msgstr "Stretnutie"
+
+#: includes/admin_lists.php:205
+msgid "Reopen for In Person Attendees"
+msgstr "Znovuotvoriť pre osobných účastníkov"
+
+#. translators: %s is the number of meetings that were changed
+#: includes/admin_lists.php:321
+#, php-format
+msgid "Temporary Closure added to %s meeting"
+msgid_plural "Temporary Closure added to %s meetings"
+msgstr[0] "Dočasné uzatvorenie pridané na %s stretnutie"
+msgstr[1] "Dočasné uzatvorenie pridané na %s stretnutia"
+msgstr[2] "Dočasné uzatvorenie pridané na %s stretnutí"
+
+#. translators: %s is the number of meetings that were changed
+#: includes/admin_lists.php:334
+#, php-format
+msgid "Temporary Closure removed from %s meeting"
+msgid_plural "Temporary Closure removed from %s meetings"
+msgstr[0] "Dočasné uzatvorenie odstránené z %s stretnutia"
+msgstr[1] "Dočasné uzatvorenie odstránené z %s stretnutí"
+msgstr[2] "Dočasné uzatvorenie odstránené z %s stretnutí"
+
+#. translators: %s is the number of meetings that were changed
+#: includes/admin_lists.php:347
+#, php-format
+msgid "%s meeting reopened for in person attendees"
+msgid_plural "%s meetings reopended for in person attendees"
+msgstr[0] "%s stretnutie opäť sprístupnené pre osobných účastníkov"
+msgstr[1] "%s stretnutia opäť sprístupnené pre osobných účastníkov"
+msgstr[2] "%s stretnutí opäť sprístupnených pre osobných účastníkov"
+
+#: includes/admin_log.php:10
+msgid "Data source"
+msgstr "Zdroj údajov"
+
+#: includes/admin_log.php:11
+msgid "Data source error"
+msgstr "Chyba zdroja údajov"
+
+#: includes/admin_log.php:12
+msgid "Meeting import"
+msgstr "Import stretnutí"
+
+#: includes/admin_log.php:13
+msgid "Geocoding success"
+msgstr "Geokódovanie úspešné"
+
+#: includes/admin_log.php:14
+msgid "Geocoding error"
+msgstr "Chyba geokódovania"
+
+#: includes/admin_log.php:15
+msgid "Geocoding connection error"
+msgstr "Chyba pripojenia ku geokódovaniu"
+
+#: includes/admin_log.php:22
+msgid "Log cleared"
+msgstr "Záznam vymazaný"
+
+#: includes/admin_log.php:47 includes/admin_menu.php:38
+#: includes/admin_menu.php:39
+msgid "Event Log"
+msgstr "Záznam udalostí"
+
+#: includes/admin_log.php:52
+msgid "No events within the last month."
+msgstr "Za posledný mesiac nie sú žiadne udalosti."
+
+#: includes/admin_log.php:56
+msgid "These are the most recent events within the last month."
+msgstr "Toto sú najnovšie udalosti za posledný mesiac."
+
+#: includes/admin_log.php:62 includes/admin_log.php:66
+msgid "Filter by event type"
+msgstr "Filtrovať podľa typu udalosti"
+
+#: includes/admin_log.php:82
+msgid "Clear log"
+msgstr "Vymazať záznam"
+
+#: includes/admin_log.php:93
+msgid "Data"
+msgstr "Údaje"
+
+#: includes/admin_meeting.php:8
+msgid "Enter meeting name"
+msgstr "Vložte meno stretnutia"
+
+#: includes/admin_meeting.php:17
+msgid "Editor"
+msgstr "Editor"
+
+#: includes/admin_meeting.php:42 templates/single-meetings.php:89
+msgid "Meeting Information"
+msgstr "Informácie o stretnutí"
+
+#. translators: %s is the data source name
+#: includes/admin_meeting.php:62
+#, php-format
+msgid ""
+"This meeting was imported from an external feed %s. Any changes you make "
+"here will be overwritten when you refresh the data."
+msgstr ""
+"Toto stretnutie bolo importované z externého kanála %s. Všetky zmeny, ktoré "
+"tu vykonáte, sa pri obnovení údajov prepíšu."
+
+#: includes/admin_meeting.php:72
+msgid "Your meeting has errors that need attention"
+msgstr "Vaše stretnutie obsahuje chyby, ktoré si vyžadujú pozornosť"
+
+#: includes/admin_meeting.php:103 includes/ajax.php:246
+#: includes/variables.php:683 templates/archive-locations.php:137
+msgid "Types"
+msgstr "Typy"
+
+#: includes/admin_meeting.php:119 includes/admin_meeting.php:148
+msgid "View all"
+msgstr "Zobraziť všetko"
+
+#: includes/admin_meeting.php:124
+msgid "Hide types not in use"
+msgstr "Skryť nepoužívané typy"
+
+#: includes/admin_meeting.php:133
+msgid "Languages"
+msgstr "Jazyky"
+
+#: includes/admin_meeting.php:153
+msgid "Hide languages not in use"
+msgstr "Skryť nepoužívané jazyky"
+
+#: includes/admin_meeting.php:161 includes/ajax.php:250
+msgid "Notes"
+msgstr "Poznámky"
+
+#: includes/admin_meeting.php:164
+msgid "eg. Birthday speaker meeting last Saturday of the month"
+msgstr "napr. Narodeninové stretnutie rečníkov poslednú Sobotu v mesiaci"
+
+#: includes/admin_meeting.php:168
+msgid "Online Meeting Details"
+msgstr "Podrobnosti Online Stretnutia"
+
+#. translators: %s is the list of supported conference providers
+#: includes/admin_meeting.php:174
+#, php-format
+msgid ""
+"If this meeting has videoconference information, please enter the full valid "
+"URL here. Currently supported providers: %s. If other details are required, "
+"such as a password, they can be included in the Notes field above, but a "
+"‘one tap’ experience is ideal. Passwords can be appended to phone numbers "
+"using this format <code>+12125551212,,123456789#,,#,,444444#</code>"
+msgstr ""
+"Ak má toto stretnutie informácie o videohovore, zadajte sem plnú platnú "
+"webovú adresu. Aktuálne podporovaní poskytovatelia: %s. Ak sú potrebné "
+"ďalšie podrobnosti, ako napríklad heslo, možno ich zahrnúť do poľa Poznámky "
+"vyššie, ale ideálny je „jeden klik“, teda heslá možno k telefónnym číslam "
+"pridávať v tomto formáte <code>+12125551212,,123456789#,,#,,444444#</code>"
+
+#: includes/admin_meeting.php:183
+msgid "URL"
+msgstr "URL"
+
+#: includes/admin_meeting.php:187
+msgid ""
+"Zoom conference urls must be valid to join or register for a meeting. "
+"Example: https://zoom.us/j/1234567890"
+msgstr ""
+"Adresy URL konferencií Zoom musia byť platné, aby sa dalo pripojiť alebo "
+"zaregistrovať na stretnutie. Príklad: https://zoom.us/j/1234567890"
+
+#: includes/admin_meeting.php:190
+msgid "Your conference url has been updated to follow the Zoom url standard."
+msgstr ""
+"Vaša adresa URL konferencie bola upravená podľa štandardu adries URL Zoom."
+
+#: includes/admin_meeting.php:195
+msgid "URL Notes"
+msgstr "URL Poznámky"
+
+#: includes/admin_meeting.php:201 includes/admin_meeting.php:497
+#: includes/admin_meeting.php:554
+msgid "Phone"
+msgstr "Telefón"
+
+#: includes/admin_meeting.php:207
+msgid "Phone Notes"
+msgstr "Poznámky telefónu"
+
+#: includes/admin_meeting.php:216
+msgid "Location Information"
+msgstr "Informácie o polohe"
+
+#: includes/admin_meeting.php:229
+msgid "Can I currently attend this meeting in person?"
+msgstr "Môžem sa momentálne zúčastniť tohto stretnutia osobne?"
+
+#: includes/admin_meeting.php:233
+msgid "Yes"
+msgstr "Áno"
+
+#: includes/admin_meeting.php:237
+msgid "No"
+msgstr "Nie"
+
+#: includes/admin_meeting.php:241
+msgid "Select Yes for in-person or hybrid meetings."
+msgstr "Vyberte Áno pre osobné alebo hybridné stretnutia."
+
+#: includes/admin_meeting.php:242
+msgid ""
+"Select No for online-only meetings, or meetings that are temporarily "
+"inactive."
+msgstr ""
+"Vyberte Nie pre schôdze výlučne online alebo schôdze, ktoré sú dočasne "
+"neaktívne."
+
+#: includes/admin_meeting.php:244
+msgid "For meetings I can attend in person:"
+msgstr "Pre stretnutia ktorých sa môžem zúčastniť osobne:"
+
+#: includes/admin_meeting.php:247
+msgid "A specific address is required"
+msgstr "Vyžaduje sa konkrétna adresa"
+
+#: includes/admin_meeting.php:251
+msgid "For online or hybrid meetings:"
+msgstr "Pre online a hybridné stretnutia:"
+
+#: includes/admin_meeting.php:254
+msgid "Fill in the \"Online Meeting Details\" above"
+msgstr "Vyplňte „Podrobnosti Online Stretnutia“ vyššie"
+
+#: includes/admin_meeting.php:258
+msgid "For online-only meetings:"
+msgstr "Pre stretnutia výlučne online:"
+
+#: includes/admin_meeting.php:261
+msgid ""
+"Use an approximate address, example: Philadelphia, PA, USA. It may help to "
+"think of it as the meeting's origin. The Meeting Guide app uses this "
+"information to infer the meeting's time zone."
+msgstr ""
+"Použite približnú adresu, napríklad: Philadelphia, PA, USA. Môže pomôcť, ak "
+"si to napíšete na začiatok názvu stretnutia. Aplikácia The Meeting Guide "
+"používa tieto informácie na vyvodenie časového pásma stretnutia."
+
+#: includes/admin_meeting.php:269 includes/ajax.php:254
+#: includes/functions.php:623 includes/shortcodes.php:82
+#: templates/archive-locations.php:133
+msgid "Location"
+msgstr "Lokalita"
+
+#: includes/admin_meeting.php:275 includes/ajax.php:258
+#: includes/variables.php:680
+msgid "Address"
+msgstr "Adresa"
+
+#: includes/admin_meeting.php:284
+msgid "Error: In person meetings must have a specific address."
+msgstr "Chyba: Osobné stretnutia musia mať konkrétnu adresu."
+
+#: includes/admin_meeting.php:287
+msgid "Error: Unable to process this address for exact location."
+msgstr "Chyba: z tejto adresy sa nepodarilo určiť presnú polohu."
+
+#: includes/admin_meeting.php:290
+msgid ""
+"Online meetings must have a approximate address, like the nearest city or "
+"town."
+msgstr ""
+"Online stretnutia musia mať približnú adresu, napríklad najbližšie mesto "
+"alebo obec."
+
+#: includes/admin_meeting.php:293
+msgid ""
+"Warning: Online meetings with a specific address will appear that the "
+"location temporarily closed. Meetings that are Online only should use "
+"appoximate addresses."
+msgstr ""
+"Upozornenie: Online stretnutia s konkrétnou adresou sa ukážu ako miesto "
+"ktoré je dočasne zatvorené. Stretnutia, ktoré sú iba online, by mali "
+"používať približné adresy."
+
+#: includes/admin_meeting.php:294
+msgid "Example:"
+msgstr "Príklad:"
+
+#: includes/admin_meeting.php:295
+msgid "Location: Online-Philadelphia"
+msgstr "Lokalita: Online-Philadelphia"
+
+#: includes/admin_meeting.php:296
+msgid "Address: Philadelphia, PA, USA"
+msgstr "Adresa: Philadelphia, PA, USA"
+
+#: includes/admin_meeting.php:303
+msgid "Apply this updated address to all meetings at this location"
+msgstr ""
+"Použiť túto aktualizovanú adresu pre všetky stretnutia na tejto lokalite"
+
+#: includes/admin_meeting.php:327 templates/archive-meetings.php:373
+msgid "Map"
+msgstr "Mapa"
+
+#: includes/admin_meeting.php:336
+msgid "Adjust the map pin manually (applies to all meetings at this address)"
+msgstr ""
+"Upraviť špendlík na mape ručne (platí pre všetky stretnutia na tejto adrese)"
+
+#: includes/admin_meeting.php:341
+msgid "Coordinates"
+msgstr "Súradnice"
+
+#. translators: %s is a distance, eg 100 m or 330 ft
+#: includes/admin_meeting.php:350
+#, php-format
+msgid ""
+"Drag the pin on the map, or paste coordinates as latitude, longitude. The "
+"pin can be up to %s from the address."
+msgstr ""
+"Presuňte špendlík na mape alebo vložte súradnice vo formáte zemepisná šírka, "
+"zemepisná dĺžka. Špendlík môže byť najviac %s od adresy."
+
+#: includes/admin_meeting.php:355
+msgid ""
+"Error: Coordinates must be a latitude between -90 and 90 and a longitude "
+"between -180 and 180, separated by a comma."
+msgstr ""
+"Chyba: súradnice musia obsahovať zemepisnú šírku od -90 do 90 a zemepisnú "
+"dĺžku od -180 do 180, oddelené čiarkou."
+
+#. translators: %s is a distance, eg 100 m or 330 ft
+#: includes/admin_meeting.php:360
+#, php-format
+msgid ""
+"Error: The pin must be within %s of the address. To move it further, correct "
+"the address."
+msgstr ""
+"Chyba: špendlík musí byť do %s od adresy. Ak ho chcete posunúť ďalej, "
+"opravte adresu."
+
+#: includes/admin_meeting.php:368 includes/admin_settings.php:473
+msgid "Timezone"
+msgstr "Časové pásmo"
+
+#: includes/admin_meeting.php:384
+msgid ""
+"Because your site does not have a default timezone set, a timezone must be "
+"selected here for the meeting to appear on the meeting finder page."
+msgstr ""
+"Keďže váš web nemá nastavené predvolené časové pásmo, musíte tu vybrať "
+"časové pásmo, aby sa stretnutie zobrazilo na stránke vyhľadávania stretnutí."
+
+#: includes/admin_meeting.php:399 includes/ajax.php:266
+msgid "Location Notes"
+msgstr "Poznámky Lokality"
+
+#: includes/admin_meeting.php:402
+msgid "eg. Around back, basement, ring buzzer"
+msgstr "napr. Zozadu, suterén, zazvoňte"
+
+#: includes/admin_meeting.php:411
+msgid "Contact Information <small>Optional</small>"
+msgstr "Kontaktné údaje <small>voliteľné</small>"
+
+#: includes/admin_meeting.php:428
+msgid "Individual meeting"
+msgstr "Individuálne stretnutie"
+
+#: includes/admin_meeting.php:432
+msgid "Part of a group"
+msgstr "Súčast skupiny"
+
+#: includes/admin_meeting.php:437 includes/functions.php:652
+msgid "Group"
+msgstr "Skupina"
+
+#: includes/admin_meeting.php:444
+msgid "Apply this group to all meetings at this location"
+msgstr "Použiť túto skupinu na všetky stretnutia na tejto lokalite"
+
+#: includes/admin_meeting.php:457 includes/functions.php:577
+#: includes/functions.php:578 includes/functions.php:579
+#: includes/variables.php:682
+msgid "District"
+msgstr "Okres"
+
+#: includes/admin_meeting.php:472
+msgid "Group Notes"
+msgstr "Skupinové Poznámky"
+
+#: includes/admin_meeting.php:475
+msgid "eg. Group history, when the business meeting is, etc."
+msgstr "napr. Skupinová história, kedy pracovné stretnutie je, a pod."
+
+#: includes/admin_meeting.php:479
+msgid "Website"
+msgstr "Web stránka"
+
+#: includes/admin_meeting.php:485
+msgid "Website 2"
+msgstr "Web stránka 2"
+
+#: includes/admin_meeting.php:491 includes/admin_meeting.php:554
+msgid "Email"
+msgstr "Email"
+
+#: includes/admin_meeting.php:503
+msgid "Mailing Address"
+msgstr "Poštová Adresa"
+
+#: includes/admin_meeting.php:509
+msgid "Venmo"
+msgstr "Venmo"
+
+#: includes/admin_meeting.php:515
+msgid "Cash App"
+msgstr "Cash App"
+
+#: includes/admin_meeting.php:521
+msgid "PayPal"
+msgstr "PayPal"
+
+#: includes/admin_meeting.php:525
+msgid ""
+"A valid PayPal username can only contain letters and numbers, and be less "
+"than 20 characters."
+msgstr ""
+"Platné používateľské meno PayPal môže obsahovať iba písmená a číslice a musí "
+"mať menej ako 20 znakov."
+
+#: includes/admin_meeting.php:530
+msgid "Homegroup Online"
+msgstr "Homegroup Online"
+
+#: includes/admin_meeting.php:534
+msgid ""
+"A valid Homegroup Online group code can only contain letters and numbers."
+msgstr ""
+"Platný kód skupiny Homegroup Online môže obsahovať iba písmená a číslice."
+
+#: includes/admin_meeting.php:539
+msgid "Contacts"
+msgstr "Kontakty"
+
+#: includes/admin_meeting.php:543 includes/admin_settings.php:279
+msgid "Public"
+msgstr "Verejné"
+
+#: includes/admin_meeting.php:545 includes/admin_settings.php:279
+msgid "Private"
+msgstr "Súkromné"
+
+#: includes/admin_meeting.php:554
+msgid "Name"
+msgstr "Názov"
+
+#: includes/admin_meeting.php:567
+msgid "Last Contact"
+msgstr "Posledný Kontakt"
+
+#: includes/admin_menu.php:16 includes/admin_menu.php:17
+#: includes/functions.php:555 includes/functions.php:557
+#: includes/variables.php:1510
+msgid "Regions"
+msgstr "Kraje"
+
+#: includes/admin_menu.php:23 includes/admin_menu.php:24
+msgid "Districts"
+msgstr "Okresy"
+
+#: includes/admin_menu.php:30 includes/admin_menu.php:31
+msgid "Import & Export"
+msgstr "Importovať & Exportovať"
+
+#: includes/admin_menu.php:46 includes/admin_menu.php:47
+msgid "Settings"
+msgstr "Nastavenia"
+
+#: includes/admin_region.php:19
+msgid "Delete and Reassign"
+msgstr "Odstrániť a Priradiť"
+
+#: includes/admin_region.php:35
+msgid "Delete this region and reassign its locations to another region."
+msgstr "Odstrániť tento kraj a priradiť lokalitu inému kraju."
+
+#: includes/admin_settings.php:22
+msgid "Program setting updated."
+msgstr "Nastavenia programu uložené."
+
+#: includes/admin_settings.php:29
+msgid "Distance units updated."
+msgstr "Jednotky vzdialenosti boli aktualizované."
+
+#: includes/admin_settings.php:37
+msgid "Contact privacy updated."
+msgstr "Súkromie kontaktov aktualizované."
+
+#: includes/admin_settings.php:44
+msgid "Sharing setting updated."
+msgstr "Nastavenie zdieľania aktualizované."
+
+#: includes/admin_settings.php:54
+msgid "Sharing key added."
+msgstr "Zdieľacie heslo pridané."
+
+#: includes/admin_settings.php:77
+msgid "Sharing key removed."
+msgstr "Zdieľacie heslo odstránené."
+
+#. translators: %s is the key that was not found
+#: includes/admin_settings.php:82
+#, php-format
+msgid ""
+"<code>%s</code> was not found in the list of sharing keys. Please try again."
+msgstr ""
+"<code>%s</code> sa nenašiel v zozname kľúčov na zdieľanie. Skúste to znova."
+
+#. translators: %s is the email address that was not valid
+#: includes/admin_settings.php:95 includes/admin_settings.php:137
+#, php-format
+msgid "<code>%s</code> is not a valid email address. Please try again."
+msgstr ""
+"<code>%s</code> nie je správna emailová adresa. Prosím, skúste to znovu."
+
+#: includes/admin_settings.php:103
+msgid "Feedback address added."
+msgstr "Adresa spätnej väzby pridaná."
+
+#: includes/admin_settings.php:118
+msgid "Feedback address removed."
+msgstr "Adresa spätnej väzby odstránená."
+
+#. translators: %s is the email address that was not found
+#: includes/admin_settings.php:124 includes/admin_settings.php:164
+#, php-format
+msgid ""
+"<code>%s</code> was not found in the list of addresses. Please try again."
+msgstr "<code>%s</code> sa nenašiel v zozname adries. Skúste to znova."
+
+#: includes/admin_settings.php:145
+msgid "Notification address added."
+msgstr "Adresa pre notifikácie pridaná."
+
+#: includes/admin_settings.php:159
+msgid "Notification address removed."
+msgstr "Adresa pre notifikácie odstránená."
+
+#. translators: %s is the user interface that was selected
+#: includes/admin_settings.php:183
+#, php-format
+msgid "User interface is now set to <strong>%s</strong>"
+msgstr "Používateľské rozhranie je teraz nastavené na <strong>%s</strong>"
+
+#: includes/admin_settings.php:193
+msgid "Timezone updated."
+msgstr "Časové pásmo bolo aktualizované."
+
+#: includes/admin_settings.php:195
+msgid "Invalid timezone selected."
+msgstr "Bolo vybrané neplatné časové pásmo."
+
+#: includes/admin_settings.php:212
+msgid "Entity details saved."
+msgstr "Údaje o entite boli uložené."
+
+#: includes/admin_settings.php:224
+msgid ""
+"If you enable SSL (https), your users will be able to search near their "
+"location."
+msgstr ""
+"Ak povolíte SSL (https), vaši používatelia budú môcť vyhľadávať v blízkosti "
+"ich lokality."
+
+#: includes/admin_settings.php:234
+msgid "General"
+msgstr "Hlavné"
+
+#: includes/admin_settings.php:238
+msgid "Program"
+msgstr "Program"
+
+#: includes/admin_settings.php:241
+msgid "Select the recovery program your site targets here."
+msgstr "Vyberte program na ktorý sa zameráva vaša stránka."
+
+#: includes/admin_settings.php:254
+msgid "Distance Units"
+msgstr "Jednotky vzdialenosti"
+
+#: includes/admin_settings.php:257
+msgid "This determines which units are used on the meeting list page."
+msgstr "Toto určuje ktoré jednotky sa zobrazia na zozname stretnutí."
+
+#: includes/admin_settings.php:262
+msgid "Kilometers"
+msgstr "Kilometre"
+
+#: includes/admin_settings.php:262
+msgid "Miles"
+msgstr "Míle"
+
+#: includes/admin_settings.php:271
+msgid "Contact Visibility"
+msgstr "Viditeľnosť kontaktov"
+
+#: includes/admin_settings.php:274
+msgid ""
+"This determines whether contacts are displayed publicly on meeting detail "
+"pages."
+msgstr ""
+"Toto určuje, či sa kontakty budú zobrazovať verejne na stránkach s "
+"podrobnosťami o stretnutí."
+
+#: includes/admin_settings.php:304
+msgid "Service Entity Information"
+msgstr "Informácie o servisnej entite"
+
+#: includes/admin_settings.php:307
+msgid ""
+"Enter information for your service entity here to help identity the meeting "
+"source when sharing feeds with others."
+msgstr ""
+"Zadajte sem informácie o vašej servisnej entite, aby bolo možné "
+"identifikovať zdroj stretnutí pri zdieľaní kanálov s ostatnými."
+
+#: includes/admin_settings.php:311
+msgid ""
+"If your meetings are listed in the Meeting Guide app, the app will use this "
+"information too."
+msgstr ""
+"Ak sú vaše stretnutia uvedené v aplikácii Meeting Guide, aplikácia tieto "
+"informácie tiež použije."
+
+#: includes/admin_settings.php:318 includes/admin_settings.php:322
+msgid "Entity Name"
+msgstr "Názov entity"
+
+#: includes/admin_settings.php:325
+msgid "Public Meeting Feedback Email"
+msgstr "Verejný e-mail pre spätnú väzbu k stretnutiam"
+
+#: includes/admin_settings.php:332
+msgid "Public Phone Number"
+msgstr "Verejné telefónne číslo"
+
+#: includes/admin_settings.php:339
+msgid "Service Area"
+msgstr "Oblasť služby"
+
+#: includes/admin_settings.php:343
+msgid "City, State, Country"
+msgstr "Mesto, kraj, krajina"
+
+#: includes/admin_settings.php:346
+msgid "Website Address"
+msgstr "Adresa webu"
+
+#: includes/admin_settings.php:350
+msgid "Save"
+msgstr "Uložiť"
+
+#: includes/admin_settings.php:361
+msgid "Feed Management"
+msgstr "Správa Data Zdrojov"
+
+#: includes/admin_settings.php:365
+msgid "Feed Sharing"
+msgstr "Zdieľanie Stretnutí"
+
+#: includes/admin_settings.php:368
+msgid ""
+"Open means your feeds are available publicly. Restricted means people need a "
+"key or to be logged in to get the feed."
+msgstr ""
+"Otvorený znamená, že vaše Data Zdroje sú verejne dostupné. Obmedzený "
+"znamená, že ľudia na získanie Data Zdrojov potrebujú heslo alebo musia byť "
+"prihlásení."
+
+#: includes/admin_settings.php:373 includes/variables.php:737
+#: includes/variables.php:828 includes/variables.php:862
+#: includes/variables.php:900 includes/variables.php:956
+#: includes/variables.php:1004 includes/variables.php:1026
+#: includes/variables.php:1051 includes/variables.php:1094
+#: includes/variables.php:1128 includes/variables.php:1194
+#: includes/variables.php:1259 includes/variables.php:1283
+#: includes/variables.php:1309 includes/variables.php:1322
+#: includes/variables.php:1339 includes/variables.php:1357
+#: includes/variables.php:1393 includes/variables.php:1437
+#: includes/variables.php:1470
+msgid "Open"
+msgstr "Otvorený"
+
+#: includes/admin_settings.php:373
+msgid "Restricted"
+msgstr "Obmedzené"
+
+#: includes/admin_settings.php:384
+msgid "Authorized Apps"
+msgstr "Autorizované aplikácie"
+
+#: includes/admin_settings.php:388
+msgid ""
+"You may allow access to your meeting data for specific purposes, such as the "
+"Meeting Guide App."
+msgstr ""
+"Prístup k údajom o stretnutiach môžete povoliť na konkrétne účely, napríklad "
+"pre aplikáciu Meeting Guide."
+
+#: includes/admin_settings.php:419
+msgid "Meeting Guide"
+msgstr "Sprievodca Stretnutiami"
+
+#: includes/admin_settings.php:420 includes/admin_settings.php:540
+#: includes/admin_settings.php:576
+msgid "Add"
+msgstr "Pridať"
+
+#: includes/admin_settings.php:427
+msgid "Public Feed"
+msgstr "Verejný Data Zdroj"
+
+#: includes/admin_settings.php:430
+msgid ""
+"The following feed contains your publicly available meeting information."
+msgstr ""
+"Následujúci data zdroj obsahuje vaše verejne dostupné informácie o "
+"stretnutiach."
+
+#: includes/admin_settings.php:434
+msgid "Public Data Source"
+msgstr "Verejný zdroj údajov"
+
+#: includes/admin_settings.php:445
+msgid "User Interface Display"
+msgstr "Používateľské Rozhranie"
+
+#. translators: %s is a link to the meeting finder page
+#: includes/admin_settings.php:450
+#, php-format
+msgid ""
+"Please select the user interface that is right for your <a href=\"%s\" "
+"target=\"_blank\">meeting finder page</a>. Choose between our latest design "
+"that we call <b>TSML UI</b> or stay with the standard <b>Legacy UI</b>."
+msgstr ""
+"Vyberte používateľské rozhranie vhodné pre vašu <a href=\"%s\" "
+"target=\"_blank\">stránku vyhľadávania stretnutí</a>. Vyberte si medzi naším "
+"najnovším dizajnom <b>TSML UI</b> alebo zostaňte pri štandardnom <b>Legacy "
+"UI</b>."
+
+#: includes/admin_settings.php:459
+msgid "Legacy UI"
+msgstr "Staršie UI"
+
+#: includes/admin_settings.php:462
+msgid "TSML UI"
+msgstr "TSML UI"
+
+#: includes/admin_settings.php:476
+msgid ""
+"If your site features meetings in a variety of timezones, leave this blank "
+"and meetings will be displayed in the user's timezone. This requires a "
+"timezone to be set on each meeting location."
+msgstr ""
+"Ak sa na vašom webe nachádzajú stretnutia v rôznych časových pásmach, "
+"nechajte toto pole prázdne a stretnutia sa zobrazia v časovom pásme "
+"používateľa. Vyžaduje si to nastavenie časového pásma pri každej lokalite."
+
+#: includes/admin_settings.php:480
+msgid ""
+"If your site features meetings in a single timezone, select it here and "
+"meetings will be displayed in that timezone. There is no need to specify a "
+"timezone for each meeting."
+msgstr ""
+"Ak sú všetky stretnutia na vašom webe v jednom časovom pásme, vyberte ho tu "
+"a stretnutia sa zobrazia v tomto časovom pásme. Časové pásmo potom nie je "
+"potrebné zadávať pri každom stretnutí."
+
+#: includes/admin_settings.php:497
+msgid "About Us"
+msgstr "O nás"
+
+#: includes/admin_settings.php:506
+msgid "Email Addresses"
+msgstr "Emailové adresy"
+
+#: includes/admin_settings.php:511
+msgid "User Feedback Emails"
+msgstr "Emaily spätnej väzby"
+
+#: includes/admin_settings.php:514
+msgid "Enable a meeting info feedback form by adding email addresses here."
+msgstr ""
+"Povoľte formulár spätnej väzby s informáciami o stretnutí pridaním "
+"emailových adries sem."
+
+#: includes/admin_settings.php:547
+msgid "Change Notification Emails"
+msgstr "Zmeniť Notifikačné Emaily"
+
+#: includes/admin_settings.php:550
+msgid "Receive notifications of meeting changes at the email addresses below."
+msgstr ""
+"Dostávajte upozornenia na zmeny v stretnutiach na nižšie uvedené emailové "
+"adresy."
+
+#: includes/ajax.php:147
+msgid "Security check failed."
+msgstr "Bezpečnostná kontrola zlyhala."
+
+#: includes/ajax.php:240
+msgid "Requested By"
+msgstr "Vyžiadané od"
+
+#: includes/ajax.php:242
+msgid "When"
+msgstr "Kedy"
+
+#: includes/ajax.php:281
+msgid "Error: nonce value not set correctly. Email was not sent."
+msgstr "Chyba: nonce hodnota nebola nastavená správne. Email nebol poslaný."
+
+#: includes/ajax.php:283
+msgid "Error: required form value missing. Email was not sent."
+msgstr "Chyba: chýba požadovaná kolonka formulára. Email nebol odoslaný."
+
+#: includes/ajax.php:286
+msgid "Meeting Feedback Form"
+msgstr "Formulár Spätnej Väzby"
+
+#: includes/ajax.php:288
+msgid "Thank you for your feedback."
+msgstr "Ďakujeme vám za vašu reakciu."
+
+#. translators: %s is the error message
+#: includes/ajax.php:293
+#, php-format
+msgid "Error: %s"
+msgstr "Chyba: %s"
+
+#: includes/ajax.php:295
+msgid "An error occurred while sending email!"
+msgstr "Pri odosielaní emailu sa vyskytla chyba!"
+
+#: includes/functions.php:18
+msgid ""
+"<strong>Code for Recovery</strong> is a nonprofit organization of volunteer "
+"members building technology services for recovery fellowships, such as A.A. "
+"and Al-Anon."
+msgstr ""
+"<strong>Code for Recovery</strong> je nezisková organizácia dobrovoľníkov, "
+"ktorá vytvára technologické služby pre spoločenstvá zotavenia, ako sú A.A. a "
+"Al-Anon."
+
+#: includes/functions.php:21
+msgid "Support our mission with a recurring contribution!"
+msgstr "Podporte naše poslanie pravidelným príspevkom!"
+
+#: includes/functions.php:24
+msgid ""
+"Your donations help cover hosting fees, content delivery, geocoding, and "
+"other essential services that enable recovery communities to thrive. Every "
+"contribution makes a difference."
+msgstr ""
+"Vaše dary pomáhajú pokryť náklady na hosting, doručovanie obsahu, "
+"geokódovanie a ďalšie nevyhnutné služby, vďaka ktorým môžu spoločenstvá "
+"zotavenia prosperovať. Každý príspevok má význam."
+
+#: includes/functions.php:28
+msgid "View Documentation"
+msgstr "Pozrieť Dokumentáciu"
+
+#: includes/functions.php:31
+msgid "Request Help"
+msgstr "Požiadať o pomoc"
+
+#: includes/functions.php:34
+msgid "Contribute"
+msgstr "Prispieť"
+
+#: includes/functions.php:117 includes/variables.php:689
+#: templates/archive-locations.php:14
+msgid "Sunday"
+msgstr "Nedeľa"
+
+#: includes/functions.php:118 includes/variables.php:690
+#: templates/archive-locations.php:15
+msgid "Monday"
+msgstr "Pondelok"
+
+#: includes/functions.php:119 includes/variables.php:691
+#: templates/archive-locations.php:16
+msgid "Tuesday"
+msgstr "Utorok"
+
+#: includes/functions.php:120 includes/variables.php:692
+#: templates/archive-locations.php:17
+msgid "Wednesday"
+msgstr "Streda"
+
+#: includes/functions.php:121 includes/variables.php:693
+#: templates/archive-locations.php:18
+msgid "Thursday"
+msgstr "Štvrtok"
+
+#: includes/functions.php:122 includes/variables.php:694
+#: templates/archive-locations.php:19
+msgid "Friday"
+msgstr "Piatok"
+
+#: includes/functions.php:123 includes/variables.php:695
+#: templates/archive-locations.php:20
+msgid "Saturday"
+msgstr "Sobota"
+
+#. translators: %s is a distance in metres
+#: includes/functions.php:428
+#, php-format
+msgid "%s m"
+msgstr "%s m"
+
+#. translators: %s is a distance in feet
+#: includes/functions.php:432
+#, php-format
+msgid "%s ft"
+msgstr "%s stôp"
+
+#: includes/functions.php:558
+msgid "All Regions"
+msgstr "Všetky Kraje"
+
+#: includes/functions.php:559
+msgid "Edit Region"
+msgstr "Upraviť Kraj"
+
+#: includes/functions.php:560
+msgid "View Region"
+msgstr "Zobraziť Kraj"
+
+#: includes/functions.php:561
+msgid "Update Region"
+msgstr "Aktualizovať Kraj"
+
+#: includes/functions.php:562
+msgid "Add New Region"
+msgstr "Pridať Nový Kraj"
+
+#: includes/functions.php:563
+msgid "New Region"
+msgstr "Nový Kraj"
+
+#: includes/functions.php:565
+msgid "Parent Region:"
+msgstr "Hlavný Kraj:"
+
+#: includes/functions.php:566
+msgid "Search Regions"
+msgstr "Hladať Kraje"
+
+#: includes/functions.php:567
+msgid "Popular Regions"
+msgstr "Populárne Kraje"
+
+#: includes/functions.php:568
+msgid "No regions found."
+msgstr "Nenašli sa žiadne kraje."
+
+#: includes/functions.php:580
+msgid "All Districts"
+msgstr "Všetky Okresy"
+
+#: includes/functions.php:581
+msgid "Edit District"
+msgstr "Upraviť okres"
+
+#: includes/functions.php:582
+msgid "View District"
+msgstr "Zobraziť okres"
+
+#: includes/functions.php:583
+msgid "Update District"
+msgstr "Aktualizovať okres"
+
+#: includes/functions.php:584
+msgid "Add New District"
+msgstr "Pridať nový okres"
+
+#: includes/functions.php:585
+msgid "New District"
+msgstr "Nový okres"
+
+#: includes/functions.php:586
+msgid "Parent Area"
+msgstr "Hlavný Okres"
+
+#: includes/functions.php:587
+msgid "Parent Area:"
+msgstr "Hlavný Okres:"
+
+#: includes/functions.php:588
+msgid "Search Districts"
+msgstr "Hľadať Okresy"
+
+#: includes/functions.php:589
+msgid "Popular Districts"
+msgstr "Populárne Okresy"
+
+#: includes/functions.php:590
+msgid "No districts found."
+msgstr "Nenašli sa žiadne okresy."
+
+#: includes/functions.php:603
+msgid "No meetings added yet."
+msgstr "Zatiaľ neboli pridané žiadne stretnutia."
+
+#: includes/functions.php:604
+msgid "Add New Meeting"
+msgstr "Pridať nové stretnutie"
+
+#: includes/functions.php:605
+msgid "Search Meetings"
+msgstr "Hladať Stretnutia"
+
+#: includes/functions.php:606
+msgid "Edit Meeting"
+msgstr "Upraviť Stretnutie"
+
+#: includes/functions.php:607
+msgid "View Meeting"
+msgstr "Zobraziť Stretnutie"
+
+#: includes/functions.php:622 includes/functions.php:624
+#: includes/variables.php:1506
+msgid "Locations"
+msgstr "Lokality"
+
+#: includes/functions.php:625
+msgid "All Locations"
+msgstr "Všetky lokality"
+
+#: includes/functions.php:626
+msgid "Edit Location"
+msgstr "Upraviť lokalitu"
+
+#: includes/functions.php:627
+msgid "View Location"
+msgstr "Zobraziť lokalitu"
+
+#: includes/functions.php:628
+msgid "Update Location"
+msgstr "Aktualizovať lokalitu"
+
+#: includes/functions.php:629
+msgid "Add New Location"
+msgstr "Pridať novú lokalitu"
+
+#: includes/functions.php:630
+msgid "New Location"
+msgstr "Nová lokalita"
+
+#: includes/functions.php:631
+msgid "Parent Location"
+msgstr "Hlavná lokalita"
+
+#: includes/functions.php:632
+msgid "Parent Location:"
+msgstr "Hlavná lokalita:"
+
+#: includes/functions.php:633
+msgid "Search Locations"
+msgstr "Hľadanie lokalít"
+
+#: includes/functions.php:634
+msgid "Popular Locations"
+msgstr "Populárne lokality"
+
+#: includes/functions.php:635
+msgid "No locations found."
+msgstr "Žiadne lokality neboli nájdené."
+
+#: includes/functions.php:651 includes/functions.php:653
+#: includes/variables.php:1505
+msgid "Groups"
+msgstr "Skupiny"
+
+#: includes/functions.php:654
+msgid "All Groups"
+msgstr "Všetky skupiny"
+
+#: includes/functions.php:655
+msgid "Edit Group"
+msgstr "Upraviť skupinu"
+
+#: includes/functions.php:656
+msgid "View Group"
+msgstr "Zobraziť skupinu"
+
+#: includes/functions.php:657
+msgid "Update Group"
+msgstr "Aktualizovať skupinu"
+
+#: includes/functions.php:658
+msgid "Add New Group"
+msgstr "Pridať novú skupinu"
+
+#: includes/functions.php:659
+msgid "New Group"
+msgstr "Nová skupina"
+
+#: includes/functions.php:660
+msgid "Parent Group"
+msgstr "Hlavná Skupina"
+
+#: includes/functions.php:661
+msgid "Parent Group:"
+msgstr "Hlavná Skupina:"
+
+#: includes/functions.php:662
+msgid "Search Groups"
+msgstr "Vyhľadať skupiny"
+
+#: includes/functions.php:663
+msgid "Popular Groups"
+msgstr "Obľúbené skupiny"
+
+#: includes/functions.php:664
+msgid "No groups found."
+msgstr "Nenašli sa žiadne skupiny."
+
+#: includes/functions.php:1073
+msgid "Afrikaans"
+msgstr "Afrikánsky"
+
+#: includes/functions.php:1074
+msgid "Amharic"
+msgstr "Amharčina"
+
+#: includes/functions.php:1075
+msgid "Arabic"
+msgstr "Arabský"
+
+#: includes/functions.php:1076
+msgid "Bulgarian"
+msgstr "Bulharčina"
+
+#: includes/functions.php:1077
+msgid "Danish"
+msgstr "Dánsky"
+
+#: includes/functions.php:1078
+msgid "German"
+msgstr "Nemecký"
+
+#: includes/functions.php:1079
+msgid "Greek"
+msgstr "Gréčtina"
+
+#: includes/functions.php:1080
+msgid "English"
+msgstr "Anglický"
+
+#: includes/functions.php:1081
+msgid "Spanish"
+msgstr "Španielský"
+
+#: includes/functions.php:1082
+msgid "Persian"
+msgstr "Perzský"
+
+#: includes/functions.php:1083
+msgid "Finnish"
+msgstr "Fínsky"
+
+#: includes/functions.php:1084
+msgid "French"
+msgstr "Francúzsky"
+
+#: includes/functions.php:1085
+msgid "Hebrew"
+msgstr "Hebrejský"
+
+#: includes/functions.php:1086
+msgid "Hindi"
+msgstr "Hindčina"
+
+#: includes/functions.php:1087
+msgid "Croatian"
+msgstr "Chorvátčina"
+
+#: includes/functions.php:1088
+msgid "Hungarian"
+msgstr "Maďarčina"
+
+#: includes/functions.php:1089
+msgid "Icelandic"
+msgstr "Islandčina"
+
+#: includes/functions.php:1090
+msgid "Italian"
+msgstr "Talianský"
+
+#: includes/functions.php:1091
+msgid "Japanese"
+msgstr "Japonský"
+
+#: includes/functions.php:1092
+msgid "Georgian"
+msgstr "Gruzínčina"
+
+#: includes/functions.php:1093
+msgid "Korean"
+msgstr "Kórejský"
+
+#: includes/functions.php:1094
+msgid "Lithuanian"
+msgstr "Litovčina"
+
+#: includes/functions.php:1095
+msgid "Latvian"
+msgstr "Lotyština"
+
+#: includes/functions.php:1096
+msgid "Malayalam"
+msgstr "Malajálamčina"
+
+#: includes/functions.php:1097
+msgid "Maltese"
+msgstr "Maltčina"
+
+#: includes/functions.php:1098
+msgid "Nepali"
+msgstr "Nepálčina"
+
+#: includes/functions.php:1099
+msgid "Dutch"
+msgstr "Holandský"
+
+#: includes/functions.php:1100
+msgid "Norwegian"
+msgstr "Nórčina"
+
+#: includes/functions.php:1101
+msgid "Punjabi"
+msgstr "Pandžábský"
+
+#: includes/functions.php:1102
+msgid "Polish"
+msgstr "Poľský"
+
+#: includes/functions.php:1103
+msgid "Portuguese"
+msgstr "Portugalský"
+
+#: includes/functions.php:1104
+msgid "Russian"
+msgstr "Ruský"
+
+#: includes/functions.php:1105
+msgid "Slovak"
+msgstr "Slovenčina"
+
+#: includes/functions.php:1106
+msgid "Slovenian"
+msgstr "Slovinský"
+
+#: includes/functions.php:1107
+msgid "Swedish"
+msgstr "Švédsky"
+
+#: includes/functions.php:1108
+msgid "Thai"
+msgstr "Thajský"
+
+#: includes/functions.php:1109
+msgid "Tagalog"
+msgstr "Tagalčina"
+
+#: includes/functions.php:1110
+msgid "Turkish"
+msgstr "Turecký"
+
+#: includes/functions.php:1111
+msgid "Ukrainian"
+msgstr "Ukrajinský"
+
+#. translators: %s is the permission required
+#: includes/functions.php:1298 includes/functions.php:1311
+#, php-format
+msgid ""
+"You do not have sufficient permissions to access this page (<code>%s</code>)."
+msgstr ""
+"Nemáte dostatočné oprávnenia na prístup k tejto stránke (<code>%s</code>)."
+
+#: includes/functions_email.php:43
+msgid "Meeting Published"
+msgstr "Stretnutie zverejnené"
+
+#. translators: 1: user display name, 2: meeting permalink, 3: site name
+#: includes/functions_email.php:46
+#, php-format
+msgid ""
+"This is to notify you that %1$s published a <a href=\"%2$s\">meeting</a> on "
+"the %3$s site."
+msgstr ""
+"Oznamujeme vám, že %1$s zverejnil(a) <a href=\"%2$s\">stretnutie</a> na webe "
+"%3$s."
+
+#: includes/functions_email.php:52
+msgid "Meeting moved to Draft"
+msgstr "Stretnutie presunuté do konceptov"
+
+#. translators: 1: user display name, 2: meeting permalink, 3: site name
+#: includes/functions_email.php:55
+#, php-format
+msgid ""
+"This is to notify you that %1$s saved a <a href=\"%2$s\">meeting</a> as a "
+"draft on the %3$s site."
+msgstr ""
+"Týmto vám oznamujeme, že %1$s uložil <a href=\"%2$s\">stretnutie</a> ako "
+"koncept na stránke %3$s."
+
+#: includes/functions_email.php:61
+msgid "Meeting Updated"
+msgstr "Stretnutie aktualizované"
+
+#. translators: 1: user display name, 2: meeting permalink, 3: site name
+#: includes/functions_email.php:64
+#, php-format
+msgid ""
+"This is to notify you that %1$s updated a <a href=\"%2$s\">meeting</a> on "
+"the %3$s site."
+msgstr ""
+"Oznamujeme vám, že %1$s aktualizoval(a) <a href=\"%2$s\">stretnutie</a> na "
+"webe %3$s."
+
+#: includes/functions_format.php:43
+msgid "Appt"
+msgstr "Stretnutie"
+
+#: includes/functions_format.php:131
+msgid "Noon"
+msgstr "Poludnie"
+
+#: includes/functions_format.php:134
+msgid "Midnight"
+msgstr "Polnoc"
+
+#. translators: %s is the error reported by WordPress
+#: includes/functions_import.php:69
+#, php-format
+msgid "Could not reach the data source: %s."
+msgstr "Nepodarilo sa spojiť so zdrojom údajov: %s."
+
+#. translators: %s is the invalid response from the data source
+#: includes/functions_import.php:74
+#, php-format
+msgid "Invalid response: <pre>%s</pre>."
+msgstr "Neplatná odpoveď: <pre>%s</pre>."
+
+#. translators: %s is the HTTP status code
+#: includes/functions_import.php:83
+#, php-format
+msgid ""
+"The data source returned HTTP %s because a security service challenged the "
+"request. Whoever hosts the feed will need to allow requests from this server."
+msgstr ""
+"Zdroj údajov vrátil HTTP %s, pretože bezpečnostná služba požiadavku "
+"zablokovala. Prevádzkovateľ kanála bude musieť povoliť požiadavky z tohto "
+"servera."
+
+#. translators: %1$s is the HTTP status code, %2$s is the HTTP status message
+#: includes/functions_import.php:87
+#, php-format
+msgid "The data source returned HTTP %1$s %2$s."
+msgstr "Zdroj údajov vrátil HTTP %1$s %2$s."
+
+#: includes/functions_import.php:91
+msgid "Data source gave an empty response, you might need to try again."
+msgstr ""
+"Data zdroj vrátil prázdnu odpoveď, pravdepodobne budete musieť opakovať "
+"akciu."
+
+#: includes/functions_import.php:164
+msgid "Added"
+msgstr "Pridané"
+
+#. translators: %s is the number of meetings
+#: includes/functions_import.php:166
+#, php-format
+msgid "%s meetings"
+msgstr "%s stretnutí"
+
+#: includes/functions_import.php:174
+msgid "Updates queued"
+msgstr "Aktualizácie vo fronte"
+
+#. translators: %s is the number of updates
+#: includes/functions_import.php:176
+#, php-format
+msgid "%s updates"
+msgstr "%s aktualizácií"
+
+#: includes/functions_import.php:212
+msgid "Your meeting list is already in sync with the feed."
+msgstr "Váš zoznam stretnutí je už synchronizovaný s kanálom."
+
+#: includes/functions_import.php:234
+msgid "JSON: no errors."
+msgstr "JSON: žiadne chyby."
+
+#: includes/functions_import.php:237
+msgid "JSON: Maximum stack depth exceeded."
+msgstr "JSON: Prekročená maximálna hĺbka zásobníka."
+
+#: includes/functions_import.php:240
+msgid "JSON: Underflow or the modes mismatch."
+msgstr "JSON: Podtečenie (underflow) alebo nesúlad režimov."
+
+#: includes/functions_import.php:243
+msgid "JSON: Unexpected control character found."
+msgstr "JSON: Našiel sa neočakávaný riadiaci znak."
+
+#: includes/functions_import.php:246
+msgid "JSON: Syntax error, malformed JSON."
+msgstr "JSON: Syntax chyba, poškodený JSON."
+
+#: includes/functions_import.php:249
+msgid "JSON: Malformed UTF-8 characters, possibly incorrectly encoded."
+msgstr "JSON: Poškodené znaky UTF-8, pravdepodobne nesprávne zakódované."
+
+#: includes/functions_import.php:252
+msgid "JSON: Unknown error."
+msgstr "JSON: Neznáma chyba."
+
+#: includes/functions_import.php:256
+msgid "Import failed"
+msgstr "Import zlyhal"
+
+#. translators: %s is the meeting name
+#: includes/functions_import.php:325
+#, php-format
+msgid "No location information provided for <code>%s</code>."
+msgstr "Pre <code>%s</code> neboli poskytnuté žiadne informácie o polohe."
+
+#: includes/functions_import.php:470 includes/functions_import.php:758
+msgid "Meeting added"
+msgstr "Stretnutie pridané"
+
+#: includes/functions_import.php:470 includes/functions_import.php:746
+msgid "Meeting updated"
+msgstr "Stretnutie aktualizované"
+
+#: includes/functions_import.php:777
+msgid "Meeting removed"
+msgstr "Stretnutie odstránené"
+
+#: includes/functions_import.php:876
+msgid ""
+"You can now add a Google Sheet directly to TSML. Please replace this feed "
+"with the Sheet URL. We will be dropping support for the Google Sheets API in "
+"a future release."
+msgstr ""
+"Teraz môžete do TSML pridať tabuľku Google Sheets priamo. Nahraďte tento "
+"kanál adresou URL tabuľky. Podpora Google Sheets API bude v budúcej verzii "
+"ukončená."
+
+#: includes/functions_import.php:883
+msgid "The following issues were detected with this Google Sheet:"
+msgstr "V tejto tabuľke Google Sheets sa zistili tieto problémy:"
+
+#: includes/functions_import.php:1030
+msgid "Meeting Location"
+msgstr "Lokalita Stretnutia"
+
+#. translators: %s is the location name
+#: includes/functions_import.php:1045
+#, php-format
+msgid "%s by Appointment"
+msgstr "%s podľa Stretnutia"
+
+#. translators: %1s is the location name, %2s is the day, %3s is the time
+#: includes/functions_import.php:1051
+#, php-format
+msgid "%1$1s %2$2s at %3$3s"
+msgstr "%1$1s %2$2s o %3$3s"
+
+#: includes/functions_timezone.php:53
+msgid "Currently In Use"
+msgstr "Momentálne sa používa"
+
+#: includes/rest.php:27
+msgid "This meeting list is restricted."
+msgstr "Tento zoznam stretnutí je obmedzený."
+
+#: includes/save.php:13
+msgid "New Meeting"
+msgstr "Nové stretnutie"
+
+#: includes/variables.php:667
+msgid "In-person"
+msgstr "Osobne"
+
+#: includes/variables.php:668
+msgid "In-person and Online"
+msgstr "Osobne a online"
+
+#: includes/variables.php:669
+msgid "Online"
+msgstr "Online"
+
+#: includes/variables.php:670
+msgid "Inactive"
+msgstr "Neaktívne"
+
+#: includes/variables.php:677
+msgid "Distance"
+msgstr "Vzdialenosť"
+
+#: includes/variables.php:679
+msgid "Location / Group"
+msgstr "Lokalita / Skupina"
+
+#: includes/variables.php:710
+msgid "ACA"
+msgstr "ACA"
+
+#: includes/variables.php:712
+msgid "Adult Children of Alcoholics"
+msgstr "Dospelé deti alkoholikov"
+
+#: includes/variables.php:714
+msgid ""
+"This meeting is closed; only those who have a desire to recover from the "
+"effects of growing up in an alcoholic or otherwise dysfunctional family may "
+"attend."
+msgstr ""
+"Toto stretnutie je uzavreté; zúčastniť sa môžu len tí, ktorí majú túžbu "
+"zotaviť sa z následkov vyrastania v alkoholickej alebo inak dysfunkčnej "
+"rodine."
+
+#: includes/variables.php:715 includes/variables.php:924
+msgid "This meeting is open and anyone may attend."
+msgstr "Toto stretnutie je otvorené a môže sa ho zúčastniť každý."
+
+#: includes/variables.php:718
+msgid "A New Hope"
+msgstr "A New Hope"
+
+#: includes/variables.php:719
+msgid "Age Restricted 18+"
+msgstr "Vekové obmedzenie 18+"
+
+#: includes/variables.php:720
+msgid "Audio / Visual"
+msgstr "Audio / Visuálne"
+
+#: includes/variables.php:721 includes/variables.php:883
+#: includes/variables.php:977 includes/variables.php:1153
+#: includes/variables.php:1273 includes/variables.php:1299
+#: includes/variables.php:1334 includes/variables.php:1373
+msgid "Book Study"
+msgstr "Štúdium Knihy"
+
+#: includes/variables.php:722 includes/variables.php:1154
+#: includes/variables.php:1272 includes/variables.php:1298
+msgid "Beginners"
+msgstr "Začiatočníci"
+
+#: includes/variables.php:723 includes/variables.php:1455
+msgid "BIPOC"
+msgstr "BIPOC"
+
+#: includes/variables.php:724
+msgid "Captions"
+msgstr "Titulky"
+
+#: includes/variables.php:725 includes/variables.php:1274
+#: includes/variables.php:1300 includes/variables.php:1375
+msgid "Child Care Available"
+msgstr "Starostlivosť o deti dostupná"
+
+#: includes/variables.php:726 includes/variables.php:808
+#: includes/variables.php:857 includes/variables.php:886
+#: includes/variables.php:937 includes/variables.php:1000
+#: includes/variables.php:1023 includes/variables.php:1045
+#: includes/variables.php:1082 includes/variables.php:1117
+#: includes/variables.php:1183 includes/variables.php:1258
+#: includes/variables.php:1275 includes/variables.php:1301
+#: includes/variables.php:1320 includes/variables.php:1335
+#: includes/variables.php:1353 includes/variables.php:1377
+#: includes/variables.php:1428 includes/variables.php:1468
+msgid "Closed"
+msgstr "Uzatvorená"
+
+#: includes/variables.php:727
+msgid "Concepts of Service"
+msgstr "Koncepty služby"
+
+#: includes/variables.php:728 includes/variables.php:811
+#: includes/variables.php:943 includes/variables.php:1024
+#: includes/variables.php:1087 includes/variables.php:1156
+#: includes/variables.php:1355
+msgid "Discussion"
+msgstr "Diskusia"
+
+#: includes/variables.php:729
+msgid "Fellowship Text"
+msgstr "Text Spoločenstva"
+
+#: includes/variables.php:730 includes/variables.php:770
+#: includes/variables.php:815 includes/variables.php:892
+#: includes/variables.php:945 includes/variables.php:1429
+msgid "Fragrance Free"
+msgstr "Bez vône"
+
+#: includes/variables.php:731 includes/variables.php:1119
+#: includes/variables.php:1185
+msgid "Gay/Lesbian"
+msgstr "Gay/Lesbičky"
+
+#: includes/variables.php:732
+msgid "Laundry Lists Workbook"
+msgstr "Pracovný zošit Laundry Lists"
+
+#: includes/variables.php:733 includes/variables.php:1048
+#: includes/variables.php:1385
+msgid "LGBTQ+"
+msgstr "LGBTQ+"
+
+#: includes/variables.php:734
+msgid "Loving Parent Guidebook"
+msgstr "Príručka milujúceho rodiča"
+
+#: includes/variables.php:735 includes/variables.php:774
+#: includes/variables.php:823 includes/variables.php:860
+#: includes/variables.php:899 includes/variables.php:953
+#: includes/variables.php:1002 includes/variables.php:1025
+#: includes/variables.php:1050 includes/variables.php:1092
+#: includes/variables.php:1125 includes/variables.php:1158
+#: includes/variables.php:1191 includes/variables.php:1281
+#: includes/variables.php:1307 includes/variables.php:1321
+#: includes/variables.php:1337 includes/variables.php:1388
+#: includes/variables.php:1434 includes/variables.php:1456
+#: includes/variables.php:1508
+msgid "Men"
+msgstr "Muži"
+
+#: includes/variables.php:736
+msgid "Needs Support"
+msgstr "Potrebuje podporu"
+
+#: includes/variables.php:738
+msgid "Sign Language ASL"
+msgstr "Posunkový jazyk ASL"
+
+#: includes/variables.php:739 includes/variables.php:778
+#: includes/variables.php:834 includes/variables.php:865
+#: includes/variables.php:905 includes/variables.php:958
+#: includes/variables.php:1097
+msgid "Smoking Permitted"
+msgstr "Fajčenie povolené"
+
+#: includes/variables.php:740 includes/variables.php:779
+#: includes/variables.php:835 includes/variables.php:866
+#: includes/variables.php:906 includes/variables.php:959
+#: includes/variables.php:1006 includes/variables.php:1057
+#: includes/variables.php:1098 includes/variables.php:1132
+#: includes/variables.php:1164 includes/variables.php:1199
+#: includes/variables.php:1234 includes/variables.php:1260
+#: includes/variables.php:1341 includes/variables.php:1358
+#: includes/variables.php:1400 includes/variables.php:1441
+msgid "Speaker"
+msgstr "Spíker"
+
+#: includes/variables.php:741 includes/variables.php:1457
+msgid "Steps"
+msgstr "Kroky"
+
+#: includes/variables.php:742
+msgid "Strengthening My Recovery"
+msgstr "Posilňovanie môjho zotavenia"
+
+#: includes/variables.php:743
+msgid "Teen (Ages 12 to 18)"
+msgstr "Tínedžeri (12 až 18 rokov)"
+
+#: includes/variables.php:744
+msgid "Traditions"
+msgstr "Tradície"
+
+#: includes/variables.php:745 includes/variables.php:841
+#: includes/variables.php:871 includes/variables.php:963
+#: includes/variables.php:1062 includes/variables.php:1102
+#: includes/variables.php:1285 includes/variables.php:1311
+#: includes/variables.php:1445
+msgid "Wheelchair Access"
+msgstr "Prístup pre vozíčkarov"
+
+#: includes/variables.php:746 includes/variables.php:783
+#: includes/variables.php:840 includes/variables.php:869
+#: includes/variables.php:913 includes/variables.php:964
+#: includes/variables.php:1012 includes/variables.php:1029
+#: includes/variables.php:1064 includes/variables.php:1103
+#: includes/variables.php:1139 includes/variables.php:1166
+#: includes/variables.php:1206 includes/variables.php:1286
+#: includes/variables.php:1312 includes/variables.php:1325
+#: includes/variables.php:1343 includes/variables.php:1411
+#: includes/variables.php:1447 includes/variables.php:1459
+#: includes/variables.php:1511
+msgid "Women"
+msgstr "Ženy"
+
+#: includes/variables.php:747
+msgid "Workshop"
+msgstr "Workshop"
+
+#: includes/variables.php:748
+msgid "Yellow Workbook Study"
+msgstr "Štúdium Žltej Knihy"
+
+#: includes/variables.php:749
+msgid "Young Adult (Ages 18 to 26)"
+msgstr "Mladí dospelí (18 až 26 rokov)"
+
+#: includes/variables.php:753 includes/variables.php:755
+msgid "Al-Anon"
+msgstr "Al-Anon"
+
+#: includes/variables.php:757
+msgid ""
+"Closed Meetings are limited to members and prospective members. These are "
+"persons who feel their lives have been or are being affected by alcoholism "
+"in a family member or friend."
+msgstr ""
+"Uzavreté stretnutia sú obmedzené na členov a budúcich členov. Sú to osoby, "
+"ktoré cítia, že ich životy boli alebo sú ovplyvnené alkoholizmom člena "
+"rodiny alebo priateľa."
+
+#: includes/variables.php:758
+msgid ""
+"Open to anyone interested in the family disease of alcoholism. Some groups "
+"invite members of the professional community to hear how the Al-Anon program "
+"aids in recovery."
+msgstr ""
+"Otvorené pre každého, kto sa zaujíma o rodinnú chorobu alkoholizmu. Niektoré "
+"skupiny pozývajú členov odbornej komunity, aby si vypočuli, ako program Al-"
+"Anon pomáha pri zotavovaní."
+
+#: includes/variables.php:761
+msgid "Adult Child Focus"
+msgstr "Zameranie na dospelé deti"
+
+#: includes/variables.php:762
+msgid "Alateen"
+msgstr "Alateen"
+
+#: includes/variables.php:763 includes/variables.php:880
+#: includes/variables.php:930
+msgid "Atheist / Agnostic"
+msgstr "Ateista / Agnostik"
+
+#: includes/variables.php:764 includes/variables.php:804
+#: includes/variables.php:881 includes/variables.php:931
+#: includes/variables.php:1021 includes/variables.php:1040
+#: includes/variables.php:1078
+msgid "Babysitting Available"
+msgstr "Dostupné opatrovanie detí"
+
+#: includes/variables.php:765 includes/variables.php:882
+#: includes/variables.php:1333 includes/variables.php:1351
+msgid "Beginner"
+msgstr "Začiatočník"
+
+#: includes/variables.php:766
+msgid "Concurrent with AA Meeting"
+msgstr "Spolu s AA Stretnutím"
+
+#: includes/variables.php:767
+msgid "Concurrent with Alateen Meeting"
+msgstr "Spolu s Alateen Stretnutím"
+
+#: includes/variables.php:768
+msgid "Families Friends and Observers Welcome"
+msgstr "Rodinní Priatelia a Verejnosť vítaná"
+
+#: includes/variables.php:769
+msgid "Families and Friends Only"
+msgstr "Len pre rodiny a priateľov"
+
+#: includes/variables.php:771 includes/variables.php:816
+#: includes/variables.php:893 includes/variables.php:946
+msgid "Gay"
+msgstr "Gay"
+
+#: includes/variables.php:772 includes/variables.php:819
+#: includes/variables.php:895 includes/variables.php:948
+msgid "Lesbian"
+msgstr "Lesbické"
+
+#: includes/variables.php:773
+msgid "LGBTQIA+"
+msgstr "LGBTQIA+"
+
+#: includes/variables.php:775
+msgid "Parents of Alcoholics"
+msgstr "Rodičia Alkoholikov"
+
+#: includes/variables.php:776 includes/variables.php:832
+#: includes/variables.php:864 includes/variables.php:1053
+#: includes/variables.php:1394 includes/variables.php:1439
+msgid "People of Color"
+msgstr "Farební ľudia"
+
+#: includes/variables.php:777 includes/variables.php:856
+#: includes/variables.php:904 includes/variables.php:957
+#: includes/variables.php:1096
+msgid "Sign Language"
+msgstr "Posunková reč"
+
+#: includes/variables.php:780 includes/variables.php:867
+#: includes/variables.php:907 includes/variables.php:960
+#: includes/variables.php:1027 includes/variables.php:1099
+#: includes/variables.php:1323
+msgid "Step Meeting"
+msgstr "Krokové stretnutie"
+
+#: includes/variables.php:781 includes/variables.php:837
+#: includes/variables.php:868 includes/variables.php:911
+#: includes/variables.php:962 includes/variables.php:1061
+#: includes/variables.php:1165 includes/variables.php:1444
+msgid "Transgender"
+msgstr "Transgender"
+
+#: includes/variables.php:782 includes/variables.php:912
+#: includes/variables.php:1011 includes/variables.php:1138
+#: includes/variables.php:1167 includes/variables.php:1205
+msgid "Wheelchair Accessible"
+msgstr "Bezbariérový prístup"
+
+#: includes/variables.php:784
+msgid "Young Adults"
+msgstr "Mladí dospelí"
+
+#: includes/variables.php:788
+msgid "AA"
+msgstr "AA"
+
+#: includes/variables.php:790
+msgid "Alcoholics Anonymous"
+msgstr "Anonymní alkoholici"
+
+#: includes/variables.php:792
+msgid ""
+"Closed meetings are for A.A. members only, or for those who have a drinking "
+"problem and “have a desire to stop drinking.”"
+msgstr ""
+"Uzavreté stretnutia sú len pre členov A.A. alebo pre tých, ktorí majú "
+"problém s pitím a „chcú prestať piť“."
+
+#: includes/variables.php:793
+msgid ""
+"Open meetings are available to anyone interested in Alcoholics Anonymous’ "
+"program of recovery from alcoholism. Nonalcoholics may attend open meetings "
+"as observers."
+msgstr ""
+"Otvorené stretnutia sú k dispozícii každému, kto sa zaujíma o program "
+"zotavovania sa z alkoholizmu Anonymných alkoholikov. Nealkoholici sa môžu "
+"zúčastniť otvorených stretnutí ako pozorovatelia."
+
+#: includes/variables.php:796 includes/variables.php:927
+#: includes/variables.php:1038
+msgid "11th Step Meditation"
+msgstr "11. Krok Meditácia"
+
+#: includes/variables.php:797 includes/variables.php:928
+#: includes/variables.php:973 includes/variables.php:1020
+#: includes/variables.php:1039 includes/variables.php:1425
+#: includes/variables.php:1467
+msgid "12 Steps & 12 Traditions"
+msgstr "12 Krokov & 12 Tradícií"
+
+#: includes/variables.php:798 includes/variables.php:1055
+#: includes/variables.php:1397
+msgid "Secular"
+msgstr "Svetský"
+
+#: includes/variables.php:799 includes/variables.php:929
+#: includes/variables.php:975
+msgid "As Bill Sees It"
+msgstr "Ako to vidí Bill"
+
+#: includes/variables.php:800 includes/variables.php:889
+#: includes/variables.php:940
+msgid "Concurrent with Alateen"
+msgstr "Súbežne s Alateen"
+
+#: includes/variables.php:801 includes/variables.php:888
+#: includes/variables.php:939
+msgid "Concurrent with Al-Anon"
+msgstr "Súbežne s Al-Anon"
+
+#: includes/variables.php:802 includes/variables.php:1426
+msgid "American Sign Language"
+msgstr "Americký posunkový jazyk"
+
+#: includes/variables.php:803 includes/variables.php:932
+#: includes/variables.php:976 includes/variables.php:1042
+#: includes/variables.php:1079 includes/variables.php:1219
+#: includes/variables.php:1427
+msgid "Big Book"
+msgstr "Veľká Kniha"
+
+#: includes/variables.php:805 includes/variables.php:861
+#: includes/variables.php:955 includes/variables.php:1093
+#: includes/variables.php:1228 includes/variables.php:1436
+#: includes/variables.php:1469
+msgid "Newcomer"
+msgstr "Nováčikovia"
+
+#: includes/variables.php:806
+msgid "Bisexual"
+msgstr "Bisexuáli"
+
+#: includes/variables.php:807 includes/variables.php:934
+msgid "Breakfast"
+msgstr "Raňajky"
+
+#: includes/variables.php:809 includes/variables.php:887
+#: includes/variables.php:938 includes/variables.php:1080
+#: includes/variables.php:1115 includes/variables.php:1181
+msgid "Candlelight"
+msgstr "Sviečky"
+
+#: includes/variables.php:810 includes/variables.php:884
+#: includes/variables.php:936 includes/variables.php:1044
+#: includes/variables.php:1081
+msgid "Child-Friendly"
+msgstr "Priateľský k deťom"
+
+#: includes/variables.php:812
+msgid "Digital Basket"
+msgstr "Digitálny košík"
+
+#: includes/variables.php:813 includes/variables.php:944
+msgid "Dual Diagnosis"
+msgstr "Duálna diagnóza"
+
+#: includes/variables.php:814 includes/variables.php:942
+#: includes/variables.php:980 includes/variables.php:1086
+msgid "Daily Reflections"
+msgstr "Denné úvahy"
+
+#: includes/variables.php:817 includes/variables.php:894
+#: includes/variables.php:947
+msgid "Grapevine"
+msgstr "Grapevine"
+
+#: includes/variables.php:818 includes/variables.php:933
+msgid "Birthday"
+msgstr "Narodeniny"
+
+#: includes/variables.php:820 includes/variables.php:858
+#: includes/variables.php:897 includes/variables.php:951
+#: includes/variables.php:1090 includes/variables.php:1280
+#: includes/variables.php:1306 includes/variables.php:1324
+#: includes/variables.php:1432
+msgid "LGBTQ"
+msgstr "LGBTQ"
+
+#: includes/variables.php:821 includes/variables.php:859
+#: includes/variables.php:896 includes/variables.php:949
+#: includes/variables.php:1047 includes/variables.php:1089
+#: includes/variables.php:1433
+msgid "Literature"
+msgstr "Literatúra"
+
+#: includes/variables.php:822 includes/variables.php:950
+#: includes/variables.php:982
+msgid "Living Sober"
+msgstr "Triezvy život"
+
+#: includes/variables.php:824 includes/variables.php:898
+#: includes/variables.php:952 includes/variables.php:984
+#: includes/variables.php:1049 includes/variables.php:1091
+#: includes/variables.php:1126 includes/variables.php:1159
+#: includes/variables.php:1192 includes/variables.php:1226
+#: includes/variables.php:1336 includes/variables.php:1387
+msgid "Meditation"
+msgstr "Meditácia"
+
+#: includes/variables.php:825 includes/variables.php:954
+#: includes/variables.php:1435
+msgid "Native American"
+msgstr "Rodený Američania"
+
+#: includes/variables.php:826 includes/variables.php:1160
+msgid "Non-Binary"
+msgstr "Nebinárne"
+
+#: includes/variables.php:827 includes/variables.php:1046
+#: includes/variables.php:1431
+msgid "Indigenous"
+msgstr "Domorodý"
+
+#: includes/variables.php:829 includes/variables.php:1052
+#: includes/variables.php:1162
+msgid "Outdoor"
+msgstr "Vonku"
+
+#: includes/variables.php:830
+msgid "Professionals"
+msgstr "Profesionáli"
+
+#: includes/variables.php:831
+msgid "Proof of Attendance"
+msgstr "Potvrdenie o účasti"
+
+#: includes/variables.php:833 includes/variables.php:1056
+#: includes/variables.php:1398
+msgid "Seniors"
+msgstr "Seniori"
+
+#: includes/variables.php:836 includes/variables.php:1007
+#: includes/variables.php:1342 includes/variables.php:1403
+#: includes/variables.php:1442
+msgid "Step Study"
+msgstr "Štúdium Krokov"
+
+#: includes/variables.php:839 includes/variables.php:961
+#: includes/variables.php:1060 includes/variables.php:1101
+#: includes/variables.php:1407
+msgid "Tradition Study"
+msgstr "Tradičné štúdium"
+
+#: includes/variables.php:842 includes/variables.php:872
+#: includes/variables.php:1063 includes/variables.php:1446
+msgid "Wheelchair-Accessible Bathroom"
+msgstr "Bezbariérová kúpeľňa"
+
+#: includes/variables.php:843 includes/variables.php:890
+#: includes/variables.php:941 includes/variables.php:1378
+msgid "Cross Talk Permitted"
+msgstr "Cross Talk povolený"
+
+#: includes/variables.php:844 includes/variables.php:870
+#: includes/variables.php:915 includes/variables.php:965
+#: includes/variables.php:1030 includes/variables.php:1066
+#: includes/variables.php:1104 includes/variables.php:1140
+#: includes/variables.php:1168 includes/variables.php:1207
+#: includes/variables.php:1412
+msgid "Young People"
+msgstr "Mladí ľudia"
+
+#: includes/variables.php:848
+msgid "CMA"
+msgstr "CMA"
+
+#: includes/variables.php:850
+msgid "Crystal Meth Anonymous"
+msgstr "Crystal Meth Anonymous"
+
+#: includes/variables.php:852
+msgid ""
+"Closed meetings are for C.M.A members only, or for those who have a using "
+"problem and “have a desire to stop using.”"
+msgstr ""
+"Uzavreté stretnutia sú len pre členov C.M.A alebo pre tých, ktorí majú "
+"problém s používaním a „chcú prestať používať“."
+
+#: includes/variables.php:853
+msgid ""
+"Open meetings are available to anyone interested in Crystal Meth Anonymous’ "
+"program of recovery from using. Non users may attend open meetings as "
+"observers."
+msgstr ""
+"Otvorené stretnutia sú k dispozícii každému, kto má záujem o program Crystal "
+"Meth Anonymous. Nepoužívatelia sa môžu zúčastniť otvorených stretnutí ako "
+"pozorovatelia."
+
+#: includes/variables.php:863
+msgid "Outdoor Meeting"
+msgstr "Stretnutie vonku"
+
+#: includes/variables.php:876
+msgid "CoDA"
+msgstr "CoDA"
+
+#: includes/variables.php:878
+msgid "Co-Dependents Anonymous"
+msgstr "Co-Dependents Anonymous"
+
+#: includes/variables.php:885 includes/variables.php:1376
+msgid "Chips"
+msgstr "Čipy"
+
+#: includes/variables.php:891
+msgid "Daily"
+msgstr "Denne"
+
+#: includes/variables.php:901
+msgid "Q & A"
+msgstr "Otázky a odpovede"
+
+#: includes/variables.php:902
+msgid "Reading"
+msgstr "Čítanie"
+
+#: includes/variables.php:903
+msgid "Sharing"
+msgstr "Zdieľanie"
+
+#: includes/variables.php:908
+msgid "Teens"
+msgstr "Dospievajúci"
+
+#: includes/variables.php:909 includes/variables.php:1405
+msgid "Topic Discussion"
+msgstr "Diskusia k téme"
+
+#: includes/variables.php:910 includes/variables.php:1136
+#: includes/variables.php:1203
+msgid "Tradition"
+msgstr "Tradícia"
+
+#: includes/variables.php:914 includes/variables.php:1065
+#: includes/variables.php:1244
+msgid "Writing"
+msgstr "Písanie"
+
+#: includes/variables.php:919
+msgid "CA"
+msgstr "CA"
+
+#: includes/variables.php:921
+msgid "Cocaine Anonymous"
+msgstr "Cocaine Anonymous"
+
+#: includes/variables.php:923
+msgid ""
+"This meeting is closed; only those who have a desire to stop using may "
+"attend."
+msgstr ""
+"Táto schôdza je uzavretá; zúčastniť sa môžu len tí, ktorí chcú prestať "
+"používať."
+
+#: includes/variables.php:935
+msgid "Business"
+msgstr "Biznis"
+
+#: includes/variables.php:969
+msgid "CEA-HOW"
+msgstr "CEA-HOW"
+
+#: includes/variables.php:971
+msgid "Compulsive Eaters Anonymous-HOW"
+msgstr "Kompulzívni jedáci Anonymous-HOW"
+
+#: includes/variables.php:974
+msgid "AA Comes of Age"
+msgstr "AA Dospievajúci"
+
+#: includes/variables.php:978
+msgid "Came to Believe"
+msgstr "Uveril som"
+
+#: includes/variables.php:979
+msgid "CEA-HOW Concept/Tools"
+msgstr "Koncepcia/nástroje CEA-HOW"
+
+#: includes/variables.php:981
+msgid "Happy Joyous and Free"
+msgstr "Šťastný, Veselý a Slobodný"
+
+#: includes/variables.php:983 includes/variables.php:1225
+msgid "Maintenance"
+msgstr "Mód údržby"
+
+#: includes/variables.php:985
+msgid "Pitch/Speaker"
+msgstr "Názory/Spíker"
+
+#: includes/variables.php:986
+msgid "Promises"
+msgstr "Sľuby"
+
+#: includes/variables.php:987
+msgid "Relapse and Recovery"
+msgstr "Relaps a Zotavenie"
+
+#: includes/variables.php:988
+msgid "Steps/Traditions"
+msgstr "Kroky/Tradície"
+
+#: includes/variables.php:989 includes/variables.php:1059
+msgid "Topic/Discussion"
+msgstr "Témy/Diskusie"
+
+#: includes/variables.php:993
+msgid "DA"
+msgstr "DA"
+
+#: includes/variables.php:995
+msgid "Debtors Anonymous"
+msgstr "Debtors Anonymous"
+
+#: includes/variables.php:997
+msgid "Abundance"
+msgstr "Blahobyt"
+
+#: includes/variables.php:998
+msgid "Artist"
+msgstr "Umelec"
+
+#: includes/variables.php:999
+msgid "Business Owner"
+msgstr "Vlastník Biznisu"
+
+#: includes/variables.php:1001
+msgid "Clutter"
+msgstr "Neporiadok"
+
+#: includes/variables.php:1003
+msgid "Numbers"
+msgstr "Čísla"
+
+#: includes/variables.php:1005
+msgid "Prosperity"
+msgstr "Prosperita"
+
+#: includes/variables.php:1009
+msgid "Toolkit"
+msgstr "Toolkit"
+
+#: includes/variables.php:1010
+msgid "Vision"
+msgstr "Vízia"
+
+#: includes/variables.php:1016
+msgid "DAA"
+msgstr "DAA"
+
+#: includes/variables.php:1018
+msgid "Drug Addicts Anonymous"
+msgstr "Drug Addicts Anonymous"
+
+#: includes/variables.php:1022
+msgid "Big Book Study"
+msgstr "Štúdium Veľkej Knihy"
+
+#: includes/variables.php:1028
+msgid "Step Speaker"
+msgstr "Krokový Spíker"
+
+#: includes/variables.php:1034
+msgid "EDA"
+msgstr "EDA"
+
+#: includes/variables.php:1036
+msgid "Eating Disorders Anonymous"
+msgstr "Anonymní s poruchami príjmu potravy"
+
+#: includes/variables.php:1041
+msgid "Beginners'"
+msgstr "Začiatočníci"
+
+#: includes/variables.php:1043
+msgid "Chair's Choice"
+msgstr "Podľa výberu predsedajúceho"
+
+#: includes/variables.php:1054
+msgid "Rotating Format"
+msgstr "Striedajúci sa formát"
+
+#: includes/variables.php:1058 includes/variables.php:1133
+#: includes/variables.php:1200 includes/variables.php:1359
+msgid "Step"
+msgstr "Krok"
+
+#: includes/variables.php:1070
+msgid "GA"
+msgstr "GA"
+
+#: includes/variables.php:1072
+msgid "Gamblers Anonymous"
+msgstr "Gamblers Anonymous"
+
+#: includes/variables.php:1074
+msgid ""
+"This meeting is closed; only those who have a desire to stop gambling may "
+"attend."
+msgstr ""
+"Táto schôdza je uzavretá; zúčastniť sa môžu len tí, ktorí chcú prestať hrať."
+
+#: includes/variables.php:1077
+msgid "20 Questions/Beginner Focus"
+msgstr "20 Otázok/Zamerané na začiatočníkov"
+
+#: includes/variables.php:1083
+msgid "Combined GA/Gam Anon"
+msgstr "Spoločne GA/Gam Anon"
+
+#: includes/variables.php:1084
+msgid "Comment"
+msgstr "Komentár"
+
+#: includes/variables.php:1085
+msgid "Cross Comment"
+msgstr "Krížový komentár"
+
+#: includes/variables.php:1088
+msgid "Gam Anon"
+msgstr "Gam Anon"
+
+#: includes/variables.php:1095
+msgid "Parking Meters Available"
+msgstr "Parkovacie Stroje dostupné"
+
+#: includes/variables.php:1100 includes/variables.php:1135
+#: includes/variables.php:1202 includes/variables.php:1240
+msgid "Topic"
+msgstr "Téma"
+
+#: includes/variables.php:1108
+msgid "HA"
+msgstr "HA"
+
+#: includes/variables.php:1110
+msgid "Heroin Anonymous"
+msgstr "Heroin Anonymous"
+
+#: includes/variables.php:1112 includes/variables.php:1178
+msgid "12 Concepts"
+msgstr "12 Konceptov"
+
+#: includes/variables.php:1113 includes/variables.php:1179
+msgid "Basic Text"
+msgstr "Základný text"
+
+#: includes/variables.php:1114 includes/variables.php:1180
+msgid "Beginner/Newcomer"
+msgstr "Začiatočník/Nováčik"
+
+#: includes/variables.php:1116 includes/variables.php:1182
+msgid "Children Welcome"
+msgstr "Deti vítané"
+
+#: includes/variables.php:1118 includes/variables.php:1184
+msgid "Discussion/Participation"
+msgstr "Diskusia/Účasť"
+
+#: includes/variables.php:1120 includes/variables.php:1186
+msgid "IP Study"
+msgstr "IP Štúdium"
+
+#: includes/variables.php:1121 includes/variables.php:1187
+msgid "It Works Study"
+msgstr "To funguje Štúdium"
+
+#: includes/variables.php:1122 includes/variables.php:1188
+msgid "Just For Today Study"
+msgstr "Štúdium Iba pre Dnešok"
+
+#: includes/variables.php:1123 includes/variables.php:1189
+#: includes/variables.php:1224
+msgid "Literature Study"
+msgstr "Štúdium literatúry"
+
+#: includes/variables.php:1124 includes/variables.php:1190
+msgid "Living Clean"
+msgstr "Život v čistote"
+
+#: includes/variables.php:1127 includes/variables.php:1193
+msgid "Non-Smoking"
+msgstr "Nefajčiarsky"
+
+#: includes/variables.php:1129 includes/variables.php:1195
+msgid "Questions & Answers"
+msgstr "Otázky & Odpovede"
+
+#: includes/variables.php:1130 includes/variables.php:1196
+msgid "Restricted Access"
+msgstr "Obmedzený prístup"
+
+#: includes/variables.php:1131 includes/variables.php:1197
+msgid "Smoking"
+msgstr "Fajčiari"
+
+#: includes/variables.php:1134 includes/variables.php:1201
+msgid "Step Working Guide Study"
+msgstr "Sprievodca a štúdium krokov"
+
+#: includes/variables.php:1137 includes/variables.php:1204
+msgid "Format Varies"
+msgstr "Rôzny format"
+
+#: includes/variables.php:1144
+msgid "MA"
+msgstr "MA"
+
+#: includes/variables.php:1146
+msgid "Marijuana Anonymous"
+msgstr "Anonymní marihuanisti"
+
+#: includes/variables.php:1148
+msgid ""
+"Closed meetings are for MA members only, or for those who have a desire to "
+"stop using marijuana."
+msgstr ""
+"Uzavreté stretnutia sú len pre členov MA alebo pre tých, ktorí chcú prestať "
+"užívať marihuanu."
+
+#: includes/variables.php:1149
+msgid ""
+"Open meetings are available to anyone interested in Marijuana Anonymous’ "
+"program of recovery from marijuana. Non-addicts may attend open meetings as "
+"observers."
+msgstr ""
+"Otvorené stretnutia sú prístupné každému, koho zaujíma program zotavenia "
+"Anonymných marihuanistov. Nezávislí ľudia sa môžu otvorených stretnutí "
+"zúčastniť ako pozorovatelia."
+
+#: includes/variables.php:1155
+msgid "Closed Captions"
+msgstr "Skryté titulky"
+
+#: includes/variables.php:1157 includes/variables.php:1352
+msgid "Chip"
+msgstr "Čip"
+
+#: includes/variables.php:1161
+msgid "Open to Non-Addicts"
+msgstr "Otvorené pre nezávislých"
+
+#: includes/variables.php:1163
+msgid "Persons of Color"
+msgstr "Ľudia inej farby pleti"
+
+#: includes/variables.php:1170
+msgid "LGBTQI+"
+msgstr "LGBTQI+"
+
+#: includes/variables.php:1174
+msgid "NA"
+msgstr "NA"
+
+#: includes/variables.php:1176
+msgid "Narcotics Anonymous"
+msgstr "Narcotics Anonymous"
+
+#: includes/variables.php:1198
+msgid "Spiritual Principle a Day"
+msgstr "Duchovný princíp na Deň"
+
+#: includes/variables.php:1211
+msgid "OA"
+msgstr "OA"
+
+#: includes/variables.php:1213
+msgid "Overeaters Anonymous"
+msgstr "Overeaters Anonymous"
+
+#: includes/variables.php:1215
+msgid "11th Step"
+msgstr "11. Krok"
+
+#: includes/variables.php:1216
+msgid "90 Day"
+msgstr "90 dní"
+
+#: includes/variables.php:1217
+msgid "AA 12/12"
+msgstr "AA 12/12"
+
+#: includes/variables.php:1218
+msgid "Ask-It-Basket"
+msgstr "Vyžiadajte si Košík"
+
+#: includes/variables.php:1220
+msgid "Dignity of Choice"
+msgstr "Dôstojnosť výberu"
+
+#: includes/variables.php:1221
+msgid "For Today"
+msgstr "Pre dnešok"
+
+#: includes/variables.php:1222
+msgid "Lifeline"
+msgstr "Záchrana"
+
+#: includes/variables.php:1223
+msgid "Lifeline Sampler"
+msgstr "Vzor Záchrany"
+
+#: includes/variables.php:1227
+msgid "New Beginnings"
+msgstr "Nové začiatky"
+
+#: includes/variables.php:1229
+msgid "OA H.O.W."
+msgstr "OA H.O.W."
+
+#: includes/variables.php:1230
+msgid "OA Second and/or Third Edition"
+msgstr "OA Druhá a/alebo Tretia edícia"
+
+#: includes/variables.php:1231
+msgid "OA Steps and/or Traditions Study"
+msgstr "OA Kroky a/alebo Tradičné Štúdie"
+
+#: includes/variables.php:1232
+msgid "Relapse/12th Step Within"
+msgstr "Relaps/12. Krok Vnútri"
+
+#: includes/variables.php:1233
+msgid "Seeking the Spiritual Path"
+msgstr "Hľadanie duchovnej cesty"
+
+#: includes/variables.php:1235
+msgid "Speaker/Discussion"
+msgstr "Spíker/Diskusia"
+
+#: includes/variables.php:1236
+msgid "Spirituality"
+msgstr "Duchovnosť"
+
+#: includes/variables.php:1237
+msgid "Teen Friendly"
+msgstr "Tínedžerský prístupné"
+
+#: includes/variables.php:1238
+msgid "The Promises"
+msgstr "Sľuby"
+
+#: includes/variables.php:1239 includes/variables.php:1458
+msgid "Tools"
+msgstr "Nastroje"
+
+#: includes/variables.php:1241
+msgid "Varies"
+msgstr "Líši sa"
+
+#: includes/variables.php:1242
+msgid "Voices of Recovery"
+msgstr "Hlasy zotavenia"
+
+#: includes/variables.php:1243
+msgid "Work Book Study"
+msgstr "Štúdium Zošitu"
+
+#: includes/variables.php:1254
+msgid "RCA"
+msgstr "RCA"
+
+#: includes/variables.php:1256
+msgid "Recovering Couples Anonymous"
+msgstr "Recovering Couples Anonymous"
+
+#: includes/variables.php:1264 includes/variables.php:1266
+msgid "Recovery Dharma"
+msgstr "Recovery Dharma"
+
+#: includes/variables.php:1268 includes/variables.php:1294
+msgid "Men’s meetings are for anyone who identifies as male."
+msgstr "Stretnutia mužov sú pre každého, kto sa identifikuje ako muž."
+
+#: includes/variables.php:1269 includes/variables.php:1295
+msgid "Women’s meetings are for anyone who identifies as female."
+msgstr "Stretnutia žien sú pre každého, kto sa identifikuje ako žena."
+
+#: includes/variables.php:1276 includes/variables.php:1302
+msgid "Dog Friendly"
+msgstr "Vhodné pre psov"
+
+#: includes/variables.php:1277 includes/variables.php:1303
+msgid "Eightfold Path Study"
+msgstr "Štúdium osemnásobnej cesty"
+
+#: includes/variables.php:1278
+msgid "Inquiry Study"
+msgstr "Skúmanie otázok"
+
+#: includes/variables.php:1279
+msgid "Inquiry Writing"
+msgstr "Písanie otázok"
+
+#: includes/variables.php:1282 includes/variables.php:1308
+msgid "Mindfulness Practice"
+msgstr "Cvičenie Všímavosti"
+
+#: includes/variables.php:1284 includes/variables.php:1310
+msgid "Process Addictions"
+msgstr "Spracovanie Závislostí"
+
+#: includes/variables.php:1290 includes/variables.php:1292
+msgid "Refuge Recovery"
+msgstr "Zotavenie pre Utečencov"
+
+#: includes/variables.php:1304
+msgid "Inventory Study"
+msgstr "Študovanie Inventáru"
+
+#: includes/variables.php:1305
+msgid "Inventory Writing"
+msgstr "Písanie Inventáru"
+
+#: includes/variables.php:1316
+msgid "SAA"
+msgstr "SAA"
+
+#: includes/variables.php:1318
+msgid "Sex Addicts Anonymous"
+msgstr "Sex Addicts Anonymous"
+
+#: includes/variables.php:1329
+msgid "SA"
+msgstr "SA"
+
+#: includes/variables.php:1331
+msgid "Sexaholics Anonymous"
+msgstr "Sexaholics Anonymous"
+
+#: includes/variables.php:1338
+msgid "Mixed"
+msgstr "Zmiešané"
+
+#: includes/variables.php:1340
+msgid "Primary Purpose"
+msgstr "Hlavný účel"
+
+#: includes/variables.php:1347
+msgid "SCA"
+msgstr "SCA"
+
+#: includes/variables.php:1349
+msgid "Sexual Compulsives Anonymous"
+msgstr "Sexual Compulsives Anonymous"
+
+#: includes/variables.php:1354
+msgid "Court"
+msgstr "Súd"
+
+#: includes/variables.php:1356
+msgid "Graphic Language"
+msgstr "Explicitný Jazyk"
+
+#: includes/variables.php:1363
+msgid "SLAA"
+msgstr "SLAA"
+
+#: includes/variables.php:1365
+msgid "Sex and Love Addicts Anonymous"
+msgstr "Sex and Love Addicts Anonymous"
+
+#: includes/variables.php:1367
+msgid "Framework for Living (12x12x12)"
+msgstr "Rámec pre život (12x12x12)"
+
+#: includes/variables.php:1368
+msgid "All Genders Welcome"
+msgstr "Všetky rody vítané"
+
+#: includes/variables.php:1369
+msgid "Anorexia Focus"
+msgstr "Zameranie na Anorexiu"
+
+#: includes/variables.php:1370
+msgid "State of Grace"
+msgstr "Stav milosti"
+
+#: includes/variables.php:1371
+msgid "Attendance Voucher"
+msgstr "Potvrdenie o účasti"
+
+#: includes/variables.php:1372
+msgid "BDSM Focus"
+msgstr "Zamerané na BDSM"
+
+#: includes/variables.php:1374
+msgid "Camera On"
+msgstr "Kamera zapnutá"
+
+#: includes/variables.php:1379
+msgid "Fantasy"
+msgstr "Fantázie"
+
+#: includes/variables.php:1380
+msgid "Getting Current"
+msgstr "Získavanie aktuálneho"
+
+#: includes/variables.php:1381
+msgid "Handicapped Accessible"
+msgstr "Bezbariérový prístup"
+
+#: includes/variables.php:1382
+msgid "H.O.W. Meeting"
+msgstr "Stretnutie H.O.W."
+
+#: includes/variables.php:1383
+msgid "Healthy Relationships"
+msgstr "Zdravé vzťahy"
+
+#: includes/variables.php:1384
+msgid "Legal Consequences"
+msgstr "Právne následky"
+
+#: includes/variables.php:1386
+msgid "Literature Reading"
+msgstr "Čítanie literatúry"
+
+#: includes/variables.php:1389
+msgid "Multiple Addictions"
+msgstr "Viacnásobné závislosti"
+
+#: includes/variables.php:1390
+msgid "Neurodivergent"
+msgstr "Neurodivergentní"
+
+#: includes/variables.php:1391
+msgid "Newcomers"
+msgstr "Nováčikovia"
+
+#: includes/variables.php:1392
+msgid "No Fragrances"
+msgstr "Bez vôní"
+
+#: includes/variables.php:1395
+msgid "Prison"
+msgstr "Väzenie"
+
+#: includes/variables.php:1396
+msgid "Screened"
+msgstr "Preverení účastníci"
+
+#: includes/variables.php:1399
+msgid "Sex Workers"
+msgstr "Sexuálne pracovníčky a pracovníci"
+
+#: includes/variables.php:1401
+msgid "Special Interest"
+msgstr "Osobitný záujem"
+
+#: includes/variables.php:1402
+msgid "Sponsorship Focus"
+msgstr "Zamerané na sponzorstvo"
+
+#: includes/variables.php:1404
+msgid "Steps 1, 2, and 3"
+msgstr "Kroky 1, 2 a 3"
+
+#: includes/variables.php:1406
+msgid "Top Lines"
+msgstr "Horné hranice"
+
+#: includes/variables.php:1408
+msgid "Trauma Focus"
+msgstr "Zamerané na traumu"
+
+#: includes/variables.php:1409
+msgid "Varied Format"
+msgstr "Rôzny formát"
+
+#: includes/variables.php:1410
+msgid "Withdrawal"
+msgstr "Abstinenčné príznaky"
+
+#: includes/variables.php:1421
+msgid "SIA"
+msgstr "SIA"
+
+#: includes/variables.php:1423
+msgid "Survivors of Incest Anonymous"
+msgstr "Survivors of Incest Anonymous"
+
+#: includes/variables.php:1430
+msgid "Genderqueer"
+msgstr "Genderqueer"
+
+#: includes/variables.php:1438
+msgid "Open Share Format"
+msgstr "Open Share Format"
+
+#: includes/variables.php:1440
+msgid "Ritual Abuse"
+msgstr "Rituálne zneužívanie"
+
+#: includes/variables.php:1443
+msgid "Steps Workshop"
+msgstr "Workshop Krokov"
+
+#: includes/variables.php:1451
+msgid "UA"
+msgstr "UA"
+
+#: includes/variables.php:1453
+msgid "Underearners Anonymous"
+msgstr "Underearners Anonymous"
+
+#: includes/variables.php:1463
+msgid "VA"
+msgstr "VA"
+
+#: includes/variables.php:1465
+msgid "Violence Anonymous"
+msgstr "Violence Anonymous"
+
+#: includes/variables.php:1477 templates/single-meetings.php:132
+msgid "Online Meeting"
+msgstr "Online Stretnutie"
+
+#: includes/variables.php:1478
+msgid "Location Temporarily Closed"
+msgstr "Miesto dočasne zatvorené"
+
+#: includes/variables.php:1497
+msgid "Got an improper response from the server, try refreshing the page."
+msgstr ""
+"Dostali sme nesprávnu odpoveď od servera, skúste načítať stránku ešte raz."
+
+#: includes/variables.php:1498
+msgid "Email was not sent."
+msgstr "Email nebol poslaný."
+
+#: includes/variables.php:1499
+msgid "Enter a location in the field above."
+msgstr "Do kolonky vyššie zadajte polohu."
+
+#: includes/variables.php:1500
+msgid "Google could not find that location."
+msgstr "Google nedokázal nájsť polohu."
+
+#: includes/variables.php:1501
+msgid "Looking up address…"
+msgstr "Vyhľadáva sa adresa..."
+
+#: includes/variables.php:1502
+msgid "There was an error getting your location."
+msgstr "Nastala chyba pri získavaní vášej lokality."
+
+#: includes/variables.php:1503
+msgid "Your browser does not appear to support geolocation."
+msgstr "Zdá sa, že váš prehliadač nepodporuje geolokáciu."
+
+#: includes/variables.php:1504
+msgid "Finding you…"
+msgstr "Hľadáme vás..."
+
+#: includes/variables.php:1509
+msgid "No meetings were found matching the selected criteria."
+msgstr "Neboli nájdené žiadne stretnutia zodpovedajúce vybraným kritériám."
+
+#: includes/widgets.php:11 includes/widgets.php:140
+msgid "Upcoming Meetings"
+msgstr "Nadchádzajúce stretnutia"
+
+#: includes/widgets.php:13
+msgid "Display a table of upcoming meetings."
+msgstr "Zobraziť tabuľku nadchádzajúcich stretnutí."
+
+#: includes/widgets.php:116
+msgid "View More…"
+msgstr "Zobraziť viac..."
+
+#: includes/widgets.php:146
+msgid "Title:"
+msgstr "Názov:"
+
+#: includes/widgets.php:154
+msgid "Show:"
+msgstr "Zobraziť:"
+
+#: includes/widgets.php:167
+msgid "Message (displayed if no upcoming meetings, optional):"
+msgstr ""
+"Správa (zobrazí sa, ak nie sú žiadne nadchádzajúce stretnutia, voliteľné):"
+
+#: includes/widgets.php:177 includes/widgets.php:227
+msgid "Style with CSS?"
+msgstr "Štýlovať s CSS?"
+
+#: includes/widgets.php:203
+msgid "App Store"
+msgstr "App Store"
+
+#: includes/widgets.php:205
+msgid ""
+"Display links to the Meeting Guide app in the Apple and Android app stores."
+msgstr ""
+"Zobraziť odkazy na aplikáciu Meeting Guide app v obchodoch s aplikáciami "
+"Apple a Android."
+
+#: includes/widgets.php:217
+msgid "Title (optional):"
+msgstr "Názov (voliteľný):"
+
+#: includes/widgets_init.php:7
+msgid "Meetings Top"
+msgstr "Vrch Stretnutí"
+
+#: includes/widgets_init.php:8
+msgid "Meetings Bottom"
+msgstr "Spodok Stretnutí"
+
+#: includes/widgets_init.php:9
+msgid "Meeting Detail Bottom"
+msgstr "Spodok Detailov Stretnutia"
+
+#: includes/widgets_init.php:10
+msgid "Location Detail Bottom"
+msgstr "Spodok Detailov Lokality"
+
+#. translators: %s is the program name, e.g. "AA"
+#: templates/archive-locations.php:4
+#, php-format
+msgid "Index of %s Meetings"
+msgstr "Zoznam stretnutí %s"
+
+#. translators: %s is the URL of the meetings page
+#: templates/archive-locations.php:123
+#, php-format
+msgid ""
+"This page is intended for web crawlers. To find a meeting, please visit our "
+"<a href=\"%s\">meetings page</a>."
+msgstr ""
+"Táto stránka je určená pre webové prehľadávače. Ak hľadáte stretnutie, "
+"navštívte našu <a href=\"%s\">stránku stretnutí</a>."
+
+#: templates/archive-locations.php:134
+msgid "Formatted Address"
+msgstr "Formátovaná adresa"
+
+#: templates/archive-locations.php:136
+msgid "Sub-Region"
+msgstr "Podkraj"
+
+#: templates/archive-locations.php:138
+msgid "Latitude"
+msgstr "Zemepisná šírka"
+
+#: templates/archive-locations.php:139
+msgid "Longitude"
+msgstr "Zemepisná dĺžka"
+
+#: templates/archive-meetings.php:8
+msgid "Search"
+msgstr "Vyhľadať"
+
+#: templates/archive-meetings.php:9
+msgid "Near Location"
+msgstr "Blízko Lokality"
+
+#: templates/archive-meetings.php:13
+msgid "Near Me"
+msgstr "Blízko mňa"
+
+#. translators: %d is the distance in miles
+#: templates/archive-meetings.php:21
+#, php-format
+msgid "Within %d Mile"
+msgid_plural "Within %d Miles"
+msgstr[0] "V okruhu %d míle"
+msgstr[1] "V okruhu %d míľ"
+msgstr[2] "V okruhu %d míľ"
+
+#. translators: %d is the distance in kilometers
+#: templates/archive-meetings.php:24
+#, php-format
+msgid "Within %d Kilometer"
+msgid_plural "Within %d Kilometers"
+msgstr[0] "V okruhu %d kilometra"
+msgstr[1] "V okruhu %d kilometrov"
+msgstr[2] "V okruhu %d kilometrov"
+
+#: templates/archive-meetings.php:30
+msgid "Morning"
+msgstr "Ráno"
+
+#: templates/archive-meetings.php:31
+msgid "Midday"
+msgstr "Poludnie"
+
+#: templates/archive-meetings.php:32
+msgid "Evening"
+msgstr "Večer"
+
+#: templates/archive-meetings.php:33
+msgid "Night"
+msgstr "Noc"
+
+#: templates/archive-meetings.php:141
+msgid "Any Day"
+msgstr "Ktorýkoľvek deň"
+
+#: templates/archive-meetings.php:143
+msgid "Any Time"
+msgstr "Kedykoľvek"
+
+#: templates/archive-meetings.php:145 templates/archive-meetings.php:480
+msgid "Upcoming"
+msgstr "Nadchádzajúce"
+
+#: templates/archive-meetings.php:149
+msgid "Everywhere"
+msgstr "Všade"
+
+#: templates/archive-meetings.php:157
+msgid "Any Type"
+msgstr "Akýkoľvek typ"
+
+#: templates/archive-meetings.php:183
+msgid "Today's"
+msgstr "Dnešný"
+
+#: templates/archive-meetings.php:196
+msgid "in"
+msgstr "v"
+
+#: templates/archive-meetings.php:368
+msgid "List"
+msgstr "Zoznam"
+
+#: templates/archive-meetings.php:397
+msgid "Switch to Districts"
+msgstr "Prepnúť na Okresy"
+
+#: templates/archive-meetings.php:402
+msgid "Switch to Regions"
+msgstr "Prepnuť na Kraje"
+
+#: templates/single-locations.php:10 templates/single-meetings.php:8
+msgid "Directions"
+msgstr "Trasa"
+
+#: templates/single-locations.php:40 templates/single-meetings.php:62
+msgid "Back to Meetings"
+msgstr "Späť na Stretnutia"
+
+#: templates/single-locations.php:54 templates/single-meetings.php:76
+msgid "Get Directions"
+msgstr "Zobraziť trasu"
+
+#: templates/single-locations.php:135 templates/single-meetings.php:324
+msgid "Updated"
+msgstr "Aktualizované"
+
+#. translators: until
+#: templates/single-meetings.php:96
+msgid " to "
+msgstr " do "
+
+#. translators: %s is the name of the conference provider
+#: templates/single-meetings.php:138
+#, php-format
+msgid "Join with %s"
+msgstr "Pripojiť sa cez %s"
+
+#: templates/single-meetings.php:147
+msgid "Join by Phone"
+msgstr "Pripojiť sa cez Telefón"
+
+#: templates/single-meetings.php:185
+msgid "7th Tradition"
+msgstr "7. Tradícia"
+
+#. translators: %s is the name of the contribution service
+#: templates/single-meetings.php:193
+#, php-format
+msgid "Contribute with %s"
+msgstr "Prispieť s %s"
+
+#. translators: %d is the number of other meetings at this location
+#: templates/single-meetings.php:213
+#, php-format
+msgid "%d other meeting at this location"
+msgid_plural "%d other meetings at this location"
+msgstr[0] "%d ďalšie stretnutie v tejto lokalite"
+msgstr[1] "%d ďalšie stretnutia v tejto lokalite"
+msgstr[2] "%d ďalšie stretnutí v tejto lokalite"
+
+#: templates/single-meetings.php:244
+msgid "Contact Information"
+msgstr "Kontaktné údaje"
+
+#. translators: %s is the contact's ordinal number
+#: templates/single-meetings.php:273
+#, php-format
+msgid "Contact %s"
+msgstr "Kontaktovať %s"
+
+#. translators: %s is the contact's name
+#: templates/single-meetings.php:279
+#, php-format
+msgid "%s’s Email"
+msgstr "%s Email"
+
+#. translators: %s is the contact's name
+#: templates/single-meetings.php:286
+#, php-format
+msgid "%s’s Phone"
+msgstr "%s Telefón"
+
+#: templates/single-meetings.php:301
+msgid "This listing is provided by:"
+msgstr "Tento záznam poskytuje:"
+
+#: templates/single-meetings.php:340
+msgid "Request a change to this listing"
+msgstr "Požiadať o zmenu tohto záznamu"
+
+#: templates/single-meetings.php:348
+msgid "Use this form to submit a change to the meeting information above."
+msgstr ""
+"Použite tento formulár na odoslanie zmeny v informáciách o tomto stretnutí "
+"hore."
+
+#: templates/single-meetings.php:352
+msgid "Your Name"
+msgstr "Vaše meno"
+
+#: templates/single-meetings.php:358
+msgid "Email Address"
+msgstr "Emailová adresa"
+
+#: templates/single-meetings.php:364
+msgid "Message"
+msgstr "Správa"
+
+#: templates/single-meetings.php:369
+msgid "Submit"
+msgstr "Potvrdiť"

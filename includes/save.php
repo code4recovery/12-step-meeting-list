@@ -41,7 +41,7 @@ add_action('post_updated', function ($post_id, $post, $post_before) {
     tsml_require_meetings_permission();
 
     // sanitize strings (website, website_2, paypal are not included)
-    $strings = ['post_title', 'location', 'formatted_address', 'timezone', 'mailing_address', 'venmo', 'square', 'post_status', 'group', 'last_contact', 'conference_url_notes', 'conference_phone', 'conference_phone_notes'];
+    $strings = ['post_title', 'location', 'formatted_address', 'timezone', 'mailing_address', 'venmo', 'square', 'post_status', 'group', 'external_group_id', 'last_contact', 'conference_url_notes', 'conference_phone', 'conference_phone_notes'];
     foreach ($strings as $string) {
         if (isset($_POST[$string])) {
             $_POST[$string] = stripslashes(sanitize_text_field($_POST[$string]));
@@ -387,6 +387,16 @@ add_action('post_updated', function ($post_id, $post, $post_before) {
             delete_post_meta($contact_entity_id, $field);
         } else {
             update_post_meta($contact_entity_id, $field, tsml_sanitize($type, $_POST[$field]));
+        }
+    }
+
+    // save the group's external id, leaving it as is if the new one isn't valid
+    if (!empty($_POST['group']) && isset($_POST['external_group_id'])) {
+        $external_group_id = tsml_sanitize_group_id($_POST['external_group_id']);
+        if ($_POST['external_group_id'] === '') {
+            delete_post_meta($contact_entity_id, 'external_group_id');
+        } elseif ($external_group_id !== '') {
+            update_post_meta($contact_entity_id, 'external_group_id', wp_slash($external_group_id));
         }
     }
 

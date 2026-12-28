@@ -3,8 +3,8 @@ Contributors: code4recovery
 Donate link: https://code4recovery.org/contribute
 Requires at least: 3.2
 Requires PHP: 7.2
-Tested up to: 7.0
-Stable tag: 3.19.20
+Tested up to: 7.2
+Stable tag: 3.19.24
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -288,6 +288,30 @@ Yes, you will need to know the key name of the field. Then include an array in y
 1. Edit location
 
 == Changelog ==
+
+= 3.19.24 =
+* Add an optional Group ID to groups, expected to be the Fellowship Connection number for A.A., and include `program` and `group_id` in the meetings feed. The feed's `group_id` used to be an internal WordPress ID [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2081)
+* For custom templates: to get a group's meetings, use `tsml_get_group_meetings($meeting->group_id)` instead of `tsml_get_meetings(['group_id' => $meeting->group_id])`, which now expects the new Group ID [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2081)
+* Keep manually placed map pins when importing another site's feed, if they're within the importing site's distance limit [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2031)
+
+= 3.19.23 =
+* Security: improve validation of meeting and group data [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2082)
+
+= 3.19.22 =
+* Security: limit Import & Export to editors and administrators, and require permission to manage regions to delete on import [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2073)
+* Speed up CSV imports, and show an error with a Resume button if an import stops [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2070)
+* Add French translation [more info](https://github.com/code4recovery/12-step-meeting-list/pull/1972)
+* Add German, Spanish, Japanese, Dutch, Brazilian Portuguese, Slovak, Swedish and Thai translations, and fall back to a translation in the same language for regional locales [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2071)
+* Show meeting counts on the Regions admin page [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2068)
+* Hide the Regions and Districts menus from users who can't manage them, such as Authors [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2074)
+
+= 3.19.21 =
+* Rebuild the meetings cache when a region is edited or deleted [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2052)
+* Sanitize meeting block CSS before rendering [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2042)
+* Stop defaulting the public entity email to the site admin's address [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2053)
+* Add Latvian translation [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2065)
+* Tested with WordPress 7.2 [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2056)
+* Upgrade dependencies
 
 = 3.19.20 =
 * Improve SEO by tweaking JSON schema [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2028)

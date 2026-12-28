@@ -88,8 +88,8 @@ function tsml_assets()
     $tsml_custom_coordinates_max_distance_meters;
 
 
-    wp_enqueue_script('leaflet', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js', [], '1.9.4', true);
-    wp_enqueue_style('leaflet', 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css', [], '1.9.4');
+    wp_enqueue_script('leaflet', plugins_url('../assets/leaflet/leaflet.js', __FILE__), [], '1.9.4', true);
+    wp_enqueue_style('leaflet', plugins_url('../assets/leaflet/leaflet.css', __FILE__), [], '1.9.4');
     if (is_admin()) {
         // dashboard page assets
         wp_enqueue_style('tsml_admin', plugins_url('../assets/css/admin.min.css', __FILE__), [], TSML_VERSION);
@@ -101,6 +101,11 @@ function tsml_assets()
             'tsml_debug' => !!$tsml_debug,
             'map' => $tsml_map,
             'nonce' => wp_create_nonce($tsml_nonce),
+            'strings' => [
+                // translators: %s is the error returned by the server, such as 504 Gateway Timeout
+                'import_failed' => __('The import stopped because the server did not respond (%s). Meetings in the last batch may not have been imported.', '12-step-meeting-list'),
+                'import_resume' => __('Resume import', '12-step-meeting-list'),
+            ],
         ]);
     } else {
         // public page assets
@@ -670,6 +675,41 @@ function tsml_custom_post_types()
             'capabilities' => ['create_posts' => false],
         ]
     );
+
+    tsml_register_post_meta();
+}
+
+/**
+ * register the metadata that the plugin manages, so it can only be changed by the plugin (eg the meeting edit form and
+ * imports) and not through WordPress's generic custom field inputs. fields added by a theme are not affected
+ * used: tsml_custom_post_types()
+ *
+ * @return void
+ */
+function tsml_register_post_meta()
+{
+    global $tsml_contact_fields, $tsml_source_fields_map, $tsml_import_fields, $tsml_entity_fields;
+
+    $keys = array_merge(
+        ['day', 'time', 'end_time', 'types', 'group_id', 'external_group_id', 'data_source'],
+        ['conference_url', 'conference_url_notes', 'conference_phone', 'conference_phone_notes'],
+        ['formatted_address', 'latitude', 'longitude', 'approximate', 'timezone', 'use_custom_coordinates'],
+        array_keys((array) $tsml_contact_fields),
+        array_keys((array) $tsml_source_fields_map),
+        (array) $tsml_import_fields,
+        (array) $tsml_entity_fields
+    );
+
+    // all keys on all types, because tsml_get_meeting() combines a meeting's metadata with its location's
+    foreach (['tsml_meeting', 'tsml_location', 'tsml_group'] as $post_type) {
+        foreach ($keys as $key) {
+            $args = ['auth_callback' => '__return_false'];
+            if ($key === 'group_id') {
+                $args['sanitize_callback'] = 'absint';
+            }
+            register_post_meta($post_type, $key, $args);
+        }
+    }
 }
 
 /**
@@ -1092,6 +1132,7 @@ function tsml_languages($types = [])
         'KA' => __('Georgian', '12-step-meeting-list'),
         'KO' => __('Korean', '12-step-meeting-list'),
         'LT' => __('Lithuanian', '12-step-meeting-list'),
+        'LV' => __('Latvian', '12-step-meeting-list'),
         'ML' => __('Malayalam', '12-step-meeting-list'),
         'MT' => __('Maltese', '12-step-meeting-list'),
         'NE' => __('Nepali', '12-step-meeting-list'),
@@ -1186,6 +1227,42 @@ function tsml_languages($types = [])
     }
     asort($types);
     return $types;
+}
+
+/**
+ * When there's no translation for the exact locale, fall back to a bundled one in the same language,
+ * eg es_MX uses es_ES and fr_CA uses fr_FR. Used with the load_textdomain_mofile filter.
+ * @param string $mofile path WordPress is about to load
+ * @param string $domain text domain being loaded
+ * @return string path to load
+ */
+function tsml_mofile_fallback($mofile, $domain)
+{
+    if ($domain !== '12-step-meeting-list' || file_exists($mofile)) {
+        return $mofile;
+    }
+
+    if (!preg_match('/^12-step-meeting-list-(([a-z]{2,3})(_[A-Za-z0-9_]+)?)\.mo$/', basename($mofile), $matches)) {
+        return $mofile;
+    }
+    list(, $locale, $language) = $matches;
+
+    // exact locale first, then the bare language, then any regional variant of it
+    $prefix = TSML_PATH . 'languages/12-step-meeting-list-';
+    $candidates = [$prefix . $locale . '.mo', $prefix . $language . '.mo'];
+    $variants = glob($prefix . $language . '_*.mo');
+    if ($variants) {
+        sort($variants);
+        $candidates = array_merge($candidates, $variants);
+    }
+
+    foreach ($candidates as $candidate) {
+        if (file_exists($candidate)) {
+            return $candidate;
+        }
+    }
+
+    return $mofile;
 }
 
 /**
@@ -1299,6 +1376,19 @@ function tsml_require_meetings_permission()
 }
 
 /**
+ * exit if user does not have permission to import and export meetings
+ *
+ * @return void
+ */
+function tsml_require_import_permission()
+{
+    if (!current_user_can(TSML_IMPORT_PERMISSION)) {
+        // translators: %s is the permission required
+        wp_die(wp_kses(sprintf(__('You do not have sufficient permissions to access this page (<code>%s</code>).', '12-step-meeting-list'), TSML_IMPORT_PERMISSION), TSML_ALLOWED_HTML));
+    }
+}
+
+/**
  * exit if user does not have permission to edit settings
  *
  * @return void
@@ -1391,6 +1481,24 @@ function tsml_sanitize($type, $value)
         return preg_replace('/[^0-9,+#]/', '', $value);
     }
     return sanitize_text_field($value);
+}
+
+/**
+ * sanitize a group's external id, ie the one assigned by the fellowship (not the group's post id)
+ * for AA it's a Fellowship Connection number: nine digits, restoring any leading zeros lost in a spreadsheet
+ * used: save.php, tsml_import_sanitize_meetings()
+ *
+ * @param mixed $value
+ * @return string empty if not valid
+ */
+function tsml_sanitize_group_id($value)
+{
+    global $tsml_program;
+    $value = sanitize_text_field((string) $value);
+    if ($tsml_program !== 'aa' || $value === '') {
+        return $value;
+    }
+    return preg_match('/^[0-9]{1,9}$/', $value) ? str_pad($value, 9, '0', STR_PAD_LEFT) : '';
 }
 
 /**
@@ -1594,9 +1702,9 @@ function tsml_compare_meetings($meeting_old, $meeting_new, $compare_import = fal
         }
     }
 
-    // if 'group' is blank on both, we don't compare group_notes or district
+    // if 'group' is blank on both, we don't compare group_id, group_notes or district
     if (!$normalized_meetings[0]['group'] && !$normalized_meetings[1]['group']) {
-        $compare_fields = array_diff($compare_fields, ['district', 'group_notes']);
+        $compare_fields = array_diff($compare_fields, ['district', 'group_id', 'group_notes']);
     }
 
     $diff_fields = array();

@@ -272,9 +272,11 @@ function tsml_import_data_source($data_source_url, $data_source_name = '', $data
  * pull a set of meetings from the import buffer to import
  *
  * @param int $limit How many meetings to import, default 25, max 50
+ * @param bool $finalize_every_batch Tidy up after this batch even if meetings remain, so a slow
+ *                                   background import shows its progress on the public site
  * @return array an array for the upstream AJAX call
  */
-function tsml_import_buffer_next($limit = 25)
+function tsml_import_buffer_next($limit = 25, $finalize_every_batch = false)
 {
     global $tsml_custom_meeting_fields, $tsml_source_fields_map, $tsml_contact_fields, $tsml_import_fields, $tsml_entity_fields, $tsml_array_fields;
 
@@ -294,6 +296,11 @@ function tsml_import_buffer_next($limit = 25)
         delete_option('tsml_import_buffer');
     }
 
+    // remember that a tidy-up is owed, so it still happens if this request dies before finishing
+    if (count($meetings)) {
+        update_option('tsml_import_finalize_pending', time(), false);
+    }
+
     // get lookups, todo consider adding regions to this
     $locations = $groups = [];
 
@@ -308,6 +315,9 @@ function tsml_import_buffer_next($limit = 25)
     }
     //todo occasionally remove this to see if it is working
     add_filter('wp_insert_post_data', 'tsml_import_post_modified', 99, 2);
+
+    // recalculate region and district term counts once at the end of the batch, not after every meeting
+    wp_defer_term_counting(true);
     $data_source_parent_region_id = 0;
 
     foreach ($meetings as $meeting) {
@@ -524,6 +534,11 @@ function tsml_import_buffer_next($limit = 25)
         $contact_entity_id = empty($group_id) ? $meeting_id : $group_id;
         $contact_meta = array();
 
+        // the group's external id is only for groups
+        if (!empty($group_id)) {
+            $contact_meta['external_group_id'] = isset($meeting['group_id']) ? $meeting['group_id'] : '';
+        }
+
         for ($i = 1; $i <= TSML_GROUP_CONTACT_COUNT; $i++) {
             foreach (['name', 'phone', 'email'] as $field) {
                 $key = 'contact_' . $i . '_' . $field;
@@ -554,6 +569,49 @@ function tsml_import_buffer_next($limit = 25)
         }
     }
 
+    // remove post_modified thing added earlier
+    remove_filter('wp_insert_post_data', 'tsml_import_post_modified', 99);
+
+    // the term counts deferred above are recalculated here, once per batch
+    wp_defer_term_counting(false);
+
+    $response = [
+        'errors' => $errors,
+        'remaining' => count($remaining),
+    ];
+
+    // work that spans every meeting (orphan cleanup, counts, cache rebuild) runs once,
+    // after the last batch, rather than after every batch
+    if (!count($remaining) || $finalize_every_batch) {
+        $response = array_merge($response, tsml_import_finalize());
+    }
+
+    return $response;
+}
+
+/**
+ * run the tidy-up if an import's last batch was interrupted before it could
+ * used: import page and the auto import cron
+ *
+ * @return bool whether the tidy-up ran
+ */
+function tsml_import_finalize_if_pending()
+{
+    if (!get_option('tsml_import_finalize_pending') || count(tsml_get_option_array('tsml_import_buffer'))) {
+        return false;
+    }
+    tsml_import_finalize();
+    return true;
+}
+
+/**
+ * tidy up after the last batch of an import: remove orphans, refresh counts and rebuild caches
+ * used: tsml_import_buffer_next()
+ *
+ * @return array counts, data sources and descriptions for the upstream AJAX call
+ */
+function tsml_import_finalize()
+{
     // clean up orphaned locations & groups
     tsml_delete_orphans();
 
@@ -564,6 +622,7 @@ function tsml_import_buffer_next($limit = 25)
     $groups = tsml_count_groups();
 
     // update the data source counts in the database
+    $tsml_data_sources = tsml_get_option_array('tsml_data_sources');
     foreach ($tsml_data_sources as $url => $props) {
         $tsml_data_sources[$url]['count_meetings'] = count(tsml_get_data_source_ids($url));
     }
@@ -578,8 +637,8 @@ function tsml_import_buffer_next($limit = 25)
     // update viewport biasing for geocoding
     tsml_bounds();
 
-    // remove post_modified thing added earlier
-    remove_filter('wp_insert_post_data', 'tsml_import_post_modified', 99);
+    // the tidy-up is done
+    delete_option('tsml_import_finalize_pending');
 
     // now format the counts for JSON output
     foreach ($tsml_data_sources as $url => $props) {
@@ -587,8 +646,6 @@ function tsml_import_buffer_next($limit = 25)
     }
 
     return [
-        'errors' => $errors,
-        'remaining' => count($remaining),
         'counts' => compact('meetings', 'locations', 'regions', 'groups'),
         'data_sources' => $tsml_data_sources,
         'descriptions' => [
@@ -939,6 +996,7 @@ function tsml_import_sanitize_meetings($meetings, $data_source_url = null, $data
         }
     }
     $group_fields[] = 'group_notes';
+    $group_fields[] = 'group_id';
     $groups = [];
 
     // track locations to normalize
@@ -1015,6 +1073,13 @@ function tsml_import_sanitize_meetings($meetings, $data_source_url = null, $data
             }
             return $value;
         });
+    }
+
+    // feeds from older versions of this plugin have the group's post id here, as an integer. group ids are strings
+    foreach ($meetings as $i => $meeting) {
+        if (is_array($meeting) && isset($meeting['group_id']) && !is_string($meeting['group_id'])) {
+            unset($meetings[$i]['group_id']);
+        }
     }
 
     // trim and sanitize everything
@@ -1181,6 +1246,11 @@ function tsml_import_sanitize_meetings($meetings, $data_source_url = null, $data
         }
         if (empty($meetings[$i]['group_notes'])) {
             $meetings[$i]['group_notes'] = '';
+        }
+
+        // group id
+        if (isset($meetings[$i]['group_id'])) {
+            $meetings[$i]['group_id'] = tsml_sanitize_group_id($meetings[$i]['group_id']);
         }
 
         // updated
@@ -1399,8 +1469,11 @@ function tsml_auto_import_check()
 
     //  1. If buffer has meetings to import, pull next 10
     $meetings = tsml_get_option_array('tsml_import_buffer');
-    if (count($meetings)) {
-        tsml_import_buffer_next(10);
+    if (tsml_import_finalize_if_pending()) {
+        // an import's last batch was interrupted, and its tidy-up is now done
+    } elseif (count($meetings)) {
+        // cron batches are minutes apart, so refresh the public list after each one
+        tsml_import_buffer_next(10, true);
     } else {
         //  2. If any data source hasn't been refreshed in last 24 hours, queue up oldest
         $oldest_data_source_url = null;

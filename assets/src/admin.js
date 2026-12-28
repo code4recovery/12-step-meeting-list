@@ -1,45 +1,71 @@
 jQuery(function ($) {
+	//show an import problem in the error list, with an optional button after it
+	function showImportError(message, $action) {
+		var $errors = $('#tsml_import_errors');
+		if ($errors.hasClass('hidden')) $errors.removeClass('hidden');
+		$errors.append(
+			$('<li>')
+				.text(message + ' ')
+				.append($action)
+		);
+	}
+
 	//recursively run import
 	function runImport() {
-		$.getJSON(tsml.ajaxurl + '?action=tsml_import', function (data) {
-			//update progress bar
-			var $progress = $('body.tsml_meeting_page_import div#tsml_import_progress');
-			var total = $progress.attr('data-total');
-			var percentage = Math.floor(((total - data.remaining) / total) * 95) + 5 + '%';
-			$progress.find('.progress-bar').css({width: percentage}).text(percentage);
+		$.post(tsml.ajaxurl, {action: 'tsml_import', nonce: tsml.nonce}, null, 'json')
+			.done(function (data) {
+				//update progress bar
+				var $progress = $('body.tsml_meeting_page_import div#tsml_import_progress');
+				var total = $progress.attr('data-total');
+				var percentage = Math.floor(((total - data.remaining) / total) * 95) + 5 + '%';
+				$progress.find('.progress-bar').css({width: percentage}).text(percentage);
 
-			//update the counts on the right
-			var $counts = $('#tsml_counts');
-			var types = ['meetings', 'locations', 'groups', 'regions'];
-			for (var i = 0; i < types.length; i++) {
-				var type = types[i];
-				if (data.counts[type] > 0) {
-					if ($counts.hasClass('hidden')) $counts.removeClass('hidden');
-					$li = $counts.find('li.' + type);
-					if ($li.hasClass('hidden')) $li.removeClass('hidden');
-					if ($li.text(data.descriptions[type]));
+				//update the counts on the right (sent with the last batch)
+				if (data.counts) {
+					var $counts = $('#tsml_counts');
+					var types = ['meetings', 'locations', 'groups', 'regions'];
+					for (var i = 0; i < types.length; i++) {
+						var type = types[i];
+						if (data.counts[type] > 0) {
+							if ($counts.hasClass('hidden')) $counts.removeClass('hidden');
+							var $li = $counts.find('li.' + type);
+							if ($li.hasClass('hidden')) $li.removeClass('hidden');
+							$li.text(data.descriptions[type]);
+						}
+					}
 				}
-			}
 
-			//update the counts in the data sources
-			if (data.data_sources) {
-				$.each(data.data_sources, function (url, props) {
-					$('tr[data-source="' + url + '"] td.count_meetings').text(props.count_meetings);
-				});
-			}
+				//update the counts in the data sources
+				if (data.data_sources) {
+					$.each(data.data_sources, function (url, props) {
+						$('tr[data-source="' + url + '"] td.count_meetings').text(props.count_meetings);
+					});
+				}
 
-			//if there are errors, display message and append them to it
-			if (data.errors.length) {
-				$errors = $('#tsml_import_errors');
-				if ($errors.hasClass('hidden')) $errors.removeClass('hidden');
-				for (var i = 0; i < data.errors.length; i++) $errors.append(data.errors[i]);
-			}
+				//if there are errors, display message and append them to it
+				if (data.errors && data.errors.length) {
+					var $errors = $('#tsml_import_errors');
+					if ($errors.hasClass('hidden')) $errors.removeClass('hidden');
+					for (var j = 0; j < data.errors.length; j++) $errors.append(data.errors[j]);
+				}
 
-			//if there are more to import, go again
-			if (data.remaining) runImport();
-		}).fail(function (jqxhr, textStatus, error) {
-			console.warn(textStatus, error);
-		});
+				//if there are more to import, go again
+				if (data.remaining) runImport();
+			})
+			.fail(function (jqxhr, textStatus, error) {
+				console.warn(textStatus, error);
+
+				//don't retry on our own: a proxy timeout can leave the batch still running on the server,
+				//and starting the next batch alongside it could create duplicate locations or groups
+				var detail = jqxhr.status ? jqxhr.status + ' ' + (error || textStatus) : textStatus;
+				var $resume = $('<button type="button" class="button">')
+					.text(tsml.strings.import_resume)
+					.on('click', function () {
+						$(this).closest('li').remove();
+						runImport();
+					});
+				showImportError(tsml.strings.import_failed.replace('%s', detail), $resume);
+			});
 	}
 
 	//import & settings page
@@ -65,10 +91,10 @@ jQuery(function ($) {
     }
 
 	//delete data source or email contact
-	$('table form span').click(function () {
+	$('table form span').on('click', function () {
 		const feedName = $(this).parents('[data-source]').find('[data-source-name]').text().trim();
         if (confirm(`Remove the ${feedName} feed?`)) {
-            $(this).parent().submit();
+            $(this).parent().trigger('submit');
         }
 	});
 
@@ -98,6 +124,7 @@ jQuery(function ($) {
             custom_coordinates: $form.find('input#custom_coordinates'),
             timezone:          $form.find('select[name=timezone]'),
 			group:             $form.find('input#group'),
+			external_group_id: $form.find('input#external_group_id'),
 			group_notes:       $form.find('textarea[name=group_notes]'),
 			group_status:      $form.find('input[name="group_status"]'),
             region:            $form.find('select[name=region]'),
@@ -192,7 +219,7 @@ jQuery(function ($) {
 			$fields.formatted_address.removeClass('warning');
 		}
 
-		$form.submit(function () {
+		$form.on('submit', function () {
 			return form_valid;
 		});
 
@@ -307,6 +334,8 @@ jQuery(function ($) {
 					$fields.venmo.val(group.venmo);
 					$fields.last_contact.val(group.last_contact);
 					$fields.group_notes.val(group.notes);
+					$fields.external_group_id.val(group.external_group_id);
+					$fields.external_group_id.validate();
 				}
 			});
 		});
@@ -316,6 +345,8 @@ jQuery(function ($) {
 			if ($(this).val() == 'meeting') {
 				$fields.group.val('');
 				$fields.group_notes.val('');
+				$fields.external_group_id.val('');
+				$fields.external_group_id.validate();
 				$fields.district.val('');
 				$('.apply_group_to_location').addClass('hidden');
 			}
@@ -628,6 +659,29 @@ jQuery(function ($) {
 		$fields.conference_phone.on('change', function () {
 			$fields.formatted_address.trigger('change');
 		});
+
+        // validate group id
+        $fields.external_group_id.validate = function() {
+            var value = $fields.external_group_id.val().trim();
+            // for AA must be a Fellowship Connection number, other programs can use anything
+            if (value && $fields.external_group_id.data('program') === 'aa' && !value.match(/^[0-9]{9}$/)) {
+                $fields.external_group_id.setState('error', 1);
+            } else {
+                $fields.external_group_id.clearState();
+            }
+        }
+        // for AA only allow digits. extra ones aren't cut off, because that could turn a typo into another group's number
+        $fields.external_group_id.filter('[data-program=aa]').on('input', function() {
+            var digits = this.value.replace(/[^0-9]/g, '');
+            if (digits !== this.value) {
+                // keep the cursor where it was
+                var position = this.value.slice(0, this.selectionStart).replace(/[^0-9]/g, '').length;
+                this.value = digits;
+                this.setSelectionRange(position, position);
+            }
+        });
+        $fields.external_group_id.on('change', $fields.external_group_id.validate);
+        $fields.external_group_id.validate();
 
         // validate paypal name
         $fields.paypal.validate = function() {
