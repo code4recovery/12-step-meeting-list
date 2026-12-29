@@ -294,6 +294,7 @@ Yes, you will need to know the key name of the field. Then include an array in y
 * For custom templates: to get a group's meetings, use `tsml_get_group_meetings($meeting->group_id)` instead of `tsml_get_meetings(['group_id' => $meeting->group_id])`, which now expects the new Group ID [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2081)
 * Keep manually placed map pins when importing another site's feed, if they're within the importing site's distance limit [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2031)
 * Stop sending the `[tsml_ui]` shortcode's `language` to TSML UI as a default filter; it still sets the interface language [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2087)
+* Security: tighten permission checks for contributors and authors, and improve output escaping [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2083)
 
 = 3.19.23 =
 * Security: improve validation of meeting and group data [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2082)
