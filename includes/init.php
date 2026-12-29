@@ -83,6 +83,19 @@ add_action('init', function () {
     });
 });
 
+// if you're deleting meetings, also delete locations (once the meeting is gone, or its location still looks in use)
+// this isn't only for the admin, because WordPress empties old trash with a scheduled task
+add_action(
+    'deleted_post',
+    function ($post_id, $post) {
+        if ($post->post_type === 'tsml_meeting') {
+            tsml_delete_orphans();
+        }
+    },
+    10,
+    2
+);
+
 if (is_admin()) {
     // Rebuild tsml cache when using bulk actions to edit status.
     // Uses a transient to keep track the array of post ids that are being processed
@@ -118,15 +131,6 @@ if (is_admin()) {
             }
         }
     }, 10, 3);
-    // rebuild cache when trashing or untrashing posts
-    add_action('trashed_post', 'tsml_trash_change');
-    add_action('untrashed_post', 'tsml_trash_change');
-    function tsml_trash_change($post_id)
-    {
-        if (get_post_type($post_id) === 'tsml_meeting') {
-            tsml_cache_rebuild();
-        }
-    }
 } else {
     // add plugin version number to header on public site
     add_action('wp_head', function () {

@@ -795,8 +795,9 @@ function tsml_delete($post_ids)
 }
 
 /**
- * efficiently deletes all orphaned locations and groups (have no meetings associated)
- * used: save_post filter
+ * tidy up after meetings are removed, unpublished or published: delete locations and groups that have
+ * no meetings, publish only the locations that have published meetings, and correct region and district counts
+ * used: save.php, admin_lists.php, admin_meeting.php, admin_import.php, functions_import.php
  *
  * @return void
  */
@@ -807,13 +808,48 @@ function tsml_delete_orphans()
     $group_ids = $wpdb->get_col('SELECT g.ID FROM ' . $wpdb->posts . ' g WHERE g.post_type = "tsml_group" AND (SELECT COUNT(*) FROM ' . $wpdb->postmeta . ' m WHERE m.meta_key="group_id" AND m.meta_value = g.id) = 0');
     tsml_delete(array_merge($location_ids, $group_ids));
 
-    // edge case: draft-ify locations with only unpublished meetings
-    $location_ids = $wpdb->get_col('SELECT l.ID FROM ' . $wpdb->posts . ' l
-		WHERE l.post_type = "tsml_location" AND
-			(SELECT COUNT(*) FROM ' . $wpdb->posts . ' m
-			WHERE m.post_type="tsml_meeting" AND m.post_status="publish" AND m.post_parent = l.id) = 0');
-    if (count($location_ids)) {
-        $wpdb->query('UPDATE ' . $wpdb->posts . ' l SET l.post_status = "draft" WHERE ID IN (' . implode(', ', $location_ids) . ')');
+    // draft-ify locations with only unpublished meetings, and publish them again when a meeting is
+    foreach (['draft' => 'NOT EXISTS', 'publish' => 'EXISTS'] as $status => $condition) {
+        $location_ids = $wpdb->get_col('SELECT l.ID FROM ' . $wpdb->posts . ' l
+            WHERE l.post_type = "tsml_location" AND l.post_status <> "' . $status . '" AND ' . $condition . '
+                (SELECT 1 FROM ' . $wpdb->posts . ' m
+                WHERE m.post_type = "tsml_meeting" AND m.post_status = "publish" AND m.post_parent = l.ID)');
+        if (count($location_ids)) {
+            $wpdb->query('UPDATE ' . $wpdb->posts . ' SET post_status = "' . $status . '" WHERE ID IN (' . implode(', ', $location_ids) . ')');
+            array_map('clean_post_cache', $location_ids);
+        }
+    }
+
+    tsml_update_term_counts();
+}
+
+/**
+ * correct the counts of regions and districts, which WordPress uses to hide empty ones from public lists
+ * (it can't keep them up to date itself, because locations and groups are changed directly in the database)
+ * used: tsml_delete_orphans()
+ *
+ * @return void
+ */
+function tsml_update_term_counts()
+{
+    global $wpdb;
+
+    // find the ones that are wrong, so that usually there's nothing to update
+    foreach (['tsml_region' => 'tsml_location', 'tsml_district' => 'tsml_group'] as $taxonomy => $post_type) {
+        $term_taxonomy_ids = $wpdb->get_col($wpdb->prepare(
+            "SELECT x.term_taxonomy_id
+            FROM {$wpdb->term_taxonomy} x
+            LEFT JOIN {$wpdb->term_relationships} tr ON tr.term_taxonomy_id = x.term_taxonomy_id
+            LEFT JOIN {$wpdb->posts} p ON p.ID = tr.object_id AND p.post_type = %s AND p.post_status = 'publish'
+            WHERE x.taxonomy = %s
+            GROUP BY x.term_taxonomy_id, x.count
+            HAVING x.count <> COUNT(p.ID)",
+            $post_type,
+            $taxonomy
+        ));
+        if (count($term_taxonomy_ids)) {
+            wp_update_term_count_now(array_map('intval', $term_taxonomy_ids), $taxonomy);
+        }
     }
 }
 

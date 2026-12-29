@@ -219,7 +219,7 @@ function tsml_get_locations()
 
     // get all regions with parents, need for sub_region below
     $regions = $regions_with_parents = [];
-    $terms = get_categories(['taxonomy' => 'tsml_region']);
+    $terms = get_categories(['taxonomy' => 'tsml_region', 'hide_empty' => false]);
     foreach ($terms as $term) {
         $regions[$term->term_id] = $term->name;
         if ($term->parent) {

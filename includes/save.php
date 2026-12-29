@@ -257,8 +257,7 @@ add_action('post_updated', function ($post_id, $post, $post_before) {
                 if (!empty($_POST['region'])) {
                     wp_set_object_terms($location_id, intval($_POST['region']), 'tsml_region');
                 } else {
-                    // phpcs:ignore
-                    wp_remove_object_terms($location_id, get_terms(['taxonomy' => 'tsml_region']), 'tsml_region');
+                    wp_set_object_terms($location_id, [], 'tsml_region');
                 }
             }
         } elseif (!empty($_POST['formatted_address'])) {

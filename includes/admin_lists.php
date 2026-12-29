@@ -125,17 +125,34 @@ add_filter(
     }
 );
 
-// if you're deleting meetings, also delete locations
+// check permission before deleting meetings
 add_action(
     'delete_post',
     function ($post_id) {
-        $post = get_post($post_id);
-        if ($post->post_type == 'tsml_meeting') {
+        if (get_post_type($post_id) === 'tsml_meeting') {
             tsml_require_meetings_permission();
-            tsml_delete_orphans();
         }
     }
 );
+
+// update locations and rebuild cache when trashing or untrashing meetings
+add_action('trashed_post', 'tsml_trash_change');
+add_action('untrashed_post', 'tsml_trash_change');
+function tsml_trash_change($post_id)
+{
+    if (get_post_type($post_id) === 'tsml_meeting') {
+        tsml_delete_orphans();
+        tsml_cache_rebuild();
+    }
+}
+
+// same when bulk editing meetings, which can change their status
+add_action('bulk_edit_posts', function ($post_ids) {
+    if (in_array('tsml_meeting', array_map('get_post_type', $post_ids), true)) {
+        tsml_delete_orphans();
+        tsml_cache_rebuild();
+    }
+});
 
 // custom list values for meetings
 add_action('manage_tsml_meeting_posts_custom_column', function ($column_name, $post_ID) {
