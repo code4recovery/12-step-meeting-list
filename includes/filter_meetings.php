@@ -45,7 +45,7 @@ class tsml_filter_meetings
         }
 
         if (!empty($arguments['group_id'])) {
-            $this->group_id = is_array($arguments['group_id']) ? array_map('intval', $arguments['group_id']) : [intval($arguments['group_id'])];
+            $this->group_id = is_array($arguments['group_id']) ? array_map('sanitize_text_field', $arguments['group_id']) : [sanitize_text_field($arguments['group_id'])];
         }
 
         if (!empty($arguments['latitude']) && !empty($arguments['longitude'])) {
@@ -219,7 +219,7 @@ class tsml_filter_meetings
             return false;
         }
 
-        return in_array($meeting['group_id'], $this->group_id);
+        return in_array($meeting['group_id'], $this->group_id, true);
     }
 
     // callback function to pass to array_filter

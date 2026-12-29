@@ -4,7 +4,7 @@ Donate link: https://code4recovery.org/contribute
 Requires at least: 3.2
 Requires PHP: 7.2
 Tested up to: 7.2
-Stable tag: 3.19.22
+Stable tag: 3.19.24
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -56,9 +56,9 @@ It depends on your Permalinks setup. The easiest way to find the link is to go t
 = I need to correct a meeting address or change a pin's location =
 We get our geocoding positions from Google. Google is correct an amazing amount of the time, but not always.
 
-To move a pin, edit any meeting at that address and tick **Adjust the map pin manually** under the map. You can then drag the pin, or paste coordinates (latitude, longitude) into the **Coordinates** field. The pin applies to all meetings at that address, and is kept when the address is geocoded again.
+To move a pin, edit any meeting at that address and tick **Adjust the map pin manually** under the map. You can then drag the pin, or paste coordinates (latitude, longitude) into the **Coordinates** field. The pin applies to all meetings at that address, and is kept when the address is geocoded again. Other sites running 12 Step Meeting List that import your meeting feed will use your pin too.
 
-The pin can be moved up to 100 m (330 ft) from where the address puts it. To change this limit, add this to your theme's functions.php, with the distance in metres.
+The pin can be moved up to 100 m (330 ft) from where the address puts it. A site importing your feed checks your pin against its own limit, and uses the geocoded position if your pin is further away. To change the limit on your site, add this to your theme's functions.php, with the distance in metres.
 
 	$tsml_custom_coordinates_max_distance_meters = 200;
 
@@ -289,8 +289,15 @@ Yes, you will need to know the key name of the field. Then include an array in y
 
 == Changelog ==
 
-= 3.19.23 =
+= 3.19.24 =
+* Add an optional Group ID to groups, expected to be the Fellowship Connection number for A.A., and include `program` and `group_id` in the meetings feed. The feed's `group_id` used to be an internal WordPress ID [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2081)
+* For custom templates: to get a group's meetings, use `tsml_get_group_meetings($meeting->group_id)` instead of `tsml_get_meetings(['group_id' => $meeting->group_id])`, which now expects the new Group ID [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2081)
+* Keep manually placed map pins when importing another site's feed, if they're within the importing site's distance limit [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2031)
+* Stop sending the `[tsml_ui]` shortcode's `language` to TSML UI as a default filter; it still sets the interface language [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2087)
 * Security: tighten permission checks for contributors and authors, and improve output escaping [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2083)
+
+= 3.19.23 =
+* Security: improve validation of meeting and group data [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2082)
 
 = 3.19.22 =
 * Security: limit Import & Export to editors and administrators, and require permission to manage regions to delete on import [more info](https://github.com/code4recovery/12-step-meeting-list/pull/2073)

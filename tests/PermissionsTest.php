@@ -258,6 +258,37 @@ class PermissionsTest extends WP_Ajax_UnitTestCase
         $this->assertSame('post.php', apply_filters('redirect_post_location', 'post.php', $own_id));
     }
 
+    /**
+     * @dataProvider limited_roles
+     */
+    public function test_shared_group_id_is_not_changed_or_removed($role)
+    {
+        update_post_meta($this->group_id, 'external_group_id', '000123456');
+        $own_id = $this->create_meeting($this->log_in($role), 'draft', $this->location_id, $this->group_id);
+
+        // blank or the same id loses nothing
+        foreach (['', '000123456'] as $value) {
+            $this->save_meeting($own_id, ['external_group_id' => $value]);
+            $this->assertSame('000123456', get_post_meta($this->group_id, 'external_group_id', true));
+            $this->assertSame('post.php', apply_filters('redirect_post_location', 'post.php', $own_id));
+        }
+
+        $this->save_meeting($own_id, ['external_group_id' => '000999999']);
+        $this->assertSame('000123456', get_post_meta($this->group_id, 'external_group_id', true));
+        $this->assertStringContainsString('tsml_shared_unchanged', apply_filters('redirect_post_location', 'post.php', $own_id));
+    }
+
+    public function test_group_id_can_be_changed_by_editors_and_on_own_groups()
+    {
+        $this->log_in('editor');
+        $this->save_meeting($this->meeting_id, ['external_group_id' => '000123456']);
+        $this->assertSame('000123456', get_post_meta($this->group_id, 'external_group_id', true));
+
+        $own_id = $this->create_meeting($this->log_in('contributor'), 'draft');
+        $this->save_meeting($own_id, ['formatted_address' => self::OTHER_ADDRESS, 'group' => 'My Group', 'external_group_id' => '000222222']);
+        $this->assertSame('000222222', get_post_meta(get_post_meta($own_id, 'group_id', true), 'external_group_id', true));
+    }
+
     public function test_editors_can_change_shared_locations_and_groups()
     {
         $this->log_in('editor');

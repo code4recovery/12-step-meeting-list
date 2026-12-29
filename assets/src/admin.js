@@ -124,6 +124,7 @@ jQuery(function ($) {
             custom_coordinates: $form.find('input#custom_coordinates'),
             timezone:          $form.find('select[name=timezone]'),
 			group:             $form.find('input#group'),
+			external_group_id: $form.find('input#external_group_id'),
 			group_notes:       $form.find('textarea[name=group_notes]'),
 			group_status:      $form.find('input[name="group_status"]'),
             region:            $form.find('select[name=region]'),
@@ -333,6 +334,8 @@ jQuery(function ($) {
 					$fields.venmo.val(group.venmo);
 					$fields.last_contact.val(group.last_contact);
 					$fields.group_notes.val(group.notes);
+					$fields.external_group_id.val(group.external_group_id);
+					$fields.external_group_id.validate();
 				}
 			});
 		});
@@ -342,6 +345,8 @@ jQuery(function ($) {
 			if ($(this).val() == 'meeting') {
 				$fields.group.val('');
 				$fields.group_notes.val('');
+				$fields.external_group_id.val('');
+				$fields.external_group_id.validate();
 				$fields.district.val('');
 				$('.apply_group_to_location').addClass('hidden');
 			}
@@ -654,6 +659,29 @@ jQuery(function ($) {
 		$fields.conference_phone.on('change', function () {
 			$fields.formatted_address.trigger('change');
 		});
+
+        // validate group id
+        $fields.external_group_id.validate = function() {
+            var value = $fields.external_group_id.val().trim();
+            // for AA must be a Fellowship Connection number, other programs can use anything
+            if (value && $fields.external_group_id.data('program') === 'aa' && !value.match(/^[0-9]{9}$/)) {
+                $fields.external_group_id.setState('error', 1);
+            } else {
+                $fields.external_group_id.clearState();
+            }
+        }
+        // for AA only allow digits. extra ones aren't cut off, because that could turn a typo into another group's number
+        $fields.external_group_id.filter('[data-program=aa]').on('input', function() {
+            var digits = this.value.replace(/[^0-9]/g, '');
+            if (digits !== this.value) {
+                // keep the cursor where it was
+                var position = this.value.slice(0, this.selectionStart).replace(/[^0-9]/g, '').length;
+                this.value = digits;
+                this.setSelectionRange(position, position);
+            }
+        });
+        $fields.external_group_id.on('change', $fields.external_group_id.validate);
+        $fields.external_group_id.validate();
 
         // validate paypal name
         $fields.paypal.validate = function() {

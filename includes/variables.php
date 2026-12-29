@@ -164,6 +164,7 @@ $tsml_export_columns = [
     'location_notes' => 'Location Notes',
     'timezone' => 'Timezone',
     'group' => 'Group',
+    'group_id' => 'Group ID',
     'district' => 'District',
     'sub_district' => 'Sub District',
     'website' => 'Website',

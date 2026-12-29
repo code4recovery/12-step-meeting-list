@@ -39,6 +39,7 @@ add_action('wp_ajax_tsml_groups', function () {
         $result = [
             'value' => $group->post_title,
             'notes' => $group->post_content,
+            'external_group_id' => !empty($group_custom['external_group_id'][0]) ? $group_custom['external_group_id'][0] : null,
             'tokens' => tsml_string_tokens($group->post_title),
         ];
 
@@ -238,7 +239,19 @@ function tsml_ajax_feedback()
 {
     global $tsml_feedback_addresses, $tsml_nonce;
 
-    $meeting = tsml_get_meeting(intval($_POST['meeting_id']));
+    if (!isset($_POST['tsml_nonce']) || !wp_verify_nonce($_POST['tsml_nonce'], $tsml_nonce)) {
+        esc_html_e('Error: nonce value not set correctly. Email was not sent.', '12-step-meeting-list');
+        wp_die();
+    }
+
+    // feedback is only for meetings that visitors can see
+    $meeting_id = empty($_POST['meeting_id']) ? 0 : absint($_POST['meeting_id']);
+    if (!$meeting_id || get_post_type($meeting_id) !== 'tsml_meeting' || get_post_status($meeting_id) !== 'publish') {
+        esc_html_e('Error: required form value missing. Email was not sent.', '12-step-meeting-list');
+        wp_die();
+    }
+
+    $meeting = tsml_get_meeting($meeting_id);
     $name = sanitize_text_field($_POST['tsml_name']);
     $email = sanitize_email($_POST['tsml_email']);
 
@@ -285,9 +298,7 @@ function tsml_ajax_feedback()
     }
 
     // email vars
-    if (!isset($_POST['tsml_nonce']) || !wp_verify_nonce($_POST['tsml_nonce'], $tsml_nonce)) {
-        esc_html_e('Error: nonce value not set correctly. Email was not sent.', '12-step-meeting-list');
-    } elseif (empty($to_email_addresses) || empty($name) || !is_email($email) || empty($message)) {
+    if (empty($to_email_addresses) || empty($name) || !is_email($email) || empty($message)) {
         esc_html_e('Error: required form value missing. Email was not sent.', '12-step-meeting-list');
     } else {
         // send HTML email
@@ -305,7 +316,7 @@ function tsml_ajax_feedback()
         }
     }
 
-    exit;
+    wp_die();
 }
 
 

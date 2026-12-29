@@ -158,7 +158,7 @@ function tsml_get_groups()
         }
 
         $groups[$post->ID] = [
-            'group_id' => $post->ID, // so as not to conflict with another id when combined
+            'group_id' => empty($group_meta[$post->ID]['external_group_id']) ? null : $group_meta[$post->ID]['external_group_id'],
             'group' => $post->post_title,
             'district' => $district,
             'district_id' => $district_id,
@@ -271,6 +271,11 @@ function tsml_get_locations()
         if (count($regions_array)) {
             $locations[$post->ID]['regions'] = array_reverse($regions_array);
         }
+
+        // flag a manually placed map pin so sites importing the feed keep it, omit otherwise
+        if (!empty($location_meta[$post->ID]['use_custom_coordinates']) && $location_meta[$post->ID]['use_custom_coordinates'] === 'yes') {
+            $locations[$post->ID]['use_custom_coordinates'] = 'yes';
+        }
     }
 
     return $locations;
@@ -350,11 +355,14 @@ function tsml_get_meeting($meeting_id = false)
     }
 
     // if meeting is part of a group, include group info
-    if ($meeting->group_id) {
-        $group = get_post($meeting->group_id);
+    $group = empty($meeting->group_id) ? null : get_post(absint($meeting->group_id));
+    if ($group && $group->post_type === 'tsml_group') {
+        $meeting->group_id = $group->ID;
         $meeting->group = htmlentities($group->post_title, ENT_QUOTES);
         $meeting->group_notes = esc_html($group->post_content);
         $group_custom = tsml_get_meta('tsml_group', $meeting->group_id);
+        // here group_id is the group's post id, unlike in tsml_get_meetings()
+        $meeting->external_group_id = empty($group_custom['external_group_id']) ? null : $group_custom['external_group_id'];
         foreach ($tsml_contact_fields as $field => $type) {
             $meeting->{$field} = empty($group_custom[$field]) ? null : $group_custom[$field];
         }
@@ -365,6 +373,7 @@ function tsml_get_meeting($meeting_id = false)
         }
     } else {
         $meeting->group_id = null;
+        $meeting->external_group_id = null;
         $meeting->group = null;
     }
 
@@ -431,7 +440,7 @@ function tsml_feedback_url($meeting)
  */
 function tsml_get_meetings($arguments = [], $from_cache = true, $full_export = false)
 {
-    global $tsml_cache, $tsml_cache_writable, $tsml_contact_fields, $tsml_contact_display, $tsml_custom_meeting_fields, $tsml_source_fields_map, $tsml_import_fields, $tsml_entity_fields, $tsml_array_fields, $tsml_timezone;
+    global $tsml_cache, $tsml_cache_writable, $tsml_contact_fields, $tsml_contact_display, $tsml_custom_meeting_fields, $tsml_source_fields_map, $tsml_import_fields, $tsml_entity_fields, $tsml_array_fields, $tsml_timezone, $tsml_program;
 
     $tsml_entity = tsml_get_entity();
 
@@ -440,7 +449,8 @@ function tsml_get_meetings($arguments = [], $from_cache = true, $full_export = f
     // check cache
     if ($from_cache && $tsml_cache_writable && file_exists(WP_CONTENT_DIR . $tsml_cache) && $meetings = file_get_contents(WP_CONTENT_DIR . $tsml_cache)) {
         $meetings = json_decode($meetings, true);
-        if (!is_array($meetings)) {
+        // ignore a cache written for another program, or by a version that didn't include the program
+        if (!is_array($meetings) || (string) @$meetings[0]['program'] !== (string) $tsml_program) {
             $meetings = [];
         }
     }
@@ -493,7 +503,8 @@ function tsml_get_meetings($arguments = [], $from_cache = true, $full_export = f
                 'conference_phone' => isset($meeting_meta[$post->ID]['conference_phone']) ? $meeting_meta[$post->ID]['conference_phone'] : null,
                 'conference_phone_notes' => isset($meeting_meta[$post->ID]['conference_phone_notes']) ? $meeting_meta[$post->ID]['conference_phone_notes'] : null,
                 'types' => empty($meeting_meta[$post->ID]['types']) ? [] : array_values((array) ($meeting_meta[$post->ID]['types'])),
-                'author' => get_the_author_meta('user_login', $post->post_author)
+                'author' => get_the_author_meta('user_login', $post->post_author),
+                'program' => $tsml_program,
             ], $locations[$post->post_parent]);
 
             // include user-defined meeting fields when doing a full export
@@ -600,7 +611,7 @@ function tsml_get_meetings($arguments = [], $from_cache = true, $full_export = f
             foreach ($meeting as $key => $value) {
                 if (empty($meeting[$key]) && $meeting[$key] !== '0') {
                     unset($meeting[$key]);
-                } elseif (in_array($key, ['id', 'day', 'latitude', 'longitude', 'location_id', 'group_id', 'region_id', 'district_id'])) {
+                } elseif (in_array($key, ['id', 'day', 'latitude', 'longitude', 'location_id', 'region_id', 'district_id'])) {
                     $meeting[$key] -= 0;
                 }
             }
@@ -697,6 +708,27 @@ function tsml_get_meetings($arguments = [], $from_cache = true, $full_export = f
 }
 
 /**
+ * get published meetings belonging to a group
+ * used: admin_meeting.php
+ *
+ * @param int $group_post_id the group's post id, not the group_id in the feed
+ * @return array
+ */
+function tsml_get_group_meetings($group_post_id)
+{
+    $meeting_ids = get_posts([
+        'post_type' => 'tsml_meeting',
+        'numberposts' => -1,
+        'fields' => 'ids',
+        'meta_key' => 'group_id',
+        'meta_value' => $group_post_id,
+    ]);
+    return array_values(array_filter(tsml_get_meetings(), function ($meeting) use ($meeting_ids) {
+        return in_array($meeting['id'], $meeting_ids);
+    }));
+}
+
+/**
  * get metadata for all meetings very quickly
  * called in tsml_get_meetings(), tsml_get_locations()
  *
@@ -709,8 +741,8 @@ function tsml_get_meta($type, $id = null)
     global $wpdb, $tsml_custom_meeting_fields, $tsml_contact_fields, $tsml_source_fields_map, $tsml_import_fields, $tsml_entity_fields, $tsml_array_fields;
     $contact_field_keys = empty($tsml_contact_fields) ? [] : array_keys($tsml_contact_fields);
     $keys = [
-        'tsml_group' => $contact_field_keys,
-        'tsml_location' => ['formatted_address', 'latitude', 'longitude', 'approximate', 'timezone'],
+        'tsml_group' => array_merge($contact_field_keys, ['external_group_id']),
+        'tsml_location' => ['formatted_address', 'latitude', 'longitude', 'approximate', 'timezone', 'use_custom_coordinates'],
         'tsml_meeting' => array_merge(
             [
                 'day',
@@ -736,13 +768,19 @@ function tsml_get_meta($type, $id = null)
         return trigger_error('tsml_get_meta for unexpected type ' . esc_html($type));
     }
     $meta = [];
-    $field_names_for_sql = implode(', ', array_map(function ($field) {
-        return '"' . $field . '"';
-    }, $keys[$type]));
+
+    // an id that isn't a number matches nothing, rather than returning metadata for every post
+    if ($id) {
+        $id = absint($id);
+        if (!$id) {
+            return [];
+        }
+    }
+
     $query = 'SELECT post_id, meta_key, meta_value FROM ' . $wpdb->postmeta . ' WHERE
-		meta_key IN (' . $field_names_for_sql . ') AND
-		post_id ' . ($id ? '= ' . $id : 'IN (SELECT id FROM ' . $wpdb->posts . ' WHERE post_type = "' . $type . '")');
-    $values = $wpdb->get_results($query);
+		meta_key IN (' . implode(', ', array_fill(0, count($keys[$type]), '%s')) . ') AND
+		post_id ' . ($id ? '= %d' : 'IN (SELECT id FROM ' . $wpdb->posts . ' WHERE post_type = %s)');
+    $values = $wpdb->get_results($wpdb->prepare($query, array_merge($keys[$type], [$id ? $id : $type])));
     foreach ($values as $value) {
         if (in_array($value->meta_key, $tsml_array_fields, true)) {
             $value->meta_value = array_values((array) maybe_unserialize($value->meta_value));

@@ -37,6 +37,9 @@ add_action('admin_init', function () {
 
         // change detection was retired, so clear the daily scans and setting older feeds still have
         tsml_import_remove_change_detection();
+
+        // the cached feed might be missing fields added in this version
+        tsml_cache_rebuild();
     };
 
     add_meta_box('info', __('Meeting Information', '12-step-meeting-list'), function () {
@@ -409,12 +412,12 @@ add_action('admin_init', function () {
     );
 
     add_meta_box('group', __('Contact Information <small>Optional</small>', '12-step-meeting-list'), function () {
-        global $tsml_contact_display;
+        global $tsml_contact_display, $tsml_program;
         $meeting = tsml_get_meeting();
         $meetings = [];
         $district = 0;
         if (!empty($meeting->group_id)) {
-            $meetings = tsml_get_meetings(['group_id' => $meeting->group_id]);
+            $meetings = tsml_get_group_meetings($meeting->group_id);
             $district = wp_get_post_terms($meeting->group_id, 'tsml_district', ['fields' => 'ids']);
             if (is_array($district)) {
                 $district = empty($district) ? 0 : $district[0];
@@ -437,6 +440,22 @@ add_action('admin_init', function () {
                     <?php esc_html_e('Group', '12-step-meeting-list') ?>
                 </label>
                 <?php tsml_input_text('group', @$meeting->group) ?>
+            </div>
+            <div class="meta_form_row group-visible">
+                <label for="external_group_id">
+                    <?php esc_html_e('Group ID', '12-step-meeting-list') ?>
+                </label>
+                <?php if ($tsml_program === 'aa') {
+                    tsml_input_text('external_group_id', @$meeting->external_group_id, ['placeholder' => '000123456', 'inputmode' => 'numeric', 'data-program' => 'aa']) ?>
+                    <small class="show">
+                        <?php esc_html_e('Optional. This is expected to be the group’s Fellowship Connection number from the General Service Office.', '12-step-meeting-list') ?>
+                    </small>
+                    <small class="error_message" data-message="1">
+                        <?php esc_html_e('A Fellowship Connection number must be nine digits, including any leading zeros. Example: 000123456', '12-step-meeting-list') ?>
+                    </small>
+                <?php } else {
+                    tsml_input_text('external_group_id', @$meeting->external_group_id);
+                } ?>
             </div>
             <div class="meta_form_row checkbox apply_group_to_location hidden">
                 <label>

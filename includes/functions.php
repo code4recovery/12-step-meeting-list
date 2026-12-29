@@ -400,7 +400,7 @@ function tsml_coordinates_valid($latitude, $longitude)
 
 /**
  * check that a manually placed map pin is usable and close enough to where the address puts it
- * used: save.php
+ * used: save.php, tsml_import_custom_coordinates()
  *
  * @param mixed $latitude
  * @param mixed $longitude
@@ -675,6 +675,41 @@ function tsml_custom_post_types()
             'capabilities' => ['create_posts' => false],
         ]
     );
+
+    tsml_register_post_meta();
+}
+
+/**
+ * register the metadata that the plugin manages, so it can only be changed by the plugin (eg the meeting edit form and
+ * imports) and not through WordPress's generic custom field inputs. fields added by a theme are not affected
+ * used: tsml_custom_post_types()
+ *
+ * @return void
+ */
+function tsml_register_post_meta()
+{
+    global $tsml_contact_fields, $tsml_source_fields_map, $tsml_import_fields, $tsml_entity_fields;
+
+    $keys = array_merge(
+        ['day', 'time', 'end_time', 'types', 'group_id', 'external_group_id', 'data_source'],
+        ['conference_url', 'conference_url_notes', 'conference_phone', 'conference_phone_notes'],
+        ['formatted_address', 'latitude', 'longitude', 'approximate', 'timezone', 'use_custom_coordinates'],
+        array_keys((array) $tsml_contact_fields),
+        array_keys((array) $tsml_source_fields_map),
+        (array) $tsml_import_fields,
+        (array) $tsml_entity_fields
+    );
+
+    // all keys on all types, because tsml_get_meeting() combines a meeting's metadata with its location's
+    foreach (['tsml_meeting', 'tsml_location', 'tsml_group'] as $post_type) {
+        foreach ($keys as $key) {
+            $args = ['auth_callback' => '__return_false'];
+            if ($key === 'group_id') {
+                $args['sanitize_callback'] = 'absint';
+            }
+            register_post_meta($post_type, $key, $args);
+        }
+    }
 }
 
 /**
@@ -1425,19 +1460,27 @@ function tsml_require_settings_permission()
 }
 
 /**
- * flag whether a location's map pin was placed manually
- * used: save.php
+ * flag whether a location's map pin was placed manually, and which data source it was imported from
+ * used: save.php, tsml_import_buffer_next()
  *
  * @param int $location_id
  * @param bool $use_custom_coordinates
+ * @param string|null $data_source url of the feed the pin came from, empty when placed on this site
  * @return void
  */
-function tsml_update_use_custom_coordinates($location_id, $use_custom_coordinates)
+function tsml_update_use_custom_coordinates($location_id, $use_custom_coordinates, $data_source = null)
 {
     if ($use_custom_coordinates) {
         update_post_meta($location_id, 'use_custom_coordinates', 'yes');
     } else {
         delete_post_meta($location_id, 'use_custom_coordinates');
+    }
+
+    // remembering the feed lets a later import remove the pin if the source does
+    if ($use_custom_coordinates && $data_source) {
+        update_post_meta($location_id, 'custom_coordinates_data_source', $data_source);
+    } else {
+        delete_post_meta($location_id, 'custom_coordinates_data_source');
     }
 }
 
@@ -1496,6 +1539,24 @@ function tsml_sanitize($type, $value)
         return preg_replace('/[^0-9,+#]/', '', $value);
     }
     return sanitize_text_field($value);
+}
+
+/**
+ * sanitize a group's external id, ie the one assigned by the fellowship (not the group's post id)
+ * for AA it's a Fellowship Connection number: nine digits, restoring any leading zeros lost in a spreadsheet
+ * used: save.php, tsml_import_sanitize_meetings()
+ *
+ * @param mixed $value
+ * @return string empty if not valid
+ */
+function tsml_sanitize_group_id($value)
+{
+    global $tsml_program;
+    $value = sanitize_text_field((string) $value);
+    if ($tsml_program !== 'aa' || $value === '') {
+        return $value;
+    }
+    return preg_match('/^[0-9]{1,9}$/', $value) ? str_pad($value, 9, '0', STR_PAD_LEFT) : '';
 }
 
 /**
@@ -1699,9 +1760,9 @@ function tsml_compare_meetings($meeting_old, $meeting_new, $compare_import = fal
         }
     }
 
-    // if 'group' is blank on both, we don't compare group_notes or district
+    // if 'group' is blank on both, we don't compare group_id, group_notes or district
     if (!$normalized_meetings[0]['group'] && !$normalized_meetings[1]['group']) {
-        $compare_fields = array_diff($compare_fields, ['district', 'group_notes']);
+        $compare_fields = array_diff($compare_fields, ['district', 'group_id', 'group_notes']);
     }
 
     $diff_fields = array();
