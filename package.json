@@ -7,14 +7,14 @@
 		"build:wp": "wp-scripts build --config-name blocks"
 	},
 	"devDependencies": {
-		"@wordpress/babel-preset-default": "^10.2.0",
-		"@wordpress/scripts": "^37.2.0",
+		"@wordpress/babel-preset-default": "^10.4.1",
+		"@wordpress/scripts": "^38.0.1",
 		"bootstrap-sass": "^3.4.0",
 		"css-minimizer-webpack-plugin": "^8.0.0",
 		"leaflet": "1.9.4",
 		"mark.js": "^8.11.1",
-		"sass": "^1.108.2",
-		"sass-loader": "^17.1.1",
+		"sass": "^2.3.0",
+		"sass-loader": "^17.2.0",
 		"timepicker": "^1.15.0"
 	},
 	"overrides": {
